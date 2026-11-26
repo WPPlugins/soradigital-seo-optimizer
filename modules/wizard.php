@@ -193,7 +193,7 @@ function sseo_wizard_admin_menu() {
 		null,
 		__( 'Setup Wizard — SoraDigital SEO Optimizer', 'soradigital-seo-optimizer' ),
 		__( 'Setup Wizard', 'soradigital-seo-optimizer' ),
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer-wizard',
 		'sseo_wizard_render'
 	);
@@ -259,7 +259,7 @@ function sseo_wizard_run_import() {
 add_action( 'admin_init', 'sseo_wizard_handle_post' );
 /** Handles wizard form submissions on admin_init, before any output, so redirects work. */
 function sseo_wizard_handle_post() {
-	if ( ! isset( $_POST['sseo_wizard_action'] ) || ! isset( $_GET['page'] ) || 'soradigital-seo-optimizer-wizard' !== $_GET['page'] || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! isset( $_POST['sseo_wizard_action'] ) || ! isset( $_GET['page'] ) || 'soradigital-seo-optimizer-wizard' !== $_GET['page'] || ! current_user_can( sseo_admin_capability() ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return;
 	}
 	check_admin_referer( 'sseo_wizard' );
@@ -307,7 +307,7 @@ function sseo_wizard_handle_post() {
 
 /** Renders the wizard page for the requested step. */
 function sseo_wizard_render() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$step     = sseo_wizard_current_step( isset( $_GET['step'] ) ? sanitize_text_field( wp_unslash( $_GET['step'] ) ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification

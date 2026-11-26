@@ -151,6 +151,14 @@ function sseo_settings_sanitize_value( $key, $value ) {
 		case 'robots_max_image_preview':
 			$v = sanitize_key( (string) $value );
 			return array( 'valid' => true, 'value' => in_array( $v, array( 'none', 'standard', 'large' ), true ) ? $v : '' );
+		case 'robots_txt_custom':
+			return array( 'valid' => true, 'value' => function_exists( 'sseo_robots_txt_sanitize' ) ? sseo_robots_txt_sanitize( (string) $value ) : sanitize_textarea_field( (string) $value ) );
+		case 'min_role':
+			if ( function_exists( 'current_user_can' ) && ! current_user_can( 'manage_options' ) ) {
+				return $invalid;
+			}
+			$v = sanitize_key( (string) $value );
+			return array( 'valid' => true, 'value' => in_array( $v, array( 'administrator', 'editor', 'author' ), true ) ? $v : 'administrator' );
 		case 'log404_limit':
 			return array( 'valid' => true, 'value' => max( 0, min( 100000, (int) $value ) ) );
 		case 'verify_google':
@@ -219,7 +227,7 @@ function sseo_settings_import_filter( $decoded ) {
 
 add_action( 'admin_post_sseo_export_settings', 'sseo_settings_export_download' );
 function sseo_settings_export_download() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	check_admin_referer( 'sseo_settings_export' );
@@ -237,7 +245,7 @@ function sseo_settings_transfer_handle_import() {
 	if ( ! isset( $_POST['sseo_action'] ) || 'import_settings' !== $_POST['sseo_action'] ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return null;
 	}
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		return null;
 	}
 	check_admin_referer( 'sseo_settings_import' );

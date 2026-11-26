@@ -3,7 +3,7 @@
  * Plugin Name:       SoraDigital SEO Optimizer
  * Plugin URI:        https://sora.ai.in/soraseo/
  * Description:       Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free.
- * Version:           2.14.0
+ * Version:           2.15.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sora Digital
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSEO_VERSION', '2.14.0' );
+define( 'SSEO_VERSION', '2.15.0' );
 define( 'SSEO_OPTION_SETTINGS', 'sseo_settings' );
 define( 'SSEO_OPTION_DB_VERSION', 'sseo_db_version' );
 define( 'SSEO_DIR', plugin_dir_path( __FILE__ ) );
@@ -30,6 +30,7 @@ require_once SSEO_DIR . 'modules/score.php';
 require_once SSEO_DIR . 'modules/social.php';
 require_once SSEO_DIR . 'modules/sitemap.php';
 require_once SSEO_DIR . 'modules/schema.php';
+require_once SSEO_DIR . 'modules/breadcrumb.php';
 require_once SSEO_DIR . 'modules/local.php';
 require_once SSEO_DIR . 'modules/faq.php';
 require_once SSEO_DIR . 'modules/howto.php';
@@ -125,6 +126,10 @@ function sseo_default_settings() {
 		'verify_pinterest'  => '',
 		'verify_norton'     => '',
 		'verify_custom'     => '',
+		'breadcrumb_separator' => '›',
+		'breadcrumb_home_label' => '',
+		'robots_txt_custom' => '',
+		'min_role'          => 'administrator',
 	);
 }
 
@@ -134,6 +139,23 @@ function sseo_settings() {
 		$saved = array();
 	}
 	return array_merge( sseo_default_settings(), $saved );
+}
+
+/** Maps a minimum role setting to the capability required for plugin admin screens. */
+function sseo_admin_capability_for_role( $role ) {
+	$map = array(
+		'administrator' => 'manage_options',
+		'editor'        => 'edit_others_posts',
+		'author'        => 'publish_posts',
+	);
+	$role = is_scalar( $role ) ? (string) $role : '';
+	return isset( $map[ $role ] ) ? $map[ $role ] : 'manage_options';
+}
+
+/** Returns the capability required to access this plugin's admin screens. */
+function sseo_admin_capability() {
+	$settings = sseo_settings();
+	return sseo_admin_capability_for_role( isset( $settings['min_role'] ) ? $settings['min_role'] : 'administrator' );
 }
 
 function sseo_default_template_title() {
@@ -252,7 +274,7 @@ function sseo_admin_menu() {
 	add_menu_page(
 		'SoraDigital SEO Optimizer',
 		'SoraDigital SEO Optimizer',
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer',
 		'sseo_render_dashboard',
 		'dashicons-chart-line',
@@ -262,7 +284,7 @@ function sseo_admin_menu() {
 		'soradigital-seo-optimizer',
 		__( 'SoraDigital SEO Optimizer Settings', 'soradigital-seo-optimizer' ),
 		__( 'Settings', 'soradigital-seo-optimizer' ),
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer',
 		'sseo_render_dashboard'
 	);
@@ -276,7 +298,7 @@ function sseo_action_links( $links ) {
 
 add_action( 'admin_notices', 'sseo_admin_conflict_notice' );
 function sseo_admin_conflict_notice() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		return;
 	}
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -312,7 +334,7 @@ function sseo_handle_save_settings() {
 	if ( ! isset( $_POST['sseo_action'] ) || 'save_settings' !== $_POST['sseo_action'] ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return null;
 	}
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		return null;
 	}
 	check_admin_referer( 'sseo_settings' );
@@ -437,6 +459,12 @@ function sseo_handle_save_settings() {
 	$settings['local_lat'] = function_exists( 'sseo_local_sanitize_geo' ) ? sseo_local_sanitize_geo( isset( $_POST['local_lat'] ) && is_scalar( $_POST['local_lat'] ) ? wp_unslash( $_POST['local_lat'] ) : '', -90, 90 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
 	$settings['local_lng'] = function_exists( 'sseo_local_sanitize_geo' ) ? sseo_local_sanitize_geo( isset( $_POST['local_lng'] ) && is_scalar( $_POST['local_lng'] ) ? wp_unslash( $_POST['local_lng'] ) : '', -180, 180 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
 	$settings['local_map_url'] = isset( $_POST['local_map_url'] ) ? esc_url_raw( wp_unslash( $_POST['local_map_url'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$settings['breadcrumb_separator']  = isset( $_POST['breadcrumb_separator'] ) ? sanitize_text_field( wp_unslash( $_POST['breadcrumb_separator'] ) ) : '›'; // phpcs:ignore WordPress.Security.NonceVerification
+	$settings['breadcrumb_home_label'] = isset( $_POST['breadcrumb_home_label'] ) ? sanitize_text_field( wp_unslash( $_POST['breadcrumb_home_label'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( current_user_can( 'manage_options' ) ) {
+		$min_role_raw          = isset( $_POST['min_role'] ) && is_scalar( $_POST['min_role'] ) ? sanitize_key( wp_unslash( $_POST['min_role'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$settings['min_role']  = in_array( $min_role_raw, array( 'administrator', 'editor', 'author' ), true ) ? $min_role_raw : 'administrator';
+	}
 
 	$templates = array();
 	if ( isset( $_POST['tpl'] ) && is_array( $_POST['tpl'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
@@ -608,7 +636,7 @@ function sseo_pagination_assets( $hook_suffix ) {
 }
 
 function sseo_render_dashboard() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$notice   = sseo_handle_save_settings();
@@ -701,6 +729,13 @@ function sseo_render_dashboard() {
 	echo '<tr><th><label for="sseo_tw">' . esc_html__( 'Twitter/X Username', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_tw" type="text" name="twitter_username" class="regular-text" value="' . esc_attr( $settings['twitter_username'] ) . '" placeholder="@brand"></td></tr>';
 	echo '<tr><th><label for="sseo_ogimg">' . esc_html__( 'Default OG Image', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_ogimg" type="url" name="default_og_image" class="large-text" value="' . esc_attr( $settings['default_og_image'] ) . '"> <span style="color:#666;">' . esc_html__( 'The final fallback of the Open Graph image chain.', 'soradigital-seo-optimizer' ) . '</span></td></tr>';
 	echo '<tr><th>' . esc_html__( 'Auto Alt Text', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="auto_alt_on_upload" value="1"' . checked( true, ! empty( $settings['auto_alt_on_upload'] ), false ) . '> ' . esc_html__( 'Auto-generate alt text on upload', 'soradigital-seo-optimizer' ) . '</label><p style="color:#666;">' . esc_html__( 'When a new image is uploaded without alt text, it is generated from the attachment title or file name. Existing images can be filled in bulk from Content Health → Images Without Alt Text.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
+	if ( current_user_can( 'manage_options' ) ) {
+		echo '<tr><th><label for="sseo_min_role">' . esc_html__( 'Minimum Role', 'soradigital-seo-optimizer' ) . '</label></th><td><select id="sseo_min_role" name="min_role">';
+		foreach ( array( 'administrator' => __( 'Administrator', 'soradigital-seo-optimizer' ), 'editor' => __( 'Editor', 'soradigital-seo-optimizer' ), 'author' => __( 'Author', 'soradigital-seo-optimizer' ) ) as $role_key => $role_label ) {
+			echo '<option value="' . esc_attr( $role_key ) . '"' . selected( $settings['min_role'], $role_key, false ) . '>' . esc_html( $role_label ) . '</option>';
+		}
+		echo '</select><p style="color:#666;">' . esc_html__( 'The lowest role that can open and save these plugin settings. Only administrators can change this option.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
+	}
 	echo '</table>';
 	echo '</section>';
 
@@ -735,6 +770,13 @@ function sseo_render_dashboard() {
 		echo '<td><input type="text" class="large-text" name="tpl[' . esc_attr( $pt->name ) . '][desc]" value="' . esc_attr( $tpl['desc'] ) . '" placeholder="' . esc_attr( sseo_default_template_desc() ) . '"></td></tr>';
 	}
 	echo '</tbody></table>';
+
+	echo '<h2>' . esc_html__( 'Breadcrumbs', 'soradigital-seo-optimizer' ) . '</h2>';
+	echo '<p style="color:#666;">' . wp_kses_post( __( 'Show a breadcrumb trail with the <code>[sseo_breadcrumb]</code> shortcode or the Breadcrumb block. It uses the same trail as the BreadcrumbList schema and stays hidden on the homepage.', 'soradigital-seo-optimizer' ) ) . '</p>';
+	echo '<table class="form-table">';
+	echo '<tr><th><label for="sseo_bc_sep">' . esc_html__( 'Breadcrumb Separator', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_bc_sep" type="text" name="breadcrumb_separator" size="4" value="' . esc_attr( $settings['breadcrumb_separator'] ) . '"></td></tr>';
+	echo '<tr><th><label for="sseo_bc_home">' . esc_html__( 'Breadcrumb Home Label', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_bc_home" type="text" name="breadcrumb_home_label" class="regular-text" value="' . esc_attr( $settings['breadcrumb_home_label'] ) . '" placeholder="' . esc_attr__( '(site name)', 'soradigital-seo-optimizer' ) . '"> <span style="color:#666;">' . esc_html__( 'Empty = the site name, as in the schema trail.', 'soradigital-seo-optimizer' ) . '</span></td></tr>';
+	echo '</table>';
 	echo '</section>';
 
 	echo '<section role="tabpanel" id="sseo-panel-archives" aria-labelledby="sseo-tab-archives" class="sseo-tab-panel">';

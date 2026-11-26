@@ -218,7 +218,7 @@ function sseo_indexnow_handle_post() {
 	if ( ! isset( $_POST['sseo_action'] ) || 0 !== strpos( (string) $_POST['sseo_action'], 'indexnow_' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return null;
 	}
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		return null;
 	}
 	check_admin_referer( 'sseo_indexnow' );

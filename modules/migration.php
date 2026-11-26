@@ -1409,14 +1409,14 @@ function sseo_migration_menu() {
 		'soradigital-seo-optimizer',
 		__( 'Migration — SoraDigital SEO Optimizer', 'soradigital-seo-optimizer' ),
 		__( 'Migration', 'soradigital-seo-optimizer' ),
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer-migration',
 		'sseo_render_migration_page'
 	);
 }
 
 function sseo_render_migration_page() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$notice           = null;

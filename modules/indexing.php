@@ -597,7 +597,7 @@ function sseo_idx_admin_menu() {
 		'soradigital-seo-optimizer',
 		'Indexing API — SoraDigital SEO Optimizer',
 		'Indexing API',
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer-indexing',
 		'sseo_idx_render_admin'
 	);
@@ -606,7 +606,7 @@ function sseo_idx_admin_menu() {
 
 add_action( 'admin_notices', 'sseo_idx_admin_notices' );
 function sseo_idx_admin_notices() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		return;
 	}
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -619,7 +619,7 @@ function sseo_idx_admin_notices() {
 }
 
 function sseo_idx_admin_handle_post() {
-	if ( ! isset( $_POST['sseo_idx_action'] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! isset( $_POST['sseo_idx_action'] ) || ! current_user_can( sseo_admin_capability() ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return null;
 	}
 	check_admin_referer( 'sseo_idx_admin' );
@@ -787,7 +787,7 @@ function sseo_idx_fetch_sitemap_urls( $max = 500 ) {
 }
 
 function sseo_idx_render_admin() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$notice   = sseo_idx_admin_handle_post();

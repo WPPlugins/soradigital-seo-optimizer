@@ -741,14 +741,14 @@ function sseo_gsc_admin_menu() {
 		'soradigital-seo-optimizer',
 		'Search Console — SoraDigital SEO Optimizer',
 		'Search Console',
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer-gsc',
 		'sseo_render_gsc_page'
 	);
 }
 
 function sseo_gsc_handle_post() {
-	if ( ! isset( $_POST['sseo_gsc_action'] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! isset( $_POST['sseo_gsc_action'] ) || ! current_user_can( sseo_admin_capability() ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return null;
 	}
 	check_admin_referer( 'sseo_gsc_admin' );
@@ -918,7 +918,7 @@ function sseo_gsc_render_index_status_section() {
 }
 
 function sseo_render_gsc_page() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$notice   = sseo_gsc_handle_post();

@@ -417,6 +417,69 @@ function sseo_tools_score_recalculate_batch( $offset ) {
 	);
 }
 
+/* robots.txt editor. */
+
+/** Sanitizes custom robots.txt content: plain text with normalized line endings. */
+function sseo_robots_txt_sanitize( $text ) {
+	$text = is_scalar( $text ) ? (string) $text : '';
+	$text = wp_strip_all_tags( $text );
+	$text = str_replace( array( "\r\n", "\r" ), "\n", $text );
+	return trim( $text );
+}
+
+/** Returns the default virtual robots.txt output for the given visibility. */
+function sseo_robots_txt_default_output( $public ) {
+	if ( $public ) {
+		return "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n";
+	}
+	return "User-agent: *\nDisallow: /\n";
+}
+
+add_filter( 'robots_txt', 'sseo_robots_txt_custom_filter', 20, 2 );
+/** Replaces the virtual robots.txt with the custom content when one is saved. */
+function sseo_robots_txt_custom_filter( $output, $public ) {
+	$settings = sseo_settings();
+	$custom   = isset( $settings['robots_txt_custom'] ) ? (string) $settings['robots_txt_custom'] : '';
+	if ( '' === trim( $custom ) ) {
+		return $output;
+	}
+	return rtrim( $custom, "\n" ) . "\n";
+}
+
+/** Returns the effective virtual robots.txt after all filters. */
+function sseo_robots_txt_effective_output() {
+	$public = (bool) get_option( 'blog_public', 1 );
+	$output = sseo_robots_txt_default_output( $public );
+	if ( function_exists( 'apply_filters' ) ) {
+		$output = apply_filters( 'robots_txt', $output, $public );
+	}
+	return (string) $output;
+}
+
+/** Returns true when a physical robots.txt file exists in the site root. */
+function sseo_robots_txt_physical_exists() {
+	return defined( 'ABSPATH' ) && file_exists( ABSPATH . 'robots.txt' );
+}
+
+/** Renders the robots.txt editor section on the Status & Tools page. */
+function sseo_robots_txt_render_section() {
+	$settings = sseo_settings();
+	echo '<h2>' . esc_html__( 'robots.txt Editor', 'soradigital-seo-optimizer' ) . '</h2>';
+	echo '<p style="color:#666;">' . esc_html__( 'Custom content replaces the virtual robots.txt WordPress generates. Leave it empty to keep the default output (including the sitemap line this plugin adds).', 'soradigital-seo-optimizer' ) . '</p>';
+	if ( sseo_robots_txt_physical_exists() ) {
+		echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'A physical robots.txt file exists in the site root, so the server serves that file and this virtual editor has no effect. Remove the physical file to use the editor.', 'soradigital-seo-optimizer' ) . '</p></div>';
+	}
+	echo '<form method="post">';
+	wp_nonce_field( 'sseo_tools' );
+	echo '<input type="hidden" name="sseo_tools_action" value="save_robots_txt">';
+	echo '<p><label for="sseo_robots_txt_custom"><strong>' . esc_html__( 'Custom robots.txt content', 'soradigital-seo-optimizer' ) . '</strong></label></p>';
+	echo '<textarea id="sseo_robots_txt_custom" name="robots_txt_custom" rows="12" class="large-text code">' . esc_textarea( isset( $settings['robots_txt_custom'] ) ? $settings['robots_txt_custom'] : '' ) . '</textarea>';
+	echo '<p><button class="button button-primary" type="submit">' . esc_html__( 'Save robots.txt', 'soradigital-seo-optimizer' ) . '</button></p>';
+	echo '</form>';
+	echo '<p><label for="sseo_robots_txt_preview"><strong>' . esc_html__( 'Current effective robots.txt (read-only)', 'soradigital-seo-optimizer' ) . '</strong></label></p>';
+	echo '<textarea id="sseo_robots_txt_preview" rows="10" class="large-text code" readonly>' . esc_textarea( sseo_robots_txt_effective_output() ) . '</textarea>';
+}
+
 /* Admin. */
 
 add_action( 'admin_menu', 'sseo_tools_menu', 20 );
@@ -425,7 +488,7 @@ function sseo_tools_menu() {
 		'soradigital-seo-optimizer',
 		__( 'Status & Tools — SoraDigital SEO Optimizer', 'soradigital-seo-optimizer' ),
 		__( 'Status & Tools', 'soradigital-seo-optimizer' ),
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer-tools',
 		'sseo_render_tools_page'
 	);
@@ -484,7 +547,7 @@ function sseo_tools_handle_post() {
 	if ( ! isset( $_POST['sseo_tools_action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return null;
 	}
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		return null;
 	}
 	check_admin_referer( 'sseo_tools' );
@@ -503,12 +566,17 @@ function sseo_tools_handle_post() {
 		$offset = isset( $_POST['sseo_score_offset'] ) ? absint( $_POST['sseo_score_offset'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
 		$result['score'] = sseo_tools_score_recalculate_batch( $offset );
 		$result['notice'] = array( 'success', sprintf( __( 'SEO scores recalculated for %1$d of %2$d posts.', 'soradigital-seo-optimizer' ), $result['score']['processed'], $result['score']['total'] ) );
+	} elseif ( 'save_robots_txt' === $action ) {
+		$settings                        = sseo_settings();
+		$settings['robots_txt_custom']   = sseo_robots_txt_sanitize( isset( $_POST['robots_txt_custom'] ) && is_scalar( $_POST['robots_txt_custom'] ) ? wp_unslash( $_POST['robots_txt_custom'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+		update_option( SSEO_OPTION_SETTINGS, $settings );
+		$result['notice'] = array( 'success', __( 'robots.txt saved.', 'soradigital-seo-optimizer' ) );
 	}
 	return $result;
 }
 
 function sseo_render_tools_page() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$notice       = null;
@@ -534,6 +602,7 @@ function sseo_render_tools_page() {
 		'system'   => array( 'dashicons-admin-site', __( 'System Status', 'soradigital-seo-optimizer' ) ),
 		'database' => array( 'dashicons-database', __( 'Database Tools', 'soradigital-seo-optimizer' ) ),
 		'transfer' => array( 'dashicons-migrate', __( 'Import & Export', 'soradigital-seo-optimizer' ) ),
+		'robots'   => array( 'dashicons-editor-code', __( 'robots.txt', 'soradigital-seo-optimizer' ) ),
 	);
 	echo '<div class="sseo-settings-tabs" id="sseo-tools-tabs">';
 	echo '<div class="sseo-tabs-nav" role="tablist" aria-label="' . esc_attr__( 'Status & Tools', 'soradigital-seo-optimizer' ) . '">';
@@ -655,6 +724,11 @@ function sseo_render_tools_page() {
 	if ( function_exists( 'sseo_settings_transfer_render_section' ) ) {
 		sseo_settings_transfer_render_section();
 	}
+	echo '</section>';
+
+	/* robots.txt section. */
+	echo '<section role="tabpanel" id="sseo-panel-robots" aria-labelledby="sseo-tab-robots" class="sseo-tab-panel">';
+	sseo_robots_txt_render_section();
 	echo '</section>';
 
 	echo '</div>';

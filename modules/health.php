@@ -344,7 +344,7 @@ function sseo_health_menu() {
 		'soradigital-seo-optimizer',
 		__( 'Content Health — SoraDigital SEO Optimizer', 'soradigital-seo-optimizer' ),
 		__( 'Content Health', 'soradigital-seo-optimizer' ),
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer-health',
 		'sseo_render_health_page'
 	);
@@ -391,7 +391,7 @@ function sseo_health_paginate( $rows, $slug, $section_pages ) {
 }
 
 function sseo_render_health_page() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$notice = null;

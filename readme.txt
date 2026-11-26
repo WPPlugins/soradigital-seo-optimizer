@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.14.0
+Stable tag: 2.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,11 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.15.0 =
+* New: Breadcrumb display — show the breadcrumb trail with the [sseo_breadcrumb] shortcode or the new Breadcrumb block. It reuses the same trail as the BreadcrumbList schema (site name → ancestors/categories → current post), stays hidden on the homepage, and the separator and home label are configurable in Settings → Titles & Templates (shortcode attributes and block settings can override them per instance).
+* New: robots.txt editor in Status & Tools → robots.txt — custom content replaces the virtual robots.txt, with a read-only preview of the current effective output and a warning when a physical robots.txt file in the site root makes the editor ineffective.
+* New: Minimum Role setting (Settings → General) — choose the lowest role (Administrator, Editor, or Author) that can open and save the plugin's admin screens. Only administrators can change this option; per-post checks such as the meta box are unchanged.
 
 = 2.14.0 =
 * New: Auto Alt Text generator — fills missing image alt text from the attachment title or file name. Run it in bulk from Content Health → Images Without Alt Text (with a preview), or enable "Auto-generate alt text on upload" in Settings → General to fill new uploads automatically. Existing alt text is never overwritten, and camera-style or hash-like file names are skipped.

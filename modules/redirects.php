@@ -600,14 +600,14 @@ function sseo_redirects_menu() {
 		'soradigital-seo-optimizer',
 		'Redirect & 404 — SoraDigital SEO Optimizer',
 		'Redirect & 404',
-		'manage_options',
+		sseo_admin_capability(),
 		'soradigital-seo-optimizer-redirects',
 		'sseo_render_redirects_page'
 	);
 }
 
 function sseo_redirects_handle_post() {
-	if ( ! isset( $_POST['sseo_redir_action'] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! isset( $_POST['sseo_redir_action'] ) || ! current_user_can( sseo_admin_capability() ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return null;
 	}
 	check_admin_referer( 'sseo_redirects' );
@@ -707,7 +707,7 @@ function sseo_redirects_handle_post() {
 }
 
 function sseo_render_redirects_page() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	if ( ! current_user_can( sseo_admin_capability() ) ) {
 		wp_die( esc_html__( 'You do not have access.', 'soradigital-seo-optimizer' ) );
 	}
 	$notice = sseo_redirects_handle_post();
