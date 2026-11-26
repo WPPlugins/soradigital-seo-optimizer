@@ -1319,12 +1319,20 @@ function sseo_migration_schema_preview() {
 }
 
 function sseo_migration_schema_run() {
-	$totals = sseo_migration_schema_empty_counts();
-	$posts  = 0;
-	foreach ( sseo_migration_schema_candidate_ids( SSEO_MIGRATION_SCHEMA_BATCH_MAX ) as $post_id ) {
+	$totals  = sseo_migration_schema_empty_counts();
+	$posts   = 0;
+	$changed = 0;
+	foreach ( sseo_migration_schema_candidate_ids() as $post_id ) {
+		if ( $changed >= SSEO_MIGRATION_SCHEMA_BATCH_MAX ) {
+			break;
+		}
 		$posts++;
-		foreach ( sseo_migration_schema_process_post( $post_id, false ) as $key => $n ) {
+		$counts = sseo_migration_schema_process_post( $post_id, false );
+		foreach ( $counts as $key => $n ) {
 			$totals[ $key ] += $n;
+		}
+		if ( ( $counts['faq_appended'] + $counts['howto_appended'] + $counts['type_set'] ) > 0 ) {
+			$changed++;
 		}
 	}
 	$totals['posts'] = $posts;
@@ -1531,7 +1539,7 @@ function sseo_render_migration_page() {
 	echo '<form method="post" style="margin:12px 0;">';
 	wp_nonce_field( 'sseo_migration' );
 	echo '<input type="hidden" name="sseo_migration_action" value="run_schema">';
-	echo '<p style="color:#666;">' . esc_html( sprintf( __( 'One run processes at most %d posts (a smaller batch because some touch article bodies).', 'soradigital-seo-optimizer' ), SSEO_MIGRATION_SCHEMA_BATCH_MAX ) ) . '</p>';
+	echo '<p style="color:#666;">' . esc_html( sprintf( __( 'One run fills at most %d posts that still need changes (a smaller batch because some touch article bodies); posts that are already done are skipped without using up the batch, so repeated runs always move forward. Run it again if the preview still shows a remainder.', 'soradigital-seo-optimizer' ), SSEO_MIGRATION_SCHEMA_BATCH_MAX ) ) . '</p>';
 	echo '<button class="button button-primary" type="submit">' . esc_html__( 'Run Schema Migration', 'soradigital-seo-optimizer' ) . '</button></form>';
 	if ( isset( $log['schema'] ) && is_array( $log['schema'] ) ) {
 		$sl = $log['schema'];

@@ -107,6 +107,7 @@ function sseo_settings_sanitize_value( $key, $value ) {
 		case 'sitemap_images':
 		case 'hreflang_enabled':
 		case 'redirect_auto_slug':
+		case 'auto_alt_on_upload':
 		case 'toc_enabled':
 		case 'toc_numbering':
 		case 'toc_collapse':

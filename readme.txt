@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.13.0
+Stable tag: 2.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,10 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.14.0 =
+* New: Auto Alt Text generator — fills missing image alt text from the attachment title or file name. Run it in bulk from Content Health → Images Without Alt Text (with a preview), or enable "Auto-generate alt text on upload" in Settings → General to fill new uploads automatically. Existing alt text is never overwritten, and camera-style or hash-like file names are skipped.
+* Fix: schema migration batches now always move forward — posts that are already migrated no longer use up the per-run batch, so repeated runs reach the whole site instead of rescanning the first batch.
 
 = 2.13.0 =
 * Fix: redirect migration now reads the old plugin's real table columns (url_to / header_code) — previously every rule was skipped as "empty destination" and no redirects were imported.

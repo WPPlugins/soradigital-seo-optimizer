@@ -400,6 +400,11 @@ function sseo_render_health_page() {
 		delete_transient( SSEO_HEALTH_CACHE_KEY );
 		$result = sseo_health_run_scan();
 		$notice = sprintf( __( 'Scan complete: %d posts checked.', 'soradigital-seo-optimizer' ), $result['scanned'] );
+	} elseif ( isset( $_POST['sseo_health_action'] ) && 'auto_alt' === $_POST['sseo_health_action'] && function_exists( 'sseo_auto_alt_run' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		check_admin_referer( 'sseo_health' );
+		$run    = sseo_auto_alt_run();
+		$notice = sprintf( __( 'Alt text generated for %1$d images, %2$d skipped (of %3$d scanned); %4$d remaining.', 'soradigital-seo-optimizer' ), $run['filled'], $run['skipped'], $run['scanned'], $run['remaining'] );
+		$result = get_transient( SSEO_HEALTH_CACHE_KEY );
 	} else {
 		$result = get_transient( SSEO_HEALTH_CACHE_KEY );
 	}
@@ -553,6 +558,29 @@ function sseo_render_health_page() {
 
 	echo '</section>';
 	echo '<section role="tabpanel" id="sseo-panel-missing-alt" aria-labelledby="sseo-tab-missing-alt" class="sseo-tab-panel">';
+	if ( function_exists( 'sseo_auto_alt_preview' ) ) {
+		$auto_alt = sseo_auto_alt_preview();
+		echo '<h3>' . esc_html__( 'Auto Alt Text', 'soradigital-seo-optimizer' ) . '</h3>';
+		echo '<p style="color:#666;max-width:860px;">' . esc_html__( 'Generate alt text for media-library images that have none, from the attachment title or file name. Existing alt text is never overwritten, and camera-style or hash-like file names are skipped.', 'soradigital-seo-optimizer' ) . '</p>';
+		echo '<p>' . sprintf( esc_html__( 'Images without alt text in the media library: %d', 'soradigital-seo-optimizer' ), (int) $auto_alt['total'] ) . '</p>';
+		if ( $auto_alt['samples'] ) {
+			echo '<p style="color:#666;">' . esc_html__( 'Preview:', 'soradigital-seo-optimizer' ) . '</p>';
+			echo '<table class="widefat striped" style="max-width:860px;"><thead><tr><th>' . esc_html__( 'Image', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'File Name', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Generated Alt Text', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+			foreach ( $auto_alt['samples'] as $sample ) {
+				echo '<tr><td>';
+				if ( $sample['thumb'] ) {
+					echo '<img src="' . esc_url( $sample['thumb'] ) . '" style="max-width:80px;height:auto;" alt="">';
+				}
+				echo '</td><td>' . esc_html( $sample['filename'] ) . '</td><td>' . ( '' !== $sample['alt'] ? esc_html( $sample['alt'] ) : '<span style="color:#666;">' . esc_html__( '(skipped — meaningless file name)', 'soradigital-seo-optimizer' ) . '</span>' ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+		}
+		echo '<form method="post" style="margin:12px 0;">';
+		wp_nonce_field( 'sseo_health' );
+		echo '<input type="hidden" name="sseo_health_action" value="auto_alt">';
+		echo '<p style="color:#666;">' . esc_html( sprintf( __( 'One run fills at most %d images that still need alt text; images with meaningless file names are skipped without using up the batch, so repeated runs always move forward.', 'soradigital-seo-optimizer' ), SSEO_AUTO_ALT_BATCH_MAX ) ) . '</p>';
+		echo '<button class="button button-primary" type="submit">' . esc_html__( 'Generate Alt Text', 'soradigital-seo-optimizer' ) . '</button></form>';
+	}
 	echo '<h2 style="margin-top:26px;">' . sprintf( esc_html__( 'Images Without Alt Text (%d posts)', 'soradigital-seo-optimizer' ), count( $missing_alt ) ) . '</h2>';
 	if ( ! $missing_alt ) {
 		echo '<p>' . esc_html__( 'Clean — every image in the scanned posts has alt text.', 'soradigital-seo-optimizer' ) . '</p>';

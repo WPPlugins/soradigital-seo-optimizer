@@ -3,7 +3,7 @@
  * Plugin Name:       SoraDigital SEO Optimizer
  * Plugin URI:        https://sora.ai.in/soraseo/
  * Description:       Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free.
- * Version:           2.13.0
+ * Version:           2.14.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sora Digital
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSEO_VERSION', '2.13.0' );
+define( 'SSEO_VERSION', '2.14.0' );
 define( 'SSEO_OPTION_SETTINGS', 'sseo_settings' );
 define( 'SSEO_OPTION_DB_VERSION', 'sseo_db_version' );
 define( 'SSEO_DIR', plugin_dir_path( __FILE__ ) );
@@ -36,6 +36,7 @@ require_once SSEO_DIR . 'modules/howto.php';
 require_once SSEO_DIR . 'modules/recipe.php';
 require_once SSEO_DIR . 'modules/redirects.php';
 require_once SSEO_DIR . 'modules/health.php';
+require_once SSEO_DIR . 'modules/auto-alt.php';
 require_once SSEO_DIR . 'modules/migration.php';
 require_once SSEO_DIR . 'modules/toc.php';
 require_once SSEO_DIR . 'modules/indexing.php';
@@ -76,6 +77,7 @@ function sseo_default_settings() {
 		'robots_max_image_preview' => '',
 		'sitemap_disable_core' => 1,
 		'sitemap_images'    => 1,
+		'auto_alt_on_upload' => 0,
 		'sitemap_video'     => 1,
 		'sitemap_news'      => 1,
 		'hreflang_enabled'  => 1,
@@ -388,6 +390,7 @@ function sseo_handle_save_settings() {
 	$settings['tax_schema_off'] = array_values( array_unique( $tax_schema_off ) );
 	$settings['sitemap_disable_core'] = isset( $_POST['sitemap_disable_core'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['sitemap_images']    = isset( $_POST['sitemap_images'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	$settings['auto_alt_on_upload'] = isset( $_POST['auto_alt_on_upload'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['hreflang_enabled']  = isset( $_POST['hreflang_enabled'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
 	$hf_lang                       = isset( $_POST['hreflang_default_lang'] ) ? sanitize_text_field( wp_unslash( $_POST['hreflang_default_lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['hreflang_default_lang'] = ( function_exists( 'sseo_hreflang_clean_lang' ) && '' !== sseo_hreflang_clean_lang( $hf_lang ) ) ? sseo_hreflang_clean_lang( $hf_lang ) : 'id';
@@ -697,6 +700,7 @@ function sseo_render_dashboard() {
 	echo '<tr><th><label for="sseo_sameas">' . esc_html__( 'Social Media (sameAs)', 'soradigital-seo-optimizer' ) . '</label></th><td><textarea id="sseo_sameas" name="org_sameas" rows="4" class="large-text" placeholder="https://facebook.com/brand&#10;https://instagram.com/brand">' . esc_textarea( $settings['org_sameas'] ) . '</textarea><p style="color:#666;">' . esc_html__( 'One URL per line.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
 	echo '<tr><th><label for="sseo_tw">' . esc_html__( 'Twitter/X Username', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_tw" type="text" name="twitter_username" class="regular-text" value="' . esc_attr( $settings['twitter_username'] ) . '" placeholder="@brand"></td></tr>';
 	echo '<tr><th><label for="sseo_ogimg">' . esc_html__( 'Default OG Image', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_ogimg" type="url" name="default_og_image" class="large-text" value="' . esc_attr( $settings['default_og_image'] ) . '"> <span style="color:#666;">' . esc_html__( 'The final fallback of the Open Graph image chain.', 'soradigital-seo-optimizer' ) . '</span></td></tr>';
+	echo '<tr><th>' . esc_html__( 'Auto Alt Text', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="auto_alt_on_upload" value="1"' . checked( true, ! empty( $settings['auto_alt_on_upload'] ), false ) . '> ' . esc_html__( 'Auto-generate alt text on upload', 'soradigital-seo-optimizer' ) . '</label><p style="color:#666;">' . esc_html__( 'When a new image is uploaded without alt text, it is generated from the attachment title or file name. Existing images can be filled in bulk from Content Health → Images Without Alt Text.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
 	echo '</table>';
 	echo '</section>';
 
