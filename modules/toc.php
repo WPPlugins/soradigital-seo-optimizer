@@ -551,7 +551,7 @@ function sseo_toc_prepare_content( $content ) {
 		|| ( false !== strpos( (string) $content, '<!-- wp:sora-seo/toc' ) );
 	if ( sseo_toc_detect_existing( (string) $content ) ) {
 		sseo_toc_state( $post_id, array( 'enabled' => true, 'headings' => array(), 'toc_html' => '', 'manual' => true, 'rendered' => false, 'existing_toc' => true ) );
-		return $content;
+		return sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'] );
 	}
 	$headings = sseo_toc_parse_headings( (string) $content, 2, $opts['max_depth'] );
 	if ( count( $headings ) < 2 ) {

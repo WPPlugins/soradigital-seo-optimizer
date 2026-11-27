@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.1
+Stable tag: 2.15.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.15.2 =
+* Fix: tables of contents left in content by another SEO plugin keep working after switching — heading anchor IDs are now added at render time even when an existing TOC is detected, so its stored links no longer point to missing anchors (our own TOC is still not added on those posts).
 
 = 2.15.1 =
 * Fix: meta box saving in the block editor — the Search Console panel no longer nests a form inside the editor form, which previously made the editor's save request carry the panel's action and nonce instead of the post save, so meta box fields were silently not saved.
