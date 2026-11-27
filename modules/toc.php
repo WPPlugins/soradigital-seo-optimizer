@@ -83,6 +83,52 @@ function sseo_toc_count_existing( $contents ) {
 	return $count;
 }
 
+function sseo_toc_detect_link_toc( $html, $max_depth = 2 ) {
+	$html = (string) $html;
+	if ( false === stripos( $html, 'href="#' ) && false === stripos( $html, "href='#" ) ) {
+		return false;
+	}
+	$heading_keys = array();
+	foreach ( sseo_toc_parse_headings( $html, 2, $max_depth ) as $h ) {
+		$key = sseo_toc_anchor_key( $h['text'] );
+		if ( '' !== $key ) {
+			$heading_keys[ $key ] = true;
+		}
+	}
+	if ( ! $heading_keys ) {
+		return false;
+	}
+	if ( ! preg_match_all( '/<(ul|ol)\b[^>]*>/i', $html, $opens, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+		return false;
+	}
+	foreach ( $opens as $o ) {
+		$span = sseo_toc_list_span( $html, (int) $o[0][1] );
+		if ( null === $span ) {
+			continue;
+		}
+		$matched = 0;
+		foreach ( sseo_toc_list_items( $html, $span ) as $item ) {
+			if ( ! preg_match_all( '/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|\'([^\']*)\')[^>]*>(.*?)<\/a>/is', $item['inner'], $links, PREG_SET_ORDER ) ) {
+				continue;
+			}
+			foreach ( $links as $l ) {
+				$href = '' !== $l[1] ? $l[1] : $l[2];
+				if ( '' === $href || '#' !== $href[0] ) {
+					continue;
+				}
+				if ( isset( $heading_keys[ sseo_toc_anchor_key( $l[3] ) ] ) ) {
+					$matched++;
+					break;
+				}
+			}
+			if ( $matched >= 2 ) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 function sseo_toc_title_for_lang( $lang, $configured ) {
 	$lang = strtolower( trim( (string) $lang ) );
 	$lang = (string) preg_replace( '/[_-].*$/', '', $lang );
@@ -709,6 +755,19 @@ function sseo_toc_context_ok() {
 	return true;
 }
 
+function sseo_toc_auto_excluded( $post ) {
+	if ( ! $post || ! isset( $post->ID ) ) {
+		return false;
+	}
+	$excluded = ( function_exists( 'is_front_page' ) && is_front_page() )
+		|| ( function_exists( 'is_home' ) && is_home() )
+		|| ( isset( $post->post_type ) && 'page' === $post->post_type );
+	if ( ! $excluded ) {
+		return false;
+	}
+	return 'on' !== (string) get_post_meta( (int) $post->ID, '_sseo_toc', true );
+}
+
 function sseo_toc_css() {
 	return '.sseo-toc{border:1px solid #dcdcde;background:#f6f7f7;border-radius:4px;padding:16px 20px;margin:0 0 24px;max-width:640px;font-size:.9375rem}'
 		. '.sseo-toc-title{font-weight:600;font-size:1rem;margin:0 0 8px}'
@@ -748,7 +807,10 @@ function sseo_toc_prepare_content( $content ) {
 	$manual = ( false !== strpos( (string) $content, '[sora_toc' ) )
 		|| ( false !== strpos( (string) $content, '[sseo_toc' ) )
 		|| ( false !== strpos( (string) $content, '<!-- wp:sora-seo/toc' ) );
-	if ( sseo_toc_detect_existing( (string) $content ) ) {
+	if ( ! $manual && sseo_toc_auto_excluded( $post ) ) {
+		return $content;
+	}
+	if ( sseo_toc_detect_existing( (string) $content ) || sseo_toc_detect_link_toc( (string) $content, $opts['max_depth'] ) ) {
 		sseo_toc_state( $post_id, array( 'enabled' => true, 'headings' => array(), 'toc_html' => '', 'manual' => true, 'rendered' => false, 'existing_toc' => true ) );
 		return sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'], sseo_toc_stored_anchors( (string) $content ) );
 	}
