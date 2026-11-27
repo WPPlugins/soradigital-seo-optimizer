@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.3
+Stable tag: 2.15.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.15.4 =
+* Fix: legacy TOC links in any slug format now resolve — when a post already contains a table of contents, stored anchor links (e.g. camelCase splits or underscores from a previous plugin) are honored when heading ids are added at render time, so old TOC links keep working after switching plugins. The plugin's own TOC ids are unchanged.
 
 = 2.15.3 =
 * New: manual table-of-contents lists are migrated automatically at render time — a "Daftar isi" / "Table of Contents" heading followed by a plain list is recognized, its items become clickable links to the matching headings, and the automatic TOC is no longer added on top, so articles show a single working TOC with no content edits needed.

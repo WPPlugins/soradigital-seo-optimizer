@@ -206,15 +206,44 @@ function sseo_toc_parse_headings( $html, $min_level = 2, $max_level = 3 ) {
 	return $items;
 }
 
-function sseo_toc_add_heading_ids( $html, $min = 2, $max = 3 ) {
+function sseo_toc_anchor_key( $inner_html ) {
+	return strtolower( sseo_toc_manual_item_text( $inner_html ) );
+}
+
+function sseo_toc_stored_anchors( $html ) {
+	$map  = array();
+	$html = (string) $html;
+	if ( ! preg_match_all( '/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|\'([^\']*)\')[^>]*>(.*?)<\/a>/is', $html, $links, PREG_SET_ORDER ) ) {
+		return $map;
+	}
+	foreach ( $links as $l ) {
+		$href = '' !== $l[1] ? $l[1] : $l[2];
+		if ( '' === $href || '#' !== $href[0] ) {
+			continue;
+		}
+		$slug = trim( html_entity_decode( substr( $href, 1 ), ENT_QUOTES, 'UTF-8' ) );
+		if ( '' === $slug ) {
+			continue;
+		}
+		$key = sseo_toc_anchor_key( $l[3] );
+		if ( '' === $key ) {
+			continue;
+		}
+		$map[ $key ][] = $slug;
+	}
+	return $map;
+}
+
+function sseo_toc_add_heading_ids( $html, $min = 2, $max = 3, $preferred = array() ) {
 	$min       = max( 1, min( 6, (int) $min ) );
 	$max       = max( $min, min( 6, (int) $max ) );
 	$used      = array();
+	$preferred = is_array( $preferred ) ? $preferred : array();
 	$html      = (string) $html;
 	$faq_spans = sseo_toc_faq_spans( $html );
 	return (string) preg_replace_callback(
 		sseo_toc_heading_pattern(),
-		function ( $m ) use ( $min, $max, &$used, $faq_spans ) {
+		function ( $m ) use ( $min, $max, &$used, $faq_spans, &$preferred ) {
 			$whole = $m[0][0];
 			$level = (int) $m[1][0];
 			if ( $level < $min || $level > $max ) {
@@ -234,8 +263,22 @@ function sseo_toc_add_heading_ids( $html, $min = 2, $max = 3 ) {
 				}
 				return $whole;
 			}
-			$slug = sseo_toc_slugify( $text, $used );
-			return '<h' . $level . ' id="' . $slug . '"' . $m[2][0] . '>' . $m[3][0] . '</h' . $level . '>';
+			$slug = '';
+			if ( $preferred ) {
+				$key = sseo_toc_anchor_key( $m[3][0] );
+				while ( ! empty( $preferred[ $key ] ) ) {
+					$candidate = array_shift( $preferred[ $key ] );
+					if ( ! in_array( $candidate, $used, true ) ) {
+						$slug   = $candidate;
+						$used[] = $slug;
+						break;
+					}
+				}
+			}
+			if ( '' === $slug ) {
+				$slug = sseo_toc_slugify( $text, $used );
+			}
+			return '<h' . $level . ' id="' . esc_attr( $slug ) . '"' . $m[2][0] . '>' . $m[3][0] . '</h' . $level . '>';
 		},
 		$html,
 		-1,
@@ -707,7 +750,7 @@ function sseo_toc_prepare_content( $content ) {
 		|| ( false !== strpos( (string) $content, '<!-- wp:sora-seo/toc' ) );
 	if ( sseo_toc_detect_existing( (string) $content ) ) {
 		sseo_toc_state( $post_id, array( 'enabled' => true, 'headings' => array(), 'toc_html' => '', 'manual' => true, 'rendered' => false, 'existing_toc' => true ) );
-		return sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'] );
+		return sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'], sseo_toc_stored_anchors( (string) $content ) );
 	}
 	$with_ids = sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'] );
 	$migrated = sseo_toc_migrate_manual( $with_ids, $opts['max_depth'] );
