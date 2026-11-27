@@ -1002,6 +1002,39 @@ function sseo_gsc_add_meta_box() {
 
 /* Per-post panel: index status actions. */
 
+add_action( 'admin_enqueue_scripts', 'sseo_gsc_post_panel_js' );
+function sseo_gsc_post_panel_js( $hook_suffix ) {
+	if ( 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix ) {
+		return;
+	}
+	wp_register_script( 'sseo-admin', false, array(), SSEO_VERSION, true );
+	wp_enqueue_script( 'sseo-admin' );
+	$js = <<<'JS'
+(function () {
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest ? e.target.closest('.sseo-gsc-post-action') : null;
+		if (!btn) { return; }
+		var form = document.createElement('form');
+		form.method = 'post';
+		form.action = btn.getAttribute('data-post-url');
+		function addField(name, value) {
+			var input = document.createElement('input');
+			input.type = 'hidden';
+			input.name = name;
+			input.value = value;
+			form.appendChild(input);
+		}
+		addField('action', btn.getAttribute('data-action'));
+		addField('sseo_gsc_post_id', btn.getAttribute('data-post-id'));
+		addField('_wpnonce', btn.getAttribute('data-nonce'));
+		document.body.appendChild(form);
+		form.submit();
+	});
+})();
+JS;
+	wp_add_inline_script( 'sseo-admin', $js );
+}
+
 add_action( 'admin_post_sseo_gsc_inspect', 'sseo_gsc_handle_inspect_post' );
 function sseo_gsc_handle_inspect_post() {
 	$post_id = isset( $_POST['sseo_gsc_post_id'] ) ? (int) $_POST['sseo_gsc_post_id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
@@ -1066,13 +1099,9 @@ function sseo_gsc_render_inspect_block( $post, $permalink ) {
 		echo '<br><span style="color:#666;">' . esc_html( sprintf( __( 'Checked: %s', 'soradigital-seo-optimizer' ), sseo_gsc_fmt_fetched( (int) $entry['ts'] ) ) ) . '</span>';
 	}
 	echo '</p>';
-	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline-block;margin:2px 6px 2px 0;">';
-	wp_nonce_field( 'sseo_gsc_inspect_' . $post->ID );
-	echo '<input type="hidden" name="action" value="sseo_gsc_inspect"><input type="hidden" name="sseo_gsc_post_id" value="' . esc_attr( (string) $post->ID ) . '"><button class="button" type="submit">' . esc_html__( 'Check index status', 'soradigital-seo-optimizer' ) . '</button></form>';
+	echo '<button type="button" class="button sseo-gsc-post-action" data-action="sseo_gsc_inspect" data-post-id="' . esc_attr( (string) $post->ID ) . '" data-nonce="' . esc_attr( wp_create_nonce( 'sseo_gsc_inspect_' . $post->ID ) ) . '" data-post-url="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:2px 6px 2px 0;">' . esc_html__( 'Check index status', 'soradigital-seo-optimizer' ) . '</button>';
 	if ( null !== $entry && 'indexed' !== $entry['status'] && function_exists( 'sseo_idx_submit_url' ) ) {
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline-block;margin:2px 0;">';
-		wp_nonce_field( 'sseo_gsc_idx_' . $post->ID );
-		echo '<input type="hidden" name="action" value="sseo_gsc_submit_indexing"><input type="hidden" name="sseo_gsc_post_id" value="' . esc_attr( (string) $post->ID ) . '"><button class="button" type="submit">' . esc_html__( 'Submit via Indexing API', 'soradigital-seo-optimizer' ) . '</button></form>';
+		echo '<button type="button" class="button sseo-gsc-post-action" data-action="sseo_gsc_submit_indexing" data-post-id="' . esc_attr( (string) $post->ID ) . '" data-nonce="' . esc_attr( wp_create_nonce( 'sseo_gsc_idx_' . $post->ID ) ) . '" data-post-url="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:2px 0;">' . esc_html__( 'Submit via Indexing API', 'soradigital-seo-optimizer' ) . '</button>';
 	}
 	echo '</div>';
 }
