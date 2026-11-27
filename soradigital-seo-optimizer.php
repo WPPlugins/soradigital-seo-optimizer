@@ -3,7 +3,7 @@
  * Plugin Name:       SoraDigital SEO Optimizer
  * Plugin URI:        https://sora.ai.in/soraseo/
  * Description:       Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free.
- * Version:           2.15.2
+ * Version:           2.15.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sora Digital
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSEO_VERSION', '2.15.2' );
+define( 'SSEO_VERSION', '2.15.3' );
 define( 'SSEO_OPTION_SETTINGS', 'sseo_settings' );
 define( 'SSEO_OPTION_DB_VERSION', 'sseo_db_version' );
 define( 'SSEO_DIR', plugin_dir_path( __FILE__ ) );
@@ -109,7 +109,7 @@ function sseo_default_settings() {
 		'local_map_url'     => '',
 		'toc_enabled'       => 1,
 		'toc_title'         => __( 'Table of Contents', 'soradigital-seo-optimizer' ),
-		'toc_max_depth'     => 3,
+		'toc_max_depth'     => 2,
 		'toc_position'      => 'before_heading',
 		'toc_numbering'     => 0,
 		'toc_collapse'      => 0,
@@ -424,8 +424,8 @@ function sseo_handle_save_settings() {
 	$settings['log404_exclude']    = isset( $_POST['log404_exclude'] ) ? sanitize_textarea_field( wp_unslash( $_POST['log404_exclude'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['toc_enabled']      = isset( $_POST['toc_enabled'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['toc_title']        = isset( $_POST['toc_title'] ) ? sanitize_text_field( wp_unslash( $_POST['toc_title'] ) ) : __( 'Table of Contents', 'soradigital-seo-optimizer' ); // phpcs:ignore WordPress.Security.NonceVerification
-	$toc_depth                    = isset( $_POST['toc_max_depth'] ) ? (int) $_POST['toc_max_depth'] : 3; // phpcs:ignore WordPress.Security.NonceVerification
-	$settings['toc_max_depth']    = in_array( $toc_depth, array( 2, 3 ), true ) ? $toc_depth : 3;
+	$toc_depth                    = isset( $_POST['toc_max_depth'] ) ? (int) $_POST['toc_max_depth'] : 2; // phpcs:ignore WordPress.Security.NonceVerification
+	$settings['toc_max_depth']    = in_array( $toc_depth, array( 2, 3 ), true ) ? $toc_depth : 2;
 	$toc_pos                      = isset( $_POST['toc_position'] ) ? sanitize_key( wp_unslash( $_POST['toc_position'] ) ) : 'before_heading'; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['toc_position']     = in_array( $toc_pos, array( 'top', 'before_heading', 'after_paragraph', 'manual' ), true ) ? $toc_pos : 'before_heading';
 	$settings['toc_numbering']    = isset( $_POST['toc_numbering'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification

@@ -90,7 +90,7 @@ function sseo_toc_title_for_lang( $lang, $configured ) {
 		return 'Daftar Isi';
 	}
 	if ( 'en' === $lang ) {
-		return 'Table of Contents';
+		return __( 'Table of Contents', 'soradigital-seo-optimizer' );
 	}
 	return (string) $configured;
 }
@@ -244,11 +244,166 @@ function sseo_toc_add_heading_ids( $html, $min = 2, $max = 3 ) {
 	);
 }
 
+function sseo_toc_manual_titles() {
+	return array( 'daftar isi', 'table of contents', 'isi artikel', 'contents', 'daftar konten' );
+}
+
+function sseo_toc_is_manual_title( $text ) {
+	$text = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' );
+	$text = strtolower( trim( (string) preg_replace( '/\s+/', ' ', $text ) ) );
+	$text = rtrim( $text, ':.' );
+	return in_array( $text, sseo_toc_manual_titles(), true );
+}
+
+function sseo_toc_manual_item_text( $inner_html ) {
+	$text = html_entity_decode( wp_strip_all_tags( (string) $inner_html ), ENT_QUOTES, 'UTF-8' );
+	$text = trim( (string) preg_replace( '/\s+/', ' ', $text ) );
+	$text = (string) preg_replace( '/^\d+[.)]\s*/', '', $text );
+	$text = (string) preg_replace( '/^[-*•]\s+/u', '', $text );
+	return trim( $text );
+}
+
+function sseo_toc_list_span( $html, $offset ) {
+	$html = (string) $html;
+	if ( ! preg_match( '/<(ul|ol)\b[^>]*>/i', $html, $m, PREG_OFFSET_CAPTURE, (int) $offset ) ) {
+		return null;
+	}
+	$tag   = strtolower( $m[1][0] );
+	$start = (int) $m[0][1];
+	$depth = 0;
+	if ( preg_match_all( '/<(\/?)' . $tag . '\b[^>]*>/i', $html, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $start ) ) {
+		foreach ( $tags as $t ) {
+			if ( '/' === $t[1][0] ) {
+				$depth--;
+				if ( 0 === $depth ) {
+					return array( $start, (int) $t[0][1] + strlen( $t[0][0] ) );
+				}
+			} elseif ( '/' !== substr( $t[0][0], -2, 1 ) ) {
+				$depth++;
+			}
+		}
+	}
+	return null;
+}
+
+function sseo_toc_list_items( $html, $span ) {
+	$items = array();
+	$html  = (string) $html;
+	$from  = (int) $span[0];
+	$to    = (int) $span[1];
+	if ( ! preg_match_all( '/<li\b[^>]*>/i', $html, $opens, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $from ) ) {
+		return $items;
+	}
+	foreach ( $opens as $o ) {
+		$open_start = (int) $o[0][1];
+		if ( $open_start >= $to ) {
+			break;
+		}
+		$inner_start = $open_start + strlen( $o[0][0] );
+		$depth       = 1;
+		$inner_end   = null;
+		if ( preg_match_all( '/<(\/?)li\b[^>]*>/i', $html, $subs, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $inner_start ) ) {
+			foreach ( $subs as $s ) {
+				if ( '/' === $s[1][0] ) {
+					$depth--;
+					if ( 0 === $depth ) {
+						$inner_end = (int) $s[0][1];
+						break;
+					}
+				} elseif ( '/' !== substr( $s[0][0], -2, 1 ) ) {
+					$depth++;
+				}
+			}
+		}
+		if ( null === $inner_end || $inner_end > $to ) {
+			continue;
+		}
+		$inner   = substr( $html, $inner_start, $inner_end - $inner_start );
+		$items[] = array(
+			'start' => $inner_start,
+			'end'   => $inner_end,
+			'inner' => $inner,
+			'plain' => ( false === strpos( $inner, '<' ) ),
+		);
+	}
+	return $items;
+}
+
+function sseo_toc_migrate_manual( $html, $max_depth = 3 ) {
+	$html    = (string) $html;
+	$pattern = '/<h([23])\b([^>]*)>(.*?)<\/h\1>(?:\s|<!--.*?-->)*(<(ul|ol)\b[^>]*>)/is';
+	if ( ! preg_match_all( $pattern, $html, $cands, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+		return null;
+	}
+	foreach ( $cands as $c ) {
+		if ( ! sseo_toc_is_manual_title( $c[3][0] ) ) {
+			continue;
+		}
+		$span = sseo_toc_list_span( $html, (int) $c[4][1] );
+		if ( null === $span ) {
+			continue;
+		}
+		$items = sseo_toc_list_items( $html, $span );
+		if ( ! $items ) {
+			continue;
+		}
+		$toc_id = sseo_toc_existing_id( $c[2][0] );
+		$queues = array();
+		foreach ( sseo_toc_parse_headings( $html, 2, $max_depth ) as $h ) {
+			if ( '' !== $toc_id && $h['id'] === $toc_id ) {
+				$toc_id = '';
+				continue;
+			}
+			$throw = array();
+			$queues[ sseo_toc_slugify( $h['text'], $throw ) ][] = $h['id'];
+		}
+		$matched = 0;
+		$wraps   = array();
+		foreach ( $items as $it ) {
+			$text = sseo_toc_manual_item_text( $it['inner'] );
+			if ( '' === $text ) {
+				continue;
+			}
+			$throw = array();
+			$key   = sseo_toc_slugify( $text, $throw );
+			if ( empty( $queues[ $key ] ) ) {
+				continue;
+			}
+			$id = array_shift( $queues[ $key ] );
+			$matched++;
+			if ( $it['plain'] ) {
+				$wraps[] = array( $it['start'], $it['end'], $it['inner'], $id );
+			}
+		}
+		if ( $matched < 2 ) {
+			continue;
+		}
+		for ( $i = count( $wraps ) - 1; $i >= 0; $i-- ) {
+			$inner = $wraps[ $i ][2];
+			$lead  = '';
+			$trail = '';
+			$core  = $inner;
+			if ( preg_match( '/^(\s*)(.*?)(\s*)$/s', $inner, $mm ) ) {
+				$lead  = $mm[1];
+				$core  = $mm[2];
+				$trail = $mm[3];
+			}
+			$repl = $lead . '<a href="#' . esc_attr( $wraps[ $i ][3] ) . '">' . $core . '</a>' . $trail;
+			$html = substr( $html, 0, $wraps[ $i ][0] ) . $repl . substr( $html, $wraps[ $i ][1] );
+		}
+		return $html;
+	}
+	return null;
+}
+
 function sseo_toc_render_html( $headings, $opts = array() ) {
 	if ( ! is_array( $headings ) || ! $headings ) {
 		return '';
 	}
 	$title     = array_key_exists( 'title', $opts ) ? (string) $opts['title'] : __( 'Table of Contents', 'soradigital-seo-optimizer' );
+	if ( 'Table of Contents' === $title ) {
+		$title = __( 'Table of Contents', 'soradigital-seo-optimizer' );
+	}
 	$numbering = ! empty( $opts['numbering'] );
 	$collapse  = ! empty( $opts['collapse'] );
 
@@ -423,9 +578,9 @@ function sseo_toc_resolve_options( $post = null ) {
 	} elseif ( 'on' === $override ) {
 		$enabled = true;
 	}
-	$max_depth = isset( $s['toc_max_depth'] ) ? (int) $s['toc_max_depth'] : 3;
+	$max_depth = isset( $s['toc_max_depth'] ) ? (int) $s['toc_max_depth'] : 2;
 	if ( ! in_array( $max_depth, array( 2, 3 ), true ) ) {
-		$max_depth = 3;
+		$max_depth = 2;
 	}
 	$position = isset( $s['toc_position'] ) ? (string) $s['toc_position'] : 'before_heading';
 	if ( ! in_array( $position, array( 'top', 'before_heading', 'after_paragraph', 'manual' ), true ) ) {
@@ -443,6 +598,9 @@ function sseo_toc_resolve_options( $post = null ) {
 		if ( '' !== $lang ) {
 			$title = sseo_toc_title_for_lang( $lang, $title );
 		}
+	}
+	if ( '' === $title || 'Table of Contents' === $title ) {
+		$title = __( 'Table of Contents', 'soradigital-seo-optimizer' );
 	}
 	return array(
 		'enabled'   => $enabled,
@@ -513,12 +671,10 @@ function sseo_toc_css() {
 		. '.sseo-toc-title{font-weight:600;font-size:1rem;margin:0 0 8px}'
 		. '.sseo-toc summary{font-weight:600;cursor:pointer}'
 		. '.sseo-toc ul{list-style:none;margin:0;padding:0}'
-		. '.sseo-toc ul ul{padding-left:18px}'
-		. '.sseo-toc li{position:relative;margin:0;padding:3px 0 3px 18px;line-height:1.3;border-bottom:1px solid #e8ebee}'
+		. '.sseo-toc ul ul{margin-left:18px}'
+		. '.sseo-toc li{list-style:none;margin:0;padding:3px 0;line-height:1.3;border-bottom:1px solid #e8ebee}'
+		. '.sseo-toc li::marker{content:none}'
 		. '.sseo-toc li:last-child{border-bottom:0}'
-		. '.sseo-toc li::before{content:"•";position:absolute;left:2px;top:9px;font-weight:700;color:#7a8794}'
-		. '.sseo-toc ul ul li{padding:3px 0 3px 16px}'
-		. '.sseo-toc ul ul li::before{font-size:.72em;top:12px;left:1px;color:#a7b2bd}'
 		. '.sseo-toc ul ul a{font-size:.875rem}'
 		. '.sseo-toc a{text-decoration:none;line-height:1.3}'
 		. '.sseo-toc a:hover{text-decoration:underline}'
@@ -553,6 +709,12 @@ function sseo_toc_prepare_content( $content ) {
 		sseo_toc_state( $post_id, array( 'enabled' => true, 'headings' => array(), 'toc_html' => '', 'manual' => true, 'rendered' => false, 'existing_toc' => true ) );
 		return sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'] );
 	}
+	$with_ids = sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'] );
+	$migrated = sseo_toc_migrate_manual( $with_ids, $opts['max_depth'] );
+	if ( null !== $migrated ) {
+		sseo_toc_state( $post_id, array( 'enabled' => true, 'headings' => array(), 'toc_html' => '', 'manual' => true, 'rendered' => false, 'existing_toc' => true ) );
+		return $migrated;
+	}
 	$headings = sseo_toc_parse_headings( (string) $content, 2, $opts['max_depth'] );
 	if ( count( $headings ) < 2 ) {
 		sseo_toc_state( $post_id, array( 'enabled' => true, 'headings' => $headings, 'toc_html' => '', 'manual' => $manual, 'rendered' => false ) );
@@ -570,7 +732,7 @@ function sseo_toc_prepare_content( $content ) {
 		)
 	);
 	sseo_toc_enqueue_styles();
-	return sseo_toc_add_heading_ids( (string) $content, 2, $opts['max_depth'] );
+	return $with_ids;
 }
 
 add_filter( 'the_content', 'sseo_toc_insert_content', 20 );

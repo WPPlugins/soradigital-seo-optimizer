@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.2
+Stable tag: 2.15.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,12 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.15.3 =
+* New: manual table-of-contents lists are migrated automatically at render time — a "Daftar isi" / "Table of Contents" heading followed by a plain list is recognized, its items become clickable links to the matching headings, and the automatic TOC is no longer added on top, so articles show a single working TOC with no content edits needed.
+* Fix: the default TOC title is now localized at render time — sites storing the English default "Table of Contents" (or an empty title) show the translated title (e.g. "Daftar Isi" on Indonesian sites) with no settings change; custom titles are unchanged.
+* Fix: cleaner TOC list without bullet markers — the TOC no longer draws its own bullets and suppresses theme list markers, so items show as a clean link list separated by hairlines.
+* Change: the TOC now lists H2 headings only by default (depth default changed from H2 + H3 to H2 only); sites with an explicitly saved depth keep theirs.
 
 = 2.15.2 =
 * Fix: tables of contents left in content by another SEO plugin keep working after switching — heading anchor IDs are now added at render time even when an existing TOC is detected, so its stored links no longer point to missing anchors (our own TOC is still not added on those posts).

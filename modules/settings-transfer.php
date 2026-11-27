@@ -177,7 +177,7 @@ function sseo_settings_sanitize_value( $key, $value ) {
 			return array( 'valid' => true, 'value' => in_array( $v, array( 'default', 'home', 'off' ), true ) ? $v : 'default' );
 		case 'toc_max_depth':
 			$v = (int) $value;
-			return array( 'valid' => true, 'value' => in_array( $v, array( 2, 3 ), true ) ? $v : 3 );
+			return array( 'valid' => true, 'value' => in_array( $v, array( 2, 3 ), true ) ? $v : 2 );
 		case 'toc_position':
 			$v = sanitize_key( (string) $value );
 			return array( 'valid' => true, 'value' => in_array( $v, array( 'top', 'before_heading', 'after_paragraph', 'manual' ), true ) ? $v : 'before_heading' );
