@@ -571,6 +571,20 @@ function sseo_tools_handle_post() {
 		$settings['robots_txt_custom']   = sseo_robots_txt_sanitize( isset( $_POST['robots_txt_custom'] ) && is_scalar( $_POST['robots_txt_custom'] ) ? wp_unslash( $_POST['robots_txt_custom'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
 		update_option( SSEO_OPTION_SETTINGS, $settings );
 		$result['notice'] = array( 'success', __( 'robots.txt saved.', 'soradigital-seo-optimizer' ) );
+	} elseif ( 'save_htaccess' === $action ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$result['notice'] = array( 'error', __( 'Only administrators can edit the .htaccess file.', 'soradigital-seo-optimizer' ) );
+		} elseif ( function_exists( 'sseo_htaccess_write' ) ) {
+			$htaccess_result = sseo_htaccess_write( isset( $_POST['htaccess_content'] ) && is_scalar( $_POST['htaccess_content'] ) ? wp_unslash( $_POST['htaccess_content'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+			$result['notice'] = ! empty( $htaccess_result['ok'] ) ? array( 'success', __( '.htaccess saved. The previous content is kept as a backup below.', 'soradigital-seo-optimizer' ) ) : array( 'error', (string) $htaccess_result['error'] );
+		}
+	} elseif ( 'restore_htaccess' === $action ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$result['notice'] = array( 'error', __( 'Only administrators can restore the .htaccess file.', 'soradigital-seo-optimizer' ) );
+		} elseif ( function_exists( 'sseo_htaccess_restore' ) ) {
+			$htaccess_result = sseo_htaccess_restore();
+			$result['notice'] = ! empty( $htaccess_result['ok'] ) ? array( 'success', __( '.htaccess backup restored. The content you replaced is now the backup.', 'soradigital-seo-optimizer' ) ) : array( 'error', (string) $htaccess_result['error'] );
+		}
 	}
 	return $result;
 }
@@ -603,6 +617,7 @@ function sseo_render_tools_page() {
 		'database' => array( 'dashicons-database', __( 'Database Tools', 'soradigital-seo-optimizer' ) ),
 		'transfer' => array( 'dashicons-migrate', __( 'Import & Export', 'soradigital-seo-optimizer' ) ),
 		'robots'   => array( 'dashicons-editor-code', __( 'robots.txt', 'soradigital-seo-optimizer' ) ),
+		'htaccess' => array( 'dashicons-admin-generic', __( '.htaccess', 'soradigital-seo-optimizer' ) ),
 	);
 	echo '<div class="sseo-settings-tabs" id="sseo-tools-tabs">';
 	echo '<div class="sseo-tabs-nav" role="tablist" aria-label="' . esc_attr__( 'Status & Tools', 'soradigital-seo-optimizer' ) . '">';
@@ -729,6 +744,13 @@ function sseo_render_tools_page() {
 	/* robots.txt section. */
 	echo '<section role="tabpanel" id="sseo-panel-robots" aria-labelledby="sseo-tab-robots" class="sseo-tab-panel">';
 	sseo_robots_txt_render_section();
+	echo '</section>';
+
+	/* .htaccess section. */
+	echo '<section role="tabpanel" id="sseo-panel-htaccess" aria-labelledby="sseo-tab-htaccess" class="sseo-tab-panel">';
+	if ( function_exists( 'sseo_htaccess_render_section' ) ) {
+		sseo_htaccess_render_section();
+	}
 	echo '</section>';
 
 	echo '</div>';

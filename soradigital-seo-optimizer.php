@@ -3,7 +3,7 @@
  * Plugin Name:       SoraDigital SEO Optimizer
  * Plugin URI:        https://sora.ai.in/soraseo/
  * Description:       Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free.
- * Version:           2.15.6
+ * Version:           2.16.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sora Digital
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSEO_VERSION', '2.15.6' );
+define( 'SSEO_VERSION', '2.16.0' );
 define( 'SSEO_OPTION_SETTINGS', 'sseo_settings' );
 define( 'SSEO_OPTION_DB_VERSION', 'sseo_db_version' );
 define( 'SSEO_DIR', plugin_dir_path( __FILE__ ) );
@@ -45,6 +45,9 @@ require_once SSEO_DIR . 'modules/indexnow.php';
 require_once SSEO_DIR . 'modules/gsc.php';
 require_once SSEO_DIR . 'modules/settings-transfer.php';
 require_once SSEO_DIR . 'modules/bulk-meta.php';
+require_once SSEO_DIR . 'modules/llms.php';
+require_once SSEO_DIR . 'modules/rss.php';
+require_once SSEO_DIR . 'modules/htaccess.php';
 require_once SSEO_DIR . 'modules/status-tools.php';
 require_once SSEO_DIR . 'modules/wizard.php';
 
@@ -129,6 +132,13 @@ function sseo_default_settings() {
 		'breadcrumb_separator' => '›',
 		'breadcrumb_home_label' => '',
 		'robots_txt_custom' => '',
+		'llms_enabled'      => 0,
+		'llms_post_types'   => array( 'post', 'page' ),
+		'llms_taxonomies'   => array(),
+		'llms_max_items'    => 100,
+		'llms_include_excerpt' => 1,
+		'rss_before'        => '',
+		'rss_after'         => '',
 		'min_role'          => 'administrator',
 	);
 }
@@ -222,6 +232,9 @@ function sseo_activate() {
 	if ( function_exists( 'sseo_indexnow_rewrite' ) ) {
 		sseo_indexnow_rewrite();
 	}
+	if ( function_exists( 'sseo_llms_rewrite' ) ) {
+		sseo_llms_rewrite();
+	}
 	if ( $fresh_install && function_exists( 'sseo_wizard_mark_fresh_install' ) ) {
 		sseo_wizard_mark_fresh_install();
 	}
@@ -251,6 +264,9 @@ function sseo_maybe_upgrade() {
 	}
 	if ( function_exists( 'sseo_indexnow_rewrite' ) ) {
 		sseo_indexnow_rewrite();
+	}
+	if ( function_exists( 'sseo_llms_rewrite' ) ) {
+		sseo_llms_rewrite();
 	}
 	flush_rewrite_rules( false );
 	update_option( SSEO_OPTION_DB_VERSION, SSEO_VERSION );
@@ -461,6 +477,34 @@ function sseo_handle_save_settings() {
 	$settings['local_map_url'] = isset( $_POST['local_map_url'] ) ? esc_url_raw( wp_unslash( $_POST['local_map_url'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['breadcrumb_separator']  = isset( $_POST['breadcrumb_separator'] ) ? sanitize_text_field( wp_unslash( $_POST['breadcrumb_separator'] ) ) : '›'; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['breadcrumb_home_label'] = isset( $_POST['breadcrumb_home_label'] ) ? sanitize_text_field( wp_unslash( $_POST['breadcrumb_home_label'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$settings['llms_enabled']         = isset( $_POST['llms_enabled'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	$settings['llms_include_excerpt'] = isset( $_POST['llms_include_excerpt'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	$llms_max_items                   = isset( $_POST['llms_max_items'] ) ? absint( $_POST['llms_max_items'] ) : 100; // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+	$settings['llms_max_items']       = max( 1, min( 1000, $llms_max_items ) );
+	$llms_post_types = array();
+	if ( isset( $_POST['llms_post_types'] ) && is_array( $_POST['llms_post_types'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+		$public_post_types = get_post_types( array( 'public' => true ), 'names' );
+		foreach ( wp_unslash( $_POST['llms_post_types'] ) as $llms_pt ) { // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+			$llms_pt = is_scalar( $llms_pt ) ? sanitize_key( (string) $llms_pt ) : '';
+			if ( '' !== $llms_pt && 'attachment' !== $llms_pt && in_array( $llms_pt, $public_post_types, true ) ) {
+				$llms_post_types[] = $llms_pt;
+			}
+		}
+	}
+	$settings['llms_post_types'] = array_values( array_unique( $llms_post_types ) );
+	$llms_taxonomies = array();
+	if ( isset( $_POST['llms_taxonomies'] ) && is_array( $_POST['llms_taxonomies'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+		$public_taxonomies = get_taxonomies( array( 'public' => true ), 'names' );
+		foreach ( wp_unslash( $_POST['llms_taxonomies'] ) as $llms_tax ) { // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+			$llms_tax = is_scalar( $llms_tax ) ? sanitize_key( (string) $llms_tax ) : '';
+			if ( '' !== $llms_tax && 'post_format' !== $llms_tax && in_array( $llms_tax, $public_taxonomies, true ) ) {
+				$llms_taxonomies[] = $llms_tax;
+			}
+		}
+	}
+	$settings['llms_taxonomies'] = array_values( array_unique( $llms_taxonomies ) );
+	$settings['rss_before'] = isset( $_POST['rss_before'] ) ? wp_kses_post( wp_unslash( $_POST['rss_before'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+	$settings['rss_after']  = isset( $_POST['rss_after'] ) ? wp_kses_post( wp_unslash( $_POST['rss_after'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
 	if ( current_user_can( 'manage_options' ) ) {
 		$min_role_raw          = isset( $_POST['min_role'] ) && is_scalar( $_POST['min_role'] ) ? sanitize_key( wp_unslash( $_POST['min_role'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$settings['min_role']  = in_array( $min_role_raw, array( 'administrator', 'editor', 'author' ), true ) ? $min_role_raw : 'administrator';
@@ -700,6 +744,7 @@ function sseo_render_dashboard() {
 		'schema'   => array( 'dashicons-editor-code', __( 'Schema', 'soradigital-seo-optimizer' ) ),
 		'toc'      => array( 'dashicons-list-view', __( 'Table of Contents', 'soradigital-seo-optimizer' ) ),
 		'sitemap'  => array( 'dashicons-admin-site', __( 'Sitemap', 'soradigital-seo-optimizer' ) ),
+		'feeds'    => array( 'dashicons-rss', __( 'llms.txt & RSS', 'soradigital-seo-optimizer' ) ),
 		'hreflang' => array( 'dashicons-translation', __( 'Hreflang', 'soradigital-seo-optimizer' ) ),
 		'gsc'      => array( 'dashicons-search', __( 'Search Console', 'soradigital-seo-optimizer' ) ),
 		'webmaster' => array( 'dashicons-shield', __( 'Webmaster Tools', 'soradigital-seo-optimizer' ) ),
@@ -852,6 +897,9 @@ function sseo_render_dashboard() {
 		echo '</select></td></tr>';
 	}
 	echo '</table>';
+	if ( function_exists( 'sseo_schema_rich_results_url' ) ) {
+		echo '<p><a class="button" href="' . esc_url( sseo_schema_rich_results_url( home_url( '/' ) ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Test Homepage in Google Rich Results Test', 'soradigital-seo-optimizer' ) . '</a> <span style="color:#666;">' . esc_html__( 'Opens Google\'s Rich Results Test for your homepage in a new tab. Each post\'s Schema meta box has the same check for that post\'s own URL.', 'soradigital-seo-optimizer' ) . '</span></p>';
+	}
 	echo '</section>';
 
 	echo '<section role="tabpanel" id="sseo-panel-toc" aria-labelledby="sseo-tab-toc" class="sseo-tab-panel">';
@@ -882,6 +930,43 @@ function sseo_render_dashboard() {
 	echo '<table class="form-table">';
 	echo '<tr><th>' . esc_html__( 'WordPress Core Sitemap', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="sitemap_disable_core" value="1"' . checked( true, ! empty( $settings['sitemap_disable_core'] ), false ) . '> ' . esc_html__( 'Disable the WordPress core sitemap', 'soradigital-seo-optimizer' ) . '</label><p style="color:#666;">' . wp_kses_post( __( 'When active, the built-in WordPress <code>/wp-sitemap.xml</code> generator is disabled and requests to it (including its sub-sitemaps) are 301-redirected to SoraDigital SEO Optimizer\'s <code>/sitemap.xml</code>, so two sitemaps never compete. Applies only while there is no other SEO plugin conflict.', 'soradigital-seo-optimizer' ) ) . '</p></td></tr>';
 	echo '<tr><th>' . esc_html__( 'Image Sitemap', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="sitemap_images" value="1"' . checked( true, ! empty( $settings['sitemap_images'] ), false ) . '> ' . esc_html__( 'Include images in the post sitemap', 'soradigital-seo-optimizer' ) . '</label><p style="color:#666;">' . wp_kses_post( __( 'When active, each post URL in the sitemap includes <code>&lt;image:image&gt;</code> for the featured image and the images in the article body (max 20 per post, duplicates removed), complete with the image title from the alt text when available — helping images get indexed too.', 'soradigital-seo-optimizer' ) ) . '</p></td></tr>';
+	echo '</table>';
+	echo '</section>';
+
+	echo '<section role="tabpanel" id="sseo-panel-feeds" aria-labelledby="sseo-tab-feeds" class="sseo-tab-panel">';
+	echo '<h2>llms.txt</h2>';
+	echo '<p style="color:#666;">' . wp_kses_post( __( 'A Markdown site map at <code>/llms.txt</code> that helps AI crawlers and answer engines discover your most important content (the llmstxt.org format). It is generated dynamically — no physical file is created — and cached for one hour.', 'soradigital-seo-optimizer' ) ) . '</p>';
+	echo '<table class="form-table">';
+	echo '<tr><th>' . esc_html__( 'Enable llms.txt', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="llms_enabled" value="1"' . checked( true, ! empty( $settings['llms_enabled'] ), false ) . '> ' . esc_html__( 'Serve /llms.txt', 'soradigital-seo-optimizer' ) . '</label>';
+	if ( ! empty( $settings['llms_enabled'] ) ) {
+		echo ' <a href="' . esc_url( home_url( '/llms.txt' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'View llms.txt', 'soradigital-seo-optimizer' ) . '</a>';
+	}
+	echo '</td></tr>';
+	echo '<tr><th>' . esc_html__( 'Post Types', 'soradigital-seo-optimizer' ) . '</th><td>';
+	foreach ( $types as $llms_pt_obj ) {
+		if ( 'attachment' === $llms_pt_obj->name ) {
+			continue;
+		}
+		echo '<label style="display:block;margin:2px 0;"><input type="checkbox" name="llms_post_types[]" value="' . esc_attr( $llms_pt_obj->name ) . '"' . checked( true, in_array( $llms_pt_obj->name, (array) $settings['llms_post_types'], true ), false ) . '> ' . esc_html( $llms_pt_obj->label ) . ' (<code>' . esc_html( $llms_pt_obj->name ) . '</code>)</label>';
+	}
+	echo '<p style="color:#666;">' . esc_html__( 'One section per post type, newest first. Password-protected and noindex posts are skipped.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
+	echo '<tr><th>' . esc_html__( 'Taxonomies', 'soradigital-seo-optimizer' ) . '</th><td>';
+	foreach ( get_taxonomies( array( 'public' => true ), 'objects' ) as $llms_tax_obj ) {
+		if ( 'post_format' === $llms_tax_obj->name ) {
+			continue;
+		}
+		echo '<label style="display:block;margin:2px 0;"><input type="checkbox" name="llms_taxonomies[]" value="' . esc_attr( $llms_tax_obj->name ) . '"' . checked( true, in_array( $llms_tax_obj->name, (array) $settings['llms_taxonomies'], true ), false ) . '> ' . esc_html( $llms_tax_obj->label ) . ' (<code>' . esc_html( $llms_tax_obj->name ) . '</code>)</label>';
+	}
+	echo '<p style="color:#666;">' . esc_html__( 'One section per taxonomy with its non-empty terms.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
+	echo '<tr><th><label for="sseo_llms_max">' . esc_html__( 'Max Items per Section', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_llms_max" type="number" name="llms_max_items" min="1" max="1000" step="1" class="small-text" value="' . esc_attr( (string) (int) $settings['llms_max_items'] ) . '"></td></tr>';
+	echo '<tr><th>' . esc_html__( 'Excerpts', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="llms_include_excerpt" value="1"' . checked( true, ! empty( $settings['llms_include_excerpt'] ), false ) . '> ' . esc_html__( 'Include a short excerpt after each link', 'soradigital-seo-optimizer' ) . '</label></td></tr>';
+	echo '</table>';
+
+	echo '<h2>' . esc_html__( 'RSS Feed Content', 'soradigital-seo-optimizer' ) . '</h2>';
+	echo '<p style="color:#666;">' . wp_kses_post( __( 'Optional content added before and/or after every item in your RSS feeds — for example a link back to the original article, so scraped copies still point home. Variables: <code>%title%</code> (post title), <code>%url%</code> (post URL), <code>%site%</code> (site name). Basic HTML such as links is allowed; plain text is wrapped in a paragraph automatically. Leave both empty to keep feeds unchanged.', 'soradigital-seo-optimizer' ) ) . '</p>';
+	echo '<table class="form-table">';
+	echo '<tr><th><label for="sseo_rss_before">' . esc_html__( 'Content Before Each Item', 'soradigital-seo-optimizer' ) . '</label></th><td><textarea id="sseo_rss_before" name="rss_before" rows="3" class="large-text">' . esc_textarea( $settings['rss_before'] ) . '</textarea></td></tr>';
+	echo '<tr><th><label for="sseo_rss_after">' . esc_html__( 'Content After Each Item', 'soradigital-seo-optimizer' ) . '</label></th><td><textarea id="sseo_rss_after" name="rss_after" rows="3" class="large-text" placeholder="' . esc_attr( 'Read the original at %site%: %url%' ) . '">' . esc_textarea( $settings['rss_after'] ) . '</textarea></td></tr>';
 	echo '</table>';
 	echo '</section>';
 

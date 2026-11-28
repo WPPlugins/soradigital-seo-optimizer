@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.6
+Stable tag: 2.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,10 @@ SoraDigital SEO Optimizer is a full-featured SEO plugin built around one simple 
 * A bulk meta editor for fixing SEO titles, descriptions and focus keywords across many posts at once, and settings export/import as JSON — configuration only; keys and data never travel.
 * Webmaster verification for Google, Bing, Baidu, Yandex, Pinterest and Norton Safe Web (plus custom meta tags): paste the code or the full meta tag — the code is extracted automatically — and the tags are printed in the head while head output is active.
 * A Status & Tools page: a copyable system status report (plugin, WordPress, theme, plugins, server, database, constants, filesystem permissions) with a read-only error log viewer, plus database maintenance tools — clear the plugin cache/transients, clear the 404 log, re-create missing plugin tables, and recalculate all SEO scores in batches.
+* An **llms.txt generator** (llmstxt.org format): a Markdown site map at `/llms.txt` for AI crawlers and answer engines, generated dynamically and cached — pick the post types and taxonomies to include, cap the items per section, and optionally append a short excerpt to every link. Password-protected and noindex content is skipped. Off by default.
+* An **.htaccess editor** next to the robots.txt editor (Apache/LiteSpeed, administrators only): view and edit the file with a writability check, a clear breakage warning, and a one-step backup stored before every save that can be restored with one click — restoring swaps the backup with the current content, so it can itself be undone. Nothing is ever changed without an explicit save.
+* **RSS feed content**: optional content before and/or after every feed item (with `%title%`, `%url%` and `%site%` variables) — for example a link back to the original article, so scraped copies still point home. Empty by default; feeds are untouched until you write something.
+* A **Validate with Google Rich Results Test** button in every post's Schema meta box (and a homepage test link in the Schema settings) that opens Google's tester for the live URL in a new tab — disabled with an explanation until the post is published.
 
 **Switching is safe**
 
@@ -106,6 +110,12 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.16.0 =
+* New: **llms.txt generator** — an optional Markdown site map at `/llms.txt` (llmstxt.org format) for AI crawlers and answer engines. Settings → llms.txt & RSS: enable toggle, post type and taxonomy sections, max items per section, and optional excerpts after each link. Served dynamically with a one-hour cache that refreshes when content changes; password-protected and noindex content is skipped. Off by default.
+* New: **.htaccess editor** on the Status & Tools page, next to the robots.txt editor. Apache/LiteSpeed only (other servers get a clear notice instead of an editor), administrators only, with a writability check and a prominent warning that invalid rules can break the site. Every save first stores the previous content as a backup; Restore swaps the backup with the current content, so a restore can itself be undone. The file is never modified without an explicit save.
+* New: **RSS feed content** — optional content before and/or after every RSS feed item, with `%title%`, `%url%` and `%site%` variables and basic HTML allowed (plain text is wrapped in a paragraph). Empty by default, so feeds are unchanged until you write something.
+* New: **Validate with Google Rich Results Test** button in the post Schema meta box — opens Google's tester for the post's live URL in a new tab; disabled with a tooltip until the post is published. The Schema settings tab links the same test for the homepage.
 
 = 2.15.6 =
 * New: migration now cleans stale `Sitemap:` lines out of robots.txt — a previous SEO plugin often leaves its own sitemap URL behind (for example `sitemap_index.xml` or `wp-sitemap.xml`), which keeps pointing search engines at a sitemap that no longer exists after switching. The new "robots.txt Cleanup" section on the Migration page shows exactly which lines will be removed before anything changes, keeps exactly one canonical `Sitemap:` line for this plugin's sitemap, and leaves the rest of robots.txt untouched; the setup wizard runs the same cleanup automatically as part of its import step.

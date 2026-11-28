@@ -94,6 +94,18 @@ function sseo_settings_sanitize_value( $key, $value ) {
 		}
 		return array( 'valid' => true, 'value' => array_values( array_unique( $list ) ) );
 	}
+	if ( 'llms_post_types' === $key || 'llms_taxonomies' === $key ) {
+		if ( ! is_array( $value ) ) {
+			return $invalid;
+		}
+		$list = array();
+		foreach ( $value as $slug ) {
+			if ( is_scalar( $slug ) && '' !== sanitize_key( (string) $slug ) ) {
+				$list[] = sanitize_key( (string) $slug );
+			}
+		}
+		return array( 'valid' => true, 'value' => array_values( array_unique( $list ) ) );
+	}
 	if ( 'indexnow_key' === $key ) {
 		$v = is_scalar( $value ) ? (string) $value : '';
 		$ok = function_exists( 'sseo_indexnow_key_valid' ) ? sseo_indexnow_key_valid( $v ) : 1 === preg_match( '/^[a-f0-9]{32}$/', $v );
@@ -111,6 +123,8 @@ function sseo_settings_sanitize_value( $key, $value ) {
 		case 'toc_enabled':
 		case 'toc_numbering':
 		case 'toc_collapse':
+		case 'llms_enabled':
+		case 'llms_include_excerpt':
 		case 'indexnow_enabled':
 		case 'disable_date_archives':
 		case 'disable_author_archives':
@@ -184,6 +198,11 @@ function sseo_settings_sanitize_value( $key, $value ) {
 		case 'gsc_days':
 			$v = (int) $value;
 			return array( 'valid' => true, 'value' => in_array( $v, array( 7, 28, 90 ), true ) ? $v : 28 );
+		case 'llms_max_items':
+			return array( 'valid' => true, 'value' => max( 1, min( 1000, (int) $value ) ) );
+		case 'rss_before':
+		case 'rss_after':
+			return array( 'valid' => true, 'value' => wp_kses_post( (string) $value ) );
 		default:
 			return array( 'valid' => true, 'value' => sanitize_text_field( (string) $value ) );
 	}

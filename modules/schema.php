@@ -1276,6 +1276,27 @@ function sseo_output_archive_schema() {
 
 /* Schema meta box. */
 
+/** Builds the Google Rich Results Test URL for a public post URL. */
+function sseo_schema_rich_results_url( $permalink ) {
+	$permalink = trim( (string) $permalink );
+	if ( '' === $permalink ) {
+		return '';
+	}
+	return 'https://search.google.com/test/rich-results?url=' . rawurlencode( $permalink );
+}
+
+/** Renders the Rich Results Test link for a post, disabled until the post is published. */
+function sseo_schema_validate_link_html( $post ) {
+	$label = __( 'Validate with Google Rich Results Test', 'soradigital-seo-optimizer' );
+	if ( $post && 'publish' === $post->post_status ) {
+		$url = sseo_schema_rich_results_url( get_permalink( $post ) );
+		if ( '' !== $url ) {
+			return '<a class="button" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $label ) . '</a>';
+		}
+	}
+	return '<button type="button" class="button" disabled title="' . esc_attr__( 'Publish the post first — Google can only test live URLs.', 'soradigital-seo-optimizer' ) . '">' . esc_html( $label ) . '</button>';
+}
+
 add_action( 'add_meta_boxes', 'sseo_add_schema_meta_box' );
 function sseo_add_schema_meta_box() {
 	foreach ( get_post_types( array( 'public' => true ) ) as $pt ) {
@@ -1335,6 +1356,7 @@ function sseo_render_schema_box( $post ) {
 	echo '</select></p>';
 	$current_note = isset( $types[ $type ]['status_note'] ) ? $types[ $type ]['status_note'] : '';
 	echo '<p class="description" id="sseo_schema_status_note" style="margin-top:-6px;">' . esc_html( $current_note ) . '</p>';
+	echo '<p>' . sseo_schema_validate_link_html( $post ) . ' <span class="description">' . esc_html__( 'Opens Google\'s Rich Results Test for this post\'s live URL in a new tab.', 'soradigital-seo-optimizer' ) . '</span></p>'; // phpcs:ignore WordPress.Security.EscapeOutput
 
 	foreach ( $types as $slug => $def ) {
 		if ( empty( $def['fields'] ) ) {

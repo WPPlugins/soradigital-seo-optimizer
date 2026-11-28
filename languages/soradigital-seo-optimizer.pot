@@ -1,0 +1,4092 @@
+# Copyright (C) 2026 Sora Digital
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SoraDigital SEO Optimizer 2.15.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/soradigital-seo-optimizer\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T13:45:13+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: soradigital-seo-optimizer\n"
+
+#. Plugin Name of the plugin
+#: soradigital-seo-optimizer.php
+msgid "SoraDigital SEO Optimizer"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: soradigital-seo-optimizer.php
+msgid "https://sora.ai.in/soraseo/"
+msgstr ""
+
+#. Description of the plugin
+#: soradigital-seo-optimizer.php
+msgid "Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free."
+msgstr ""
+
+#. Author of the plugin
+#: soradigital-seo-optimizer.php
+msgid "Sora Digital"
+msgstr ""
+
+#: modules/breadcrumb.php:33
+msgid "Breadcrumb"
+msgstr ""
+
+#: modules/bulk-meta.php:42
+msgid "Bulk Meta Editor — SoraDigital SEO Optimizer"
+msgstr ""
+
+#: modules/bulk-meta.php:43
+#: modules/bulk-meta.php:134
+msgid "Bulk Meta Editor"
+msgstr ""
+
+#: modules/bulk-meta.php:105
+#: modules/gsc.php:922
+#: modules/gsc.php:1042
+#: modules/gsc.php:1054
+#: modules/health.php:395
+#: modules/indexing.php:791
+#: modules/migration.php:1528
+#: modules/redirects.php:711
+#: modules/settings-transfer.php:231
+#: modules/status-tools.php:580
+#: modules/wizard.php:318
+#: soradigital-seo-optimizer.php:640
+msgid "You do not have access."
+msgstr ""
+
+#: modules/bulk-meta.php:136
+#, php-format
+msgid "Bulk meta saved: %d updated."
+msgstr ""
+
+#: modules/bulk-meta.php:138
+msgid "Edit the SEO title, meta description, and focus keyword of published content in bulk. Only rows you actually change are saved, and the SEO score of each changed item is recalculated right away."
+msgstr ""
+
+#: modules/bulk-meta.php:142
+msgid "Search titles…"
+msgstr ""
+
+#: modules/bulk-meta.php:144
+msgid "All types"
+msgstr ""
+
+#: modules/bulk-meta.php:150
+msgid "Filter"
+msgstr ""
+
+#: modules/bulk-meta.php:153
+msgid "No published content matches."
+msgstr ""
+
+#: modules/bulk-meta.php:161
+#: modules/gsc.php:901
+#: modules/health.php:472
+#: modules/health.php:592
+#: modules/health.php:612
+msgid "Title"
+msgstr ""
+
+#: modules/bulk-meta.php:162
+#: modules/meta.php:797
+msgid "SEO Title"
+msgstr ""
+
+#: modules/bulk-meta.php:163
+msgid "Meta Description"
+msgstr ""
+
+#: modules/bulk-meta.php:164
+msgid "Focus Keyword"
+msgstr ""
+
+#: modules/bulk-meta.php:165
+msgid "Score"
+msgstr ""
+
+#: modules/bulk-meta.php:174
+#: modules/health.php:474
+#: modules/health.php:594
+#: modules/health.php:614
+#: modules/redirects.php:762
+msgid "Edit"
+msgstr ""
+
+#: modules/bulk-meta.php:174
+msgid "View"
+msgstr ""
+
+#: modules/bulk-meta.php:206
+msgid "Save Changes"
+msgstr ""
+
+#: modules/faq.php:11
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: modules/gsc.php:117
+msgid "Access denied (403): the selected project's service account is not yet a user of this Search Console property. Add that service account email under Search Console → Settings → Users and permissions (the Owner role is safest), then Refresh the data."
+msgstr ""
+
+#: modules/gsc.php:120
+msgid "Property not found (404): check the GSC Property field in Settings. The URL-prefix format must exactly match what is registered in Search Console, including the protocol and www (e.g. https://www.example.com/), or use the domain format sc-domain:example.com."
+msgstr ""
+
+#: modules/gsc.php:123
+msgid "Authentication failed (401): the Google token was rejected. Try Refreshing the data; if it persists, check this project's service account key in the Indexing API submenu."
+msgstr ""
+
+#: modules/gsc.php:126
+msgid "Search Console API quota exhausted (429): wait a few minutes, then Refresh the data again."
+msgstr ""
+
+#: modules/gsc.php:129
+msgid "No response from Google: check the server's internet connection, then try again."
+msgstr ""
+
+#: modules/gsc.php:131
+#, php-format
+msgid "Google replied HTTP %d: Search Console data could not be fetched yet. Wait a moment, then Refresh the data."
+msgstr ""
+
+#: modules/gsc.php:138
+msgid "Indexed"
+msgstr ""
+
+#: modules/gsc.php:139
+msgid "Not indexed"
+msgstr ""
+
+#: modules/gsc.php:140
+msgid "Error"
+msgstr ""
+
+#: modules/gsc.php:141
+msgid "Unknown"
+msgstr ""
+
+#: modules/gsc.php:311
+msgid "Improved"
+msgstr ""
+
+#: modules/gsc.php:314
+msgid "Dropped"
+msgstr ""
+
+#: modules/gsc.php:366
+msgid "The Indexing API module is not available to read the service account key."
+msgstr ""
+
+#: modules/gsc.php:370
+#: modules/indexing.php:279
+#, php-format
+msgid "The private_key cannot be read for %s"
+msgstr ""
+
+#: modules/gsc.php:388
+#: modules/indexing.php:297
+#, php-format
+msgid "OpenSSL failed to load the private_key for %s"
+msgstr ""
+
+#: modules/gsc.php:393
+#: modules/indexing.php:302
+#, php-format
+msgid "JWT signing failed for %s"
+msgstr ""
+
+#: modules/gsc.php:413
+#: modules/indexing.php:322
+#, php-format
+msgid "Requesting an access token failed (%1$s): %2$s"
+msgstr ""
+
+#: modules/gsc.php:494
+#: modules/gsc.php:570
+msgid "The Search Console property could not be determined: fill in the GSC Property field in the SoraDigital SEO Optimizer Settings (or check the site URL in General Settings)."
+msgstr ""
+
+#: modules/gsc.php:499
+#: modules/gsc.php:574
+msgid "No service account key yet: add a service account JSON first in the Indexing API submenu — this module uses the same key."
+msgstr ""
+
+#: modules/gsc.php:620
+#: modules/gsc.php:1119
+#: modules/gsc.php:1126
+msgid "No Search Console data for this URL yet."
+msgstr ""
+
+#: modules/gsc.php:703
+msgid "never"
+msgstr ""
+
+#: modules/gsc.php:710
+msgid "No data rows in this range."
+msgstr ""
+
+#: modules/gsc.php:714
+#: modules/gsc.php:1130
+msgid "Clicks"
+msgstr ""
+
+#: modules/gsc.php:714
+#: modules/gsc.php:1131
+msgid "Impressions"
+msgstr ""
+
+#: modules/gsc.php:714
+#: modules/gsc.php:877
+#: modules/gsc.php:1133
+msgid "Position"
+msgstr ""
+
+#: modules/gsc.php:716
+#: modules/gsc.php:877
+msgid "Prev."
+msgstr ""
+
+#: modules/gsc.php:716
+#: modules/gsc.php:877
+msgid "Change"
+msgstr ""
+
+#: modules/gsc.php:767
+msgid "Search Console data refreshed."
+msgstr ""
+
+#: modules/gsc.php:821
+msgid "Keyword position snapshot saved."
+msgstr ""
+
+#: modules/gsc.php:823
+msgid "The snapshot could not be taken — check the Search Console configuration above."
+msgstr ""
+
+#: modules/gsc.php:825
+#, php-format
+msgid "Index status checked for %d URL(s)."
+msgstr ""
+
+#: modules/gsc.php:827
+#: modules/gsc.php:1074
+msgid "The index status check failed — check the Search Console configuration above."
+msgstr ""
+
+#: modules/gsc.php:847
+msgid "Keyword Position History"
+msgstr ""
+
+#: modules/gsc.php:850
+msgid "Take snapshot now"
+msgstr ""
+
+#: modules/gsc.php:850
+msgid "A snapshot stores the current top keywords and their average positions (same data range as above). Snapshots are also taken automatically every week; at most 26 are kept."
+msgstr ""
+
+#: modules/gsc.php:852
+msgid "No snapshots yet. Take the first snapshot to start tracking keyword position changes."
+msgstr ""
+
+#: modules/gsc.php:855
+msgid "Snapshot"
+msgstr ""
+
+#: modules/gsc.php:855
+msgid "Keywords"
+msgstr ""
+
+#: modules/gsc.php:872
+#, php-format
+msgid "Biggest changes between the last two snapshots (%1$s → %2$s):"
+msgstr ""
+
+#: modules/gsc.php:874
+msgid "No position changes between the last two snapshots."
+msgstr ""
+
+#: modules/gsc.php:877
+#: modules/gsc.php:979
+#: modules/gsc.php:1138
+msgid "Keyword"
+msgstr ""
+
+#: modules/gsc.php:890
+#: modules/gsc.php:901
+#: modules/gsc.php:1088
+msgid "Index Status"
+msgstr ""
+
+#: modules/gsc.php:891
+msgid "Index status comes from the URL Inspection API and is cached per post for 24 hours. Checking sends only that post's URL to Google."
+msgstr ""
+
+#: modules/gsc.php:894
+msgid "Check first 20 unchecked"
+msgstr ""
+
+#: modules/gsc.php:894
+msgid "Checks up to 20 published posts/pages below whose cached status is missing or older than 24 hours."
+msgstr ""
+
+#: modules/gsc.php:898
+msgid "No published posts or pages yet."
+msgstr ""
+
+#: modules/gsc.php:901
+#: modules/gsc.php:1097
+msgid "Last crawled"
+msgstr ""
+
+#: modules/gsc.php:906
+#: modules/gsc.php:1090
+msgid "Not checked yet"
+msgstr ""
+
+#: modules/gsc.php:909
+#: modules/gsc.php:1099
+#, php-format
+msgid "Checked: %s"
+msgstr ""
+
+#: modules/gsc.php:915
+msgid "Check"
+msgstr ""
+
+#: modules/gsc.php:942
+#, php-format
+msgid "Property: <strong>%1$s</strong> · Range: <strong>%2$s days</strong> (%3$s to %4$s) · Data last updated: <strong>%5$s</strong>. Google data is delayed by about 3 days; change the property/project/range in <a href=\"%6$s\">Settings</a>."
+msgstr ""
+
+#: modules/gsc.php:945
+msgid "Refresh data"
+msgstr ""
+
+#: modules/gsc.php:945
+msgid "Fetches fresh data from Google now (bypasses the 12-hour cache)."
+msgstr ""
+
+#: modules/gsc.php:952
+msgid "The latest fetch failed — the numbers below are the last stored data."
+msgstr ""
+
+#: modules/gsc.php:957
+msgid "Total Clicks"
+msgstr ""
+
+#: modules/gsc.php:958
+msgid "Total Impressions"
+msgstr ""
+
+#: modules/gsc.php:959
+msgid "Average CTR"
+msgstr ""
+
+#: modules/gsc.php:960
+msgid "Average Position"
+msgstr ""
+
+#: modules/gsc.php:966
+msgid "The average position is an impression-weighted average. CTR is calculated from total clicks ÷ total impressions for this range."
+msgstr ""
+
+#: modules/gsc.php:968
+msgid "Top Pages"
+msgstr ""
+
+#: modules/gsc.php:972
+msgid "Page"
+msgstr ""
+
+#: modules/gsc.php:975
+msgid "Top Keywords"
+msgstr ""
+
+#: modules/gsc.php:1072
+msgid "Index status checked."
+msgstr ""
+
+#: modules/gsc.php:1080
+msgid "Indexing API submission failed."
+msgstr ""
+
+#: modules/gsc.php:1082
+msgid "Already submitted recently (anti-duplicate window) — not sent again."
+msgstr ""
+
+#: modules/gsc.php:1084
+msgid "The URL was submitted via the Indexing API."
+msgstr ""
+
+#: modules/gsc.php:1102
+msgid "Check index status"
+msgstr ""
+
+#: modules/gsc.php:1104
+msgid "Submit via Indexing API"
+msgstr ""
+
+#: modules/gsc.php:1114
+msgid "Search Console statistics will appear here after this content is published and starts appearing in Google search results."
+msgstr ""
+
+#: modules/gsc.php:1129
+#, php-format
+msgid "This URL's performance, <strong>%1$s days</strong> (%2$s to %3$s): "
+msgstr ""
+
+#: modules/gsc.php:1137
+msgid "Top keywords for this URL:"
+msgstr ""
+
+#: modules/gsc.php:1140
+#, php-format
+msgid "Data updated: %s · The site summary &amp; the Refresh button are in the <strong>Search Console</strong> submenu."
+msgstr ""
+
+#: modules/health.php:345
+msgid "Content Health — SoraDigital SEO Optimizer"
+msgstr ""
+
+#: modules/health.php:346
+#: modules/health.php:413
+#: modules/health.php:455
+msgid "Content Health"
+msgstr ""
+
+#: modules/health.php:384
+#: modules/redirects.php:793
+msgid "« Previous"
+msgstr ""
+
+#: modules/health.php:385
+#: modules/redirects.php:794
+msgid "Next »"
+msgstr ""
+
+#: modules/health.php:402
+#, php-format
+msgid "Scan complete: %d posts checked."
+msgstr ""
+
+#: modules/health.php:406
+#, php-format
+msgid "Alt text generated for %1$d images, %2$d skipped (of %3$d scanned); %4$d remaining."
+msgstr ""
+
+#: modules/health.php:413
+msgid "Orphan content, duplicates and missing alt text at a glance."
+msgstr ""
+
+#: modules/health.php:420
+#: modules/health.php:425
+msgid "Scan Now"
+msgstr ""
+
+#: modules/health.php:421
+#, php-format
+msgid "Method: inbound internal links are counted from <code>href</code> attributes in the <code>post_content</code> of published posts (one source post contributes at most 1 per target; self-links are ignored). At most %s of the newest posts are scanned. Results are cached for 12 hours. Links from menus/widgets/sidebars are not counted — this list holds candidates for contextual link stitching, not a verdict."
+msgstr ""
+
+#: modules/health.php:422
+msgid "The duplicate checks compare the effective SEO title (the SEO title meta, falling back to the WordPress post title) and the meta description across all scanned posts. The alt-text check counts body images with a missing or empty alt attribute, plus a featured image without alt text."
+msgstr ""
+
+#: modules/health.php:425
+#, php-format
+msgid "No scan results yet. Click %s."
+msgstr ""
+
+#: modules/health.php:429
+#, php-format
+msgid "Scan results from %1$s — %2$s posts checked"
+msgstr ""
+
+#: modules/health.php:429
+msgid " (maximum limit reached; older posts were not included)"
+msgstr ""
+
+#: modules/health.php:447
+#: modules/health.php:472
+msgid "Inbound Links"
+msgstr ""
+
+#: modules/health.php:448
+msgid "Duplicate Featured Images"
+msgstr ""
+
+#: modules/health.php:449
+msgid "Duplicate SEO Titles"
+msgstr ""
+
+#: modules/health.php:450
+msgid "Duplicate Meta Descriptions"
+msgstr ""
+
+#: modules/health.php:451
+msgid "Images Without Alt Text"
+msgstr ""
+
+#: modules/health.php:452
+msgid "Schema Template Variables"
+msgstr ""
+
+#: modules/health.php:464
+#, php-format
+msgid "Posts with Inbound Links < 2 (%d)"
+msgstr ""
+
+#: modules/health.php:466
+msgid "Clean — every post has at least 2 inbound internal links."
+msgstr ""
+
+#: modules/health.php:472
+#: modules/health.php:612
+msgid "Path"
+msgstr ""
+
+#: modules/health.php:484
+#, php-format
+msgid "Duplicate Featured Images (%d images)"
+msgstr ""
+
+#: modules/health.php:486
+msgid "Clean — no featured image is used by more than one post."
+msgstr ""
+
+#: modules/health.php:492
+#: modules/health.php:568
+msgid "Image"
+msgstr ""
+
+#: modules/health.php:492
+#: modules/health.php:520
+#: modules/health.php:545
+msgid "Used by"
+msgstr ""
+
+#: modules/health.php:498
+#, php-format
+msgid "Attachment #%s"
+msgstr ""
+
+#: modules/health.php:512
+#, php-format
+msgid "Duplicate SEO Titles (%d groups)"
+msgstr ""
+
+#: modules/health.php:514
+msgid "Clean — no SEO title is shared by more than one post."
+msgstr ""
+
+#: modules/health.php:520
+msgid "Duplicated Title"
+msgstr ""
+
+#: modules/health.php:524
+msgid "SEO title"
+msgstr ""
+
+#: modules/health.php:524
+msgid "Post title"
+msgstr ""
+
+#: modules/health.php:537
+#, php-format
+msgid "Duplicate Meta Descriptions (%d groups)"
+msgstr ""
+
+#: modules/health.php:539
+msgid "Clean — no meta description is shared by more than one post."
+msgstr ""
+
+#: modules/health.php:545
+msgid "Duplicated Description"
+msgstr ""
+
+#: modules/health.php:563
+#: soradigital-seo-optimizer.php:731
+msgid "Auto Alt Text"
+msgstr ""
+
+#: modules/health.php:564
+msgid "Generate alt text for media-library images that have none, from the attachment title or file name. Existing alt text is never overwritten, and camera-style or hash-like file names are skipped."
+msgstr ""
+
+#: modules/health.php:565
+#, php-format
+msgid "Images without alt text in the media library: %d"
+msgstr ""
+
+#: modules/health.php:567
+msgid "Preview:"
+msgstr ""
+
+#: modules/health.php:568
+msgid "File Name"
+msgstr ""
+
+#: modules/health.php:568
+msgid "Generated Alt Text"
+msgstr ""
+
+#: modules/health.php:574
+msgid "(skipped — meaningless file name)"
+msgstr ""
+
+#: modules/health.php:581
+#, php-format
+msgid "One run fills at most %d images that still need alt text; images with meaningless file names are skipped without using up the batch, so repeated runs always move forward."
+msgstr ""
+
+#: modules/health.php:582
+msgid "Generate Alt Text"
+msgstr ""
+
+#: modules/health.php:584
+#, php-format
+msgid "Images Without Alt Text (%d posts)"
+msgstr ""
+
+#: modules/health.php:586
+msgid "Clean — every image in the scanned posts has alt text."
+msgstr ""
+
+#: modules/health.php:592
+msgid "Images missing alt"
+msgstr ""
+
+#: modules/health.php:604
+#, php-format
+msgid "Schema Fields with Template Variables (%d posts)"
+msgstr ""
+
+#: modules/health.php:606
+msgid "Clean — no saved schema field contains a template variable."
+msgstr ""
+
+#: modules/health.php:612
+msgid "Fields"
+msgstr ""
+
+#: modules/howto.php:121
+#: modules/schema.php:381
+#, php-format
+msgid "Step %d"
+msgstr ""
+
+#: modules/hreflang.php:215
+msgid "This post's language"
+msgstr ""
+
+#: modules/hreflang.php:217
+msgid "Language counterparts of this post. Each row: fill in the counterpart's <strong>post ID</strong> (its URL is taken from its permalink) <em>or</em> a raw <strong>URL</strong> for counterparts outside this site — if both are filled in, the ID wins — plus the <strong>language code</strong> (e.g. <code>en</code>, <code>en-US</code>). Hreflang tags only appear when this post is published and has at least one published/filled counterpart. Fill in the counterparts on both sides so the tags are reciprocal."
+msgstr ""
+
+#: modules/hreflang.php:220
+msgid "Post ID"
+msgstr ""
+
+#: modules/hreflang.php:221
+msgid "or a raw URL https://…"
+msgstr ""
+
+#: modules/hreflang.php:222
+msgid "language (en)"
+msgstr ""
+
+#: modules/hreflang.php:228
+#, php-format
+msgid "Note: post #%1$d &ldquo;%2$s&rdquo; points to this post as its &lsquo;%3$s&rsquo; counterpart — make sure the list above also points back so the hreflang tags are reciprocal."
+msgstr ""
+
+#: modules/indexing.php:89
+msgid "Every 5 minutes (SoraDigital SEO Optimizer — Indexing API)"
+msgstr ""
+
+#: modules/indexing.php:196
+msgid "The JSON content is invalid."
+msgstr ""
+
+#: modules/indexing.php:199
+msgid "This JSON is not a service account (the type field is not \"service_account\")."
+msgstr ""
+
+#: modules/indexing.php:203
+#, php-format
+msgid "A required field is missing from the JSON: %s"
+msgstr ""
+
+#: modules/indexing.php:207
+msgid "The client_email does not look like a Google service account email."
+msgstr ""
+
+#: modules/indexing.php:210
+msgid "The private_key inside the JSON is invalid."
+msgstr ""
+
+#: modules/indexing.php:223
+#, php-format
+msgid "This service account is already registered: %s"
+msgstr ""
+
+#: modules/indexing.php:358
+msgid "Accepted by Google (notification sent, not a guarantee of indexing)."
+msgstr ""
+
+#: modules/indexing.php:416
+msgid "The URL is empty/invalid."
+msgstr ""
+
+#: modules/indexing.php:427
+msgid "Already sent within the anti-duplicate window."
+msgstr ""
+
+#: modules/indexing.php:434
+#: modules/indexing.php:437
+msgid "No JSON registered yet."
+msgstr ""
+
+#: modules/indexing.php:436
+msgid "No service account JSON registered yet."
+msgstr ""
+
+#: modules/indexing.php:446
+msgid "All project quotas are used up today."
+msgstr ""
+
+#: modules/indexing.php:448
+msgid "All project quotas are used up; queued."
+msgstr ""
+
+#: modules/indexing.php:449
+msgid "Quota exhausted; the URL was queued."
+msgstr ""
+
+#: modules/indexing.php:485
+#, php-format
+msgid "429 quota exhausted for project %s"
+msgstr ""
+
+#: modules/indexing.php:617
+msgid "<strong>SoraDigital SEO Optimizer — Indexing API:</strong> another provider's Instant Indexing for Google plugin is detected active. Running both at once sends the same URL twice and wastes quota. Disable Google submission in that plugin, or deactivate the plugin."
+msgstr ""
+
+#: modules/indexing.php:638
+msgid "No JSON was provided. Upload a .json file or paste its contents."
+msgstr ""
+
+#: modules/indexing.php:645
+#, php-format
+msgid "Service account added: %1$s (project %2$s). Do not forget to add this email as an Owner in GSC for every domain that will use this project."
+msgstr ""
+
+#: modules/indexing.php:655
+msgid "Key status updated."
+msgstr ""
+
+#: modules/indexing.php:660
+#, php-format
+msgid "Key deleted: %s"
+msgstr ""
+
+#: modules/indexing.php:666
+msgid "The key quota counter was reset. Use this only when you are sure the quota at Google has actually reset."
+msgstr ""
+
+#: modules/indexing.php:680
+msgid "Settings saved."
+msgstr ""
+
+#: modules/indexing.php:695
+#, php-format
+msgid "Finished processing %1$d URLs. %2$s"
+msgstr ""
+
+#: modules/indexing.php:710
+#, php-format
+msgid "Sitemap read: %1$d URLs. %2$s"
+msgstr ""
+
+#: modules/indexing.php:714
+#, php-format
+msgid "Queue processed. Succeeded: %1$d, still queued: %2$d, dropped (failed 5 times): %3$d"
+msgstr ""
+
+#: modules/indexing.php:719
+msgid "Log cleared."
+msgstr ""
+
+#: modules/indexing.php:725
+msgid "Queue item deleted."
+msgstr ""
+
+#: modules/indexing.php:741
+msgid "No sitemap found at /sitemap_index.xml, /wp-sitemap.xml, or /sitemap.xml."
+msgstr ""
+
+#: modules/indexing.php:815
+#, php-format
+msgid "Google Indexing API quota = <strong>200 publishes/day per Google Cloud Project</strong>, resetting at midnight Pacific time. Rotation here moves <em>between projects</em> — many JSONs from the same project do not add quota. Today's status (Pacific: %1$s): used <strong>%2$s</strong>, active remaining <strong>%3$s</strong>, queue <strong>%4$s</strong> URLs."
+msgstr ""
+
+#: modules/indexing.php:819
+msgid "Submit URLs"
+msgstr ""
+
+#: modules/indexing.php:820
+#, php-format
+msgid "Queue (%d)"
+msgstr ""
+
+#: modules/indexing.php:822
+#: modules/indexing.php:937
+#: soradigital-seo-optimizer.php:286
+#: soradigital-seo-optimizer.php:295
+#: soradigital-seo-optimizer.php:711
+msgid "Settings"
+msgstr ""
+
+#: modules/indexing.php:846
+msgid "Add a Service Account JSON"
+msgstr ""
+
+#: modules/indexing.php:847
+msgid "Create a project in Google Cloud Console, enable the Indexing API, create a Service Account, download its JSON, then add that service account email as an <strong>Owner</strong> in Google Search Console for this domain. Repeat with a <strong>different project</strong> to add quota."
+msgstr ""
+
+#: modules/indexing.php:851
+msgid "Upload a .json file:"
+msgstr ""
+
+#: modules/indexing.php:852
+msgid "or paste the JSON contents:"
+msgstr ""
+
+#: modules/indexing.php:853
+msgid "Add JSON"
+msgstr ""
+
+#: modules/indexing.php:855
+#, php-format
+msgid "Registered Projects (%d)"
+msgstr ""
+
+#: modules/indexing.php:857
+msgid "No JSON yet. Add the first one above."
+msgstr ""
+
+#: modules/indexing.php:860
+msgid "Used Today"
+msgstr ""
+
+#: modules/indexing.php:860
+msgid "Remaining"
+msgstr ""
+
+#: modules/indexing.php:860
+#: modules/redirects.php:759
+msgid "Actions"
+msgstr ""
+
+#: modules/indexing.php:863
+msgid "Inactive"
+msgstr ""
+
+#: modules/indexing.php:863
+msgid "Exhausted (429/limit)"
+msgstr ""
+
+#: modules/indexing.php:863
+#: modules/redirects.php:747
+#: modules/redirects.php:759
+msgid "Active"
+msgstr ""
+
+#: modules/indexing.php:865
+msgid "Activate"
+msgstr ""
+
+#: modules/indexing.php:865
+msgid "Deactivate"
+msgstr ""
+
+#: modules/indexing.php:865
+msgid "Reset Quota"
+msgstr ""
+
+#: modules/indexing.php:865
+#: modules/indexing.php:910
+#: modules/redirects.php:763
+#: modules/redirects.php:836
+#: modules/schema.php:1369
+msgid "Delete"
+msgstr ""
+
+#: modules/indexing.php:868
+msgid "Delete this key?"
+msgstr ""
+
+#: modules/indexing.php:873
+msgid "The private key is stored encrypted in the database (key derived from this site's WordPress salts) and is never shown again."
+msgstr ""
+
+#: modules/indexing.php:877
+msgid "Submit URLs Manually"
+msgstr ""
+
+#: modules/indexing.php:882
+msgid "Kind:"
+msgstr ""
+
+#: modules/indexing.php:882
+msgid "URL_UPDATED (new/update)"
+msgstr ""
+
+#: modules/indexing.php:882
+msgid "URL_DELETED (deleted)"
+msgstr ""
+
+#: modules/indexing.php:883
+msgid "Force (skip anti-duplicate)"
+msgstr ""
+
+#: modules/indexing.php:884
+msgid "Submit Now"
+msgstr ""
+
+#: modules/indexing.php:885
+msgid "Import from Sitemap"
+msgstr ""
+
+#: modules/indexing.php:886
+msgid "Reads this site's sitemap (max 500 URLs) and submits them all. Anything over quota goes to the queue automatically."
+msgstr ""
+
+#: modules/indexing.php:890
+msgid "Import & Submit from Sitemap"
+msgstr ""
+
+#: modules/indexing.php:895
+msgid "Queue"
+msgstr ""
+
+#: modules/indexing.php:898
+msgid "Process the Queue Now (max 100)"
+msgstr ""
+
+#: modules/indexing.php:899
+msgid "The queue is also processed automatically every 5 minutes via WP-Cron (max per batch as set in Settings). Items that fail 5 times are dropped and recorded in the Log."
+msgstr ""
+
+#: modules/indexing.php:902
+msgid "The queue is empty."
+msgstr ""
+
+#: modules/indexing.php:905
+#: modules/indexing.php:928
+msgid "Kind"
+msgstr ""
+
+#: modules/indexing.php:905
+msgid "Attempts"
+msgstr ""
+
+#: modules/indexing.php:905
+msgid "Last Error"
+msgstr ""
+
+#: modules/indexing.php:905
+msgid "Since"
+msgstr ""
+
+#: modules/indexing.php:918
+msgid "Latest Submission Log"
+msgstr ""
+
+#: modules/indexing.php:921
+msgid "Clear the log?"
+msgstr ""
+
+#: modules/indexing.php:921
+#: modules/redirects.php:776
+msgid "Clear Log"
+msgstr ""
+
+#: modules/indexing.php:922
+msgid "A <code>success</code> status means Google accepted the notification — <strong>not</strong> a guarantee the URL is indexed."
+msgstr ""
+
+#: modules/indexing.php:925
+msgid "The log is empty."
+msgstr ""
+
+#: modules/indexing.php:928
+#: modules/indexnow.php:308
+msgid "Time"
+msgstr ""
+
+#: modules/indexing.php:928
+msgid "Message"
+msgstr ""
+
+#: modules/indexing.php:928
+msgid "Source"
+msgstr ""
+
+#: modules/indexing.php:941
+msgid "Automatic"
+msgstr ""
+
+#: modules/indexing.php:942
+msgid "Submit when a post is published"
+msgstr ""
+
+#: modules/indexing.php:943
+msgid "Submit when a published post is updated (careful: wastes quota if you edit often)"
+msgstr ""
+
+#: modules/indexing.php:944
+msgid "Submit URL_DELETED when a post is moved to trash"
+msgstr ""
+
+#: modules/indexing.php:946
+msgid "Post Types"
+msgstr ""
+
+#: modules/indexing.php:952
+msgid "Daily Limit per Project"
+msgstr ""
+
+#: modules/indexing.php:952
+msgid "Google's default: 200. Lower it if you want a reserve."
+msgstr ""
+
+#: modules/indexing.php:953
+msgid "Anti-Duplicate (hours)"
+msgstr ""
+
+#: modules/indexing.php:953
+msgid "The same URL+type is not resent within this window. 0 = off."
+msgstr ""
+
+#: modules/indexing.php:954
+msgid "Queue Batch per Cron Cycle"
+msgstr ""
+
+#: modules/indexing.php:955
+#: modules/indexnow.php:297
+#: soradigital-seo-optimizer.php:955
+msgid "Save Settings"
+msgstr ""
+
+#: modules/indexnow.php:111
+msgid "IndexNow is disabled."
+msgstr ""
+
+#: modules/indexnow.php:115
+msgid "The IndexNow API key is missing or invalid — save the IndexNow settings to generate one."
+msgstr ""
+
+#: modules/indexnow.php:120
+msgid "No URLs were eligible for IndexNow submission."
+msgstr ""
+
+#: modules/indexnow.php:139
+#, php-format
+msgid "IndexNow answered HTTP %d."
+msgstr ""
+
+#: modules/indexnow.php:234
+msgid "IndexNow settings saved."
+msgstr ""
+
+#: modules/indexnow.php:240
+msgid "A new IndexNow API key was generated. Search engines will verify the new key file on their next visit."
+msgstr ""
+
+#: modules/indexnow.php:245
+msgid "IndexNow is disabled — enable it above before submitting URLs."
+msgstr ""
+
+#: modules/indexnow.php:268
+#, php-format
+msgid "Submitted %1$d URL(s) to IndexNow — HTTP %2$d."
+msgstr ""
+
+#: modules/indexnow.php:270
+#, php-format
+msgid "IndexNow submission failed (HTTP %1$d): %2$s"
+msgstr ""
+
+#: modules/indexnow.php:283
+msgid "IndexNow notifies participating search engines (Bing, Yandex, and others) whenever a post is published or its slug changes, so new and updated pages can be discovered faster. It is off by default; drafts and trashed posts are never sent."
+msgstr ""
+
+#: modules/indexnow.php:287
+msgid "Enable IndexNow"
+msgstr ""
+
+#: modules/indexnow.php:287
+msgid "Send URLs to IndexNow automatically"
+msgstr ""
+
+#: modules/indexnow.php:288
+msgid "API Key"
+msgstr ""
+
+#: modules/indexnow.php:291
+#, php-format
+msgid "The key file is served by the plugin at %s — no physical file is created. Regenerating the key replaces the old key file immediately."
+msgstr ""
+
+#: modules/indexnow.php:293
+msgid "No key yet — one is generated automatically the first time IndexNow is enabled."
+msgstr ""
+
+#: modules/indexnow.php:298
+msgid "Regenerate key"
+msgstr ""
+
+#: modules/indexnow.php:299
+msgid "Submit homepage & latest posts"
+msgstr ""
+
+#: modules/indexnow.php:303
+msgid "Recent submissions"
+msgstr ""
+
+#: modules/indexnow.php:305
+msgid "No submissions yet."
+msgstr ""
+
+#: modules/indexnow.php:308
+msgid "URLs"
+msgstr ""
+
+#: modules/indexnow.php:308
+msgid "HTTP status"
+msgstr ""
+
+#: modules/local.php:13
+msgid "Local Business (generic)"
+msgstr ""
+
+#: modules/local.php:14
+msgid "Store"
+msgstr ""
+
+#: modules/local.php:15
+msgid "Restaurant"
+msgstr ""
+
+#: modules/local.php:16
+msgid "Food Establishment"
+msgstr ""
+
+#: modules/local.php:17
+msgid "Professional Service"
+msgstr ""
+
+#: modules/local.php:18
+msgid "Legal Service"
+msgstr ""
+
+#: modules/local.php:19
+msgid "Medical Business"
+msgstr ""
+
+#: modules/local.php:20
+msgid "Health & Beauty Business"
+msgstr ""
+
+#: modules/local.php:21
+msgid "Home & Construction Business"
+msgstr ""
+
+#: modules/local.php:22
+msgid "Financial Service"
+msgstr ""
+
+#: modules/local.php:23
+msgid "Automotive Business"
+msgstr ""
+
+#: modules/local.php:24
+msgid "Entertainment Business"
+msgstr ""
+
+#: modules/local.php:25
+msgid "Exercise Gym"
+msgstr ""
+
+#: modules/local.php:26
+msgid "Lodging Business"
+msgstr ""
+
+#: modules/local.php:27
+msgid "Real Estate Agent"
+msgstr ""
+
+#: modules/local.php:28
+msgid "Sports Activity Location"
+msgstr ""
+
+#: modules/local.php:29
+msgid "Tourist Information Center"
+msgstr ""
+
+#: modules/local.php:129
+msgid "Business Name"
+msgstr ""
+
+#: modules/local.php:129
+msgid "Empty = the Organization Name from the General tab."
+msgstr ""
+
+#: modules/local.php:130
+msgid "Business Type"
+msgstr ""
+
+#: modules/local.php:135
+msgid "Street Address"
+msgstr ""
+
+#: modules/local.php:136
+msgid "City / Locality"
+msgstr ""
+
+#: modules/local.php:137
+msgid "Region / Province"
+msgstr ""
+
+#: modules/local.php:138
+msgid "Postal Code"
+msgstr ""
+
+#: modules/local.php:139
+msgid "Country"
+msgstr ""
+
+#: modules/local.php:139
+msgid "Country name or 2-letter code, e.g. ID."
+msgstr ""
+
+#: modules/local.php:140
+#: modules/schema.php:75
+#: modules/schema.php:99
+msgid "Phone"
+msgstr ""
+
+#: modules/local.php:141
+msgid "Email"
+msgstr ""
+
+#: modules/local.php:142
+msgid "Opening Hours"
+msgstr ""
+
+#: modules/local.php:142
+msgid "One entry per line, in schema.org format, e.g. Mo-Fr 09:00-17:00."
+msgstr ""
+
+#: modules/local.php:143
+msgid "Price Range"
+msgstr ""
+
+#: modules/local.php:143
+msgid "For example $$ or $$$."
+msgstr ""
+
+#: modules/local.php:144
+msgid "Latitude"
+msgstr ""
+
+#: modules/local.php:145
+msgid "Longitude"
+msgstr ""
+
+#: modules/local.php:145
+msgid "Decimal degrees. Latitude -90 to 90, longitude -180 to 180. Values outside the range are ignored."
+msgstr ""
+
+#: modules/local.php:146
+msgid "Map URL"
+msgstr ""
+
+#: modules/local.php:146
+msgid "Link to a map of the business location (optional)."
+msgstr ""
+
+#: modules/meta.php:206
+#: modules/meta.php:281
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#: modules/meta.php:427
+#, php-format
+msgid "Search results: %s"
+msgstr ""
+
+#: modules/meta.php:427
+msgid "Search"
+msgstr ""
+
+#: modules/meta.php:797
+msgid "(use the template)"
+msgstr ""
+
+#: modules/meta.php:797
+#, php-format
+msgid "You can use the variables %title% %sep% %sitename% etc. Empty = the global template."
+msgstr ""
+
+#: modules/meta.php:798
+msgid "(use the template / a content excerpt)"
+msgstr ""
+
+#: modules/meta.php:799
+msgid "Used by the SEO Score panel above; not shown publicly."
+msgstr ""
+
+#: modules/meta.php:805
+msgid "Noindex also removes this content from the SoraDigital SEO Optimizer sitemap."
+msgstr ""
+
+#: modules/meta.php:806
+#: soradigital-seo-optimizer.php:792
+msgid "Max Snippet"
+msgstr ""
+
+#: modules/meta.php:806
+msgid "Advanced robots directive max-snippet. Empty = the global setting; -1 = no directive for this post."
+msgstr ""
+
+#: modules/meta.php:807
+#: soradigital-seo-optimizer.php:793
+msgid "Max Video Preview"
+msgstr ""
+
+#: modules/meta.php:807
+msgid "Advanced robots directive max-video-preview (seconds). Empty = the global setting; -1 = no directive for this post."
+msgstr ""
+
+#: modules/meta.php:808
+#: soradigital-seo-optimizer.php:794
+msgid "Max Image Preview"
+msgstr ""
+
+#: modules/meta.php:809
+msgid "Global setting"
+msgstr ""
+
+#: modules/meta.php:810
+#: modules/wizard.php:518
+#: soradigital-seo-optimizer.php:796
+msgid "None"
+msgstr ""
+
+#: modules/meta.php:810
+#: soradigital-seo-optimizer.php:796
+msgid "Standard"
+msgstr ""
+
+#: modules/meta.php:810
+#: soradigital-seo-optimizer.php:796
+msgid "Large"
+msgstr ""
+
+#: modules/meta.php:813
+#: soradigital-seo-optimizer.php:799
+msgid "Advanced robots directive max-image-preview."
+msgstr ""
+
+#: modules/meta.php:817
+#: soradigital-seo-optimizer.php:858
+msgid "Table of Contents (TOC)"
+msgstr ""
+
+#: modules/meta.php:817
+msgid "Follow the global setting"
+msgstr ""
+
+#: modules/meta.php:817
+msgid "Always show"
+msgstr ""
+
+#: modules/meta.php:817
+msgid "Never show"
+msgstr ""
+
+#: modules/meta.php:817
+msgid "The TOC is built from H2/H3 subheadings. Insert it manually with the [sora_toc] shortcode, the TOC button in the editor, or the Table of Contents block."
+msgstr ""
+
+#: modules/meta.php:899
+#: modules/meta.php:917
+msgid "SEO Title (SoraDigital SEO Optimizer)"
+msgstr ""
+
+#: modules/meta.php:901
+#: modules/meta.php:919
+#, php-format
+msgid "Overrides the archive template for this term. Variables: %term% %taxonomy% %site% %sep% %page%. Empty = the global archive template."
+msgstr ""
+
+#: modules/meta.php:904
+#: modules/meta.php:922
+msgid "Empty = the archive template, then the term description."
+msgstr ""
+
+#: modules/meta.php:905
+#: modules/meta.php:924
+msgid "Noindex this term archive"
+msgstr ""
+
+#: modules/meta.php:923
+msgid "Indexing"
+msgstr ""
+
+#: modules/migration.php:202
+#: modules/migration.php:203
+msgid "primary"
+msgstr ""
+
+#: modules/migration.php:337
+msgid "Empty source / could not be parsed"
+msgstr ""
+
+#: modules/migration.php:338
+msgid "Empty destination"
+msgstr ""
+
+#: modules/migration.php:339
+msgid "Unsupported match type (contains/end/regex)"
+msgstr ""
+
+#: modules/migration.php:340
+msgid "Unsupported status code"
+msgstr ""
+
+#: modules/migration.php:341
+msgid "Inactive rule (not included)"
+msgstr ""
+
+#: modules/migration.php:342
+msgid "Duplicate (already in the SoraDigital SEO Optimizer table)"
+msgstr ""
+
+#: modules/migration.php:343
+msgid "Source exceeds 191 characters (database column limit)"
+msgstr ""
+
+#: modules/migration.php:344
+msgid "Failed redirect validation"
+msgstr ""
+
+#: modules/migration.php:1518
+msgid "Migration — SoraDigital SEO Optimizer"
+msgstr ""
+
+#: modules/migration.php:1519
+#: modules/migration.php:1585
+msgid "Migration"
+msgstr ""
+
+#: modules/migration.php:1537
+#, php-format
+msgid "Meta migration finished: %1$d posts migrated, %2$d posts skipped (of %3$d posts scanned)."
+msgstr ""
+
+#: modules/migration.php:1541
+#, php-format
+msgid "Redirect migration finished: %1$d rules inserted, %2$d skipped (of %3$d patterns evaluated)."
+msgstr ""
+
+#: modules/migration.php:1542
+msgid "The old SEO plugin's redirect table was not found — nothing was migrated."
+msgstr ""
+
+#: modules/migration.php:1545
+#, php-format
+msgid "Schema migration finished: FAQ appended %1$d, HowTo appended %2$d, primary type set %3$d (of %4$d posts scanned)."
+msgstr ""
+
+#: modules/migration.php:1549
+#, php-format
+msgid "Global settings migration finished: %1$d settings filled, %2$d skipped (already customized in SoraDigital SEO Optimizer)."
+msgstr ""
+
+#: modules/migration.php:1550
+msgid "No settings from the old SEO plugin were found — nothing was migrated."
+msgstr ""
+
+#: modules/migration.php:1554
+msgid "A physical robots.txt file exists in the site root, so the virtual robots.txt cannot be cleaned up here — remove the physical file first, then run the cleanup again."
+msgstr ""
+
+#. translators: %1$d is the number of removed lines, %2$s is the canonical sitemap URL.
+#: modules/migration.php:1557
+#, php-format
+msgid "robots.txt cleanup finished: %1$d stale sitemap line(s) removed; the canonical line now points to %2$s."
+msgstr ""
+
+#: modules/migration.php:1558
+msgid "robots.txt cleanup finished: no stale sitemap lines found — nothing to change."
+msgstr ""
+
+#: modules/migration.php:1570
+msgid "Migration from the Old SEO Plugin"
+msgstr ""
+
+#: modules/migration.php:1570
+msgid "Bring meta, redirects and schema over from your previous SEO plugin."
+msgstr ""
+
+#: modules/migration.php:1574
+#, php-format
+msgid "This page moves data from the old SEO plugin into SoraDigital SEO Optimizer in five independent sections: per-post <strong>meta</strong> (SEO title, meta description, focus keyword, canonical, robots, Open Graph), <strong>redirects</strong>, <strong>schema</strong> (a subset), <strong>global settings</strong> (organization identity, title templates, robots switches, per-taxonomy and author archive controls, and the Local SEO profile), and a <strong>robots.txt cleanup</strong> that removes stale <code>Sitemap:</code> lines left behind by the old plugin. Meta sources are read in priority order: the primary source, then Yoast, then AIOSEO (the <code>aioseo_posts</code> table or legacy <code>_aioseo_*</code> postmeta). Compatible template variables (e.g. <code>%title% %sep% %sitename%</code>) are left as-is."
+msgstr ""
+
+#: modules/migration.php:1575
+msgid "<strong>Safe:</strong> SoraDigital SEO Optimizer data that is already filled in is <strong>never overwritten</strong>, and source data is <strong>not deleted</strong> — the old data stays intact, so rolling back is just a matter of ignoring the migration results or deactivating SoraDigital SEO Optimizer."
+msgstr ""
+
+#: modules/migration.php:1578
+msgid "Meta Migration"
+msgstr ""
+
+#: modules/migration.php:1579
+msgid "Redirect Migration"
+msgstr ""
+
+#: modules/migration.php:1580
+msgid "Schema Migration"
+msgstr ""
+
+#: modules/migration.php:1581
+#: soradigital-seo-optimizer.php:723
+msgid "Global Settings"
+msgstr ""
+
+#: modules/migration.php:1582
+msgid "robots.txt Cleanup"
+msgstr ""
+
+#: modules/migration.php:1596
+msgid "1. Meta Migration"
+msgstr ""
+
+#: modules/migration.php:1598
+msgid "Posts with mappable source data"
+msgstr ""
+
+#: modules/migration.php:1599
+msgid "Will be filled (at least one field still empty)"
+msgstr ""
+
+#: modules/migration.php:1600
+msgid "Skipped (all fields already filled by SoraDigital SEO Optimizer)"
+msgstr ""
+
+#: modules/migration.php:1602
+#, php-format
+msgid "One run fills at most %d posts that still need data (published & draft posts, all public content types); posts that are already filled are skipped without using up the batch, so repeated runs always move forward. Run it again if the preview still shows a remainder."
+msgstr ""
+
+#: modules/migration.php:1606
+msgid "Run Meta Migration"
+msgstr ""
+
+#: modules/migration.php:1608
+#, php-format
+msgid "Last meta log: %1$s — source: %2$s; migrated: %3$s posts; skipped: %4$s posts; scanned: %5$s posts."
+msgstr ""
+
+#: modules/migration.php:1614
+msgid "2. Redirect Migration"
+msgstr ""
+
+#: modules/migration.php:1616
+msgid "The old plugin's redirect table was <strong>not found</strong> in this database — the redirect migration feature is unavailable (the old plugin may not be installed / may never have created a redirect)."
+msgstr ""
+
+#: modules/migration.php:1619
+msgid "Source patterns are read from the old plugin's redirect table: <code>exact</code> matches become exact rules, <code>start</code> becomes a prefix wildcard (pattern + <code>/*</code>); <code>contains</code>/<code>end</code>/<code>regex</code> are skipped. Resulting rules have the <code>import</code> origin; hit counts are carried over. Duplicates (same source + destination, normalized form) are skipped."
+msgstr ""
+
+#: modules/migration.php:1621
+msgid "Redirect patterns evaluated"
+msgstr ""
+
+#: modules/migration.php:1622
+msgid "Will be inserted"
+msgstr ""
+
+#: modules/migration.php:1623
+msgid "Skipped"
+msgstr ""
+
+#: modules/migration.php:1633
+msgid "Include inactive rules (added as inactive rules)"
+msgstr ""
+
+#: modules/migration.php:1634
+#, php-format
+msgid "One run inserts at most %d rules. The preview above follows the checkbox state when the page was loaded."
+msgstr ""
+
+#: modules/migration.php:1635
+msgid "Run Redirect Migration"
+msgstr ""
+
+#: modules/migration.php:1639
+#, php-format
+msgid "Last redirect log: %1$s — inserted: %2$s; skipped: %3$s; evaluated: %4$s patterns."
+msgstr ""
+
+#: modules/migration.php:1645
+msgid "3. Schema Migration (Subset)"
+msgstr ""
+
+#: modules/migration.php:1646
+msgid "The subset migrated from the old plugin's schema: <strong>FAQPage</strong> becomes a <code>[sora_faq]</code> shortcode and <strong>HowTo</strong> becomes <code>[sora_howto]</code>, appended at the end of the article body (only when the body does not already contain its own FAQ/HowTo); <strong>Article / BlogPosting / NewsArticle / Product</strong> become the SoraDigital SEO Optimizer primary schema type with simple equivalent fields (headline/name, description, image; Product: price &amp; currency from a single offers object). Other types are not migrated. The primary type is only set when the post's SoraDigital SEO Optimizer schema is still empty."
+msgstr ""
+
+#: modules/migration.php:1648
+msgid "Posts with source schema"
+msgstr ""
+
+#: modules/migration.php:1649
+msgid "FAQ will be appended to the body"
+msgstr ""
+
+#: modules/migration.php:1650
+msgid "FAQ skipped (body already has a FAQ / empty data)"
+msgstr ""
+
+#: modules/migration.php:1651
+msgid "HowTo will be appended to the body"
+msgstr ""
+
+#: modules/migration.php:1652
+msgid "HowTo skipped (body already has a HowTo / empty data)"
+msgstr ""
+
+#: modules/migration.php:1653
+msgid "Primary type will be set"
+msgstr ""
+
+#: modules/migration.php:1654
+msgid "Primary type skipped (SoraDigital SEO Optimizer schema already filled)"
+msgstr ""
+
+#: modules/migration.php:1655
+msgid "Posts with other schema types (not migrated)"
+msgstr ""
+
+#: modules/migration.php:1660
+#, php-format
+msgid "One run fills at most %d posts that still need changes (a smaller batch because some touch article bodies); posts that are already done are skipped without using up the batch, so repeated runs always move forward. Run it again if the preview still shows a remainder."
+msgstr ""
+
+#: modules/migration.php:1661
+msgid "Run Schema Migration"
+msgstr ""
+
+#: modules/migration.php:1664
+#, php-format
+msgid "Last schema log: %1$s — FAQ appended: %2$s; HowTo appended: %3$s; types set: %4$s; scanned: %5$s posts."
+msgstr ""
+
+#: modules/migration.php:1670
+msgid "4. Global Settings Migration"
+msgstr ""
+
+#: modules/migration.php:1672
+msgid "No settings from the old SEO plugin were <strong>found</strong> in this database — the global settings migration is unavailable (the old plugin may not be installed)."
+msgstr ""
+
+#: modules/migration.php:1674
+msgid "Site-wide settings are mapped from the old plugin: organization identity (name, logo, social profiles), the title separator, homepage/search/404 templates, per-post-type templates, noindex switches, disabled date/author archives, advanced robots directives, per-taxonomy and author archive titles, descriptions, robots flags and schema switches, and the Local SEO profile (business type, opening hours, email). Only settings that are still at their SoraDigital SEO Optimizer default are filled — anything you already customized is left untouched."
+msgstr ""
+
+#: modules/migration.php:1676
+msgid "Settings that will be filled"
+msgstr ""
+
+#: modules/migration.php:1677
+msgid "Skipped (already customized in SoraDigital SEO Optimizer)"
+msgstr ""
+
+#: modules/migration.php:1680
+msgid "Will be filled:"
+msgstr ""
+
+#: modules/migration.php:1685
+msgid "Run Global Settings Migration"
+msgstr ""
+
+#: modules/migration.php:1689
+#, php-format
+msgid "Last global settings log: %1$s — filled: %2$s; skipped: %3$s."
+msgstr ""
+
+#: modules/migration.php:1695
+msgid "5. robots.txt Sitemap Cleanup"
+msgstr ""
+
+#: modules/migration.php:1696
+msgid "A previous SEO plugin often leaves its own <code>Sitemap:</code> line in robots.txt (for example <code>sitemap_index.xml</code> or <code>wp-sitemap.xml</code>), which keeps pointing search engines at a sitemap that no longer exists after switching. This cleanup keeps exactly one canonical line for this plugin's sitemap, removes every other <code>Sitemap:</code> line, and leaves the rest of robots.txt untouched. The cleaned content is saved as the custom robots.txt (see Status &amp; Tools → robots.txt Editor). The setup wizard runs this cleanup automatically as part of its import step."
+msgstr ""
+
+#: modules/migration.php:1698
+msgid "A physical robots.txt file exists in the site root, so the server serves that file and the virtual cleanup has no effect. Remove the physical file to use this cleanup."
+msgstr ""
+
+#: modules/migration.php:1701
+msgid "Canonical sitemap line"
+msgstr ""
+
+#: modules/migration.php:1701
+msgid "Present"
+msgstr ""
+
+#: modules/migration.php:1701
+msgid "Missing (will be added)"
+msgstr ""
+
+#: modules/migration.php:1702
+msgid "Stale sitemap lines that will be removed"
+msgstr ""
+
+#: modules/migration.php:1710
+msgid "Run robots.txt Cleanup"
+msgstr ""
+
+#. translators: %1$s is the date/time of the last run, %2$s is the number of removed lines, %3$s is yes/no.
+#: modules/migration.php:1715
+#, php-format
+msgid "Last robots.txt cleanup log: %1$s — removed: %2$s line(s); changed: %3$s."
+msgstr ""
+
+#. translators: %1$s is the date/time of the last run, %2$s is the number of removed lines, %3$s is yes/no.
+#: modules/migration.php:1715
+msgid "yes"
+msgstr ""
+
+#. translators: %1$s is the date/time of the last run, %2$s is the number of removed lines, %3$s is yes/no.
+#: modules/migration.php:1715
+msgid "no"
+msgstr ""
+
+#: modules/recipe.php:181
+#, php-format
+msgid "Prep %d min"
+msgstr ""
+
+#: modules/recipe.php:184
+#, php-format
+msgid "Cook %d min"
+msgstr ""
+
+#: modules/recipe.php:187
+#, php-format
+msgid "Yield %s"
+msgstr ""
+
+#: modules/recipe.php:193
+msgid "Ingredients"
+msgstr ""
+
+#: modules/recipe.php:201
+msgid "Instructions"
+msgstr ""
+
+#: modules/redirects.php:105
+msgid "The source cannot be the root (/)."
+msgstr ""
+
+#: modules/redirects.php:108
+#, php-format
+msgid "The source is too long: %1$d characters, maximum %2$d characters (database column limit). Shorten the source path."
+msgstr ""
+
+#: modules/redirects.php:112
+msgid "A wildcard (*) is allowed only once, at the end of the source, in the form /* — e.g. /blog/*."
+msgstr ""
+
+#: modules/redirects.php:115
+msgid "The target cannot contain *. Use $1 to insert the remaining path from a wildcard source."
+msgstr ""
+
+#: modules/redirects.php:118
+msgid "$1 in the target can only be used when the source is a wildcard (ends with /*)."
+msgstr ""
+
+#: modules/redirects.php:121
+#, php-format
+msgid "A target is required for a %d redirect."
+msgstr ""
+
+#: modules/redirects.php:385
+msgid "This page is no longer available."
+msgstr ""
+
+#: modules/redirects.php:641
+#, php-format
+msgid "Redirect updated: %s"
+msgstr ""
+
+#: modules/redirects.php:647
+msgid "Failed to save — the source probably already exists."
+msgstr ""
+
+#: modules/redirects.php:649
+#, php-format
+msgid "Redirect added: %s"
+msgstr ""
+
+#: modules/redirects.php:656
+msgid "Redirect deleted."
+msgstr ""
+
+#: modules/redirects.php:662
+msgid "Redirect status updated."
+msgstr ""
+
+#: modules/redirects.php:674
+msgid "The 404 row was not found."
+msgstr ""
+
+#: modules/redirects.php:677
+msgid "A target is required."
+msgstr ""
+
+#: modules/redirects.php:693
+#, php-format
+msgid "Redirect created from a 404: %s"
+msgstr ""
+
+#: modules/redirects.php:699
+msgid "404 row deleted."
+msgstr ""
+
+#: modules/redirects.php:704
+msgid "The 404 log was cleared."
+msgstr ""
+
+#: modules/redirects.php:718
+msgid "Redirects & 404 Monitor"
+msgstr ""
+
+#: modules/redirects.php:734
+msgid "Edit Redirect"
+msgstr ""
+
+#: modules/redirects.php:734
+msgid "Add Redirect"
+msgstr ""
+
+#: modules/redirects.php:740
+msgid "From (path)"
+msgstr ""
+
+#: modules/redirects.php:740
+msgid "Exact match; the trailing slash is normalized. Wildcard: end with <code>/*</code> (e.g. <code>/blog/*</code>) to match every path under that prefix; an exact match always wins, and the longest prefix wins among wildcards."
+msgstr ""
+
+#: modules/redirects.php:741
+msgid "To (URL/path)"
+msgstr ""
+
+#: modules/redirects.php:741
+msgid "/new-article/ or https://..."
+msgstr ""
+
+#: modules/redirects.php:741
+msgid "For a wildcard source, use <code>$1</code> as the captured remaining path (e.g. <code>/article/$1</code>); if the target ends with <code>/</code> without <code>$1</code>, the remainder is appended as-is."
+msgstr ""
+
+#: modules/redirects.php:742
+#: modules/redirects.php:759
+msgid "Type"
+msgstr ""
+
+#: modules/redirects.php:743
+msgid "301 Permanent"
+msgstr ""
+
+#: modules/redirects.php:743
+msgid "302 Temporary"
+msgstr ""
+
+#: modules/redirects.php:743
+msgid "307 Temporary (strict)"
+msgstr ""
+
+#: modules/redirects.php:743
+msgid "410 Gone (deleted)"
+msgstr ""
+
+#: modules/redirects.php:743
+msgid "451 Unavailable (legal)"
+msgstr ""
+
+#: modules/redirects.php:748
+msgid "Save Redirect"
+msgstr ""
+
+#: modules/redirects.php:750
+msgid "Cancel"
+msgstr ""
+
+#: modules/redirects.php:755
+#, php-format
+msgid "Registered Redirects (%d)"
+msgstr ""
+
+#: modules/redirects.php:757
+msgid "No redirects yet."
+msgstr ""
+
+#: modules/redirects.php:759
+msgid "From"
+msgstr ""
+
+#: modules/redirects.php:759
+msgid "To"
+msgstr ""
+
+#: modules/redirects.php:761
+msgid "(automatic)"
+msgstr ""
+
+#: modules/redirects.php:761
+#: modules/status-tools.php:15
+msgid "Yes"
+msgstr ""
+
+#: modules/redirects.php:761
+#: modules/status-tools.php:15
+msgid "No"
+msgstr ""
+
+#: modules/redirects.php:763
+msgid "Activate/Deactivate"
+msgstr ""
+
+#: modules/redirects.php:766
+msgid "Delete this redirect?"
+msgstr ""
+
+#: modules/redirects.php:776
+msgid "Clear the 404 log?"
+msgstr ""
+
+#: modules/redirects.php:782
+#, php-format
+msgid "Rows in log: %1$d · Limit: %2$s"
+msgstr ""
+
+#: modules/redirects.php:782
+msgid "unlimited"
+msgstr ""
+
+#: modules/redirects.php:799
+msgid "No 404s recorded yet."
+msgstr ""
+
+#: modules/redirects.php:823
+msgid "Last seen"
+msgstr ""
+
+#: modules/redirects.php:823
+msgid "Suggestion"
+msgstr ""
+
+#: modules/redirects.php:823
+msgid "Create Redirect"
+msgstr ""
+
+#: modules/redirects.php:831
+msgid "/destination/"
+msgstr ""
+
+#: modules/redirects.php:833
+msgid "Create"
+msgstr ""
+
+#: modules/schema.php:20
+msgid "Semantic: helps search engines understand the article's content, author, and publisher — no special rich result."
+msgstr ""
+
+#: modules/schema.php:21
+#: modules/schema.php:27
+#: modules/schema.php:33
+msgid "Headline (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:22
+#: modules/schema.php:28
+#: modules/schema.php:34
+#: modules/schema.php:42
+#: modules/schema.php:55
+#: modules/schema.php:64
+#: modules/schema.php:73
+#: modules/schema.php:83
+#: modules/schema.php:89
+#: modules/schema.php:104
+msgid "Description"
+msgstr ""
+
+#: modules/schema.php:23
+#: modules/schema.php:29
+#: modules/schema.php:35
+msgid "Author name (empty = the post author)"
+msgstr ""
+
+#: modules/schema.php:24
+#: modules/schema.php:30
+#: modules/schema.php:36
+msgid "Image URL (empty = the featured image)"
+msgstr ""
+
+#: modules/schema.php:26
+msgid "Semantic: helps search engines understand the blog post's content — no special rich result."
+msgstr ""
+
+#: modules/schema.php:32
+msgid "Eligible to appear in Top Stories; not a general rich result."
+msgstr ""
+
+#: modules/schema.php:38
+msgid "Google limits the FAQ rich result to government & health sites; on other sites the schema still helps search engines understand the content."
+msgstr ""
+
+#: modules/schema.php:39
+msgid "Google discontinued the HowTo rich result in 2023; the schema still helps search engines understand the content."
+msgstr ""
+
+#: modules/schema.php:40
+msgid "Rich result active: product price, availability & rating can appear in search results."
+msgstr ""
+
+#: modules/schema.php:41
+msgid "Product name (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:43
+#: modules/schema.php:60
+#: modules/schema.php:78
+#: modules/schema.php:100
+msgid "Image URL"
+msgstr ""
+
+#: modules/schema.php:46
+msgid "Price"
+msgstr ""
+
+#: modules/schema.php:47
+#: modules/schema.php:135
+msgid "Currency"
+msgstr ""
+
+#: modules/schema.php:48
+msgid "Availability"
+msgstr ""
+
+#: modules/schema.php:49
+msgid "Rating (e.g. 4.8)"
+msgstr ""
+
+#: modules/schema.php:50
+#: modules/schema.php:137
+msgid "Review count"
+msgstr ""
+
+#: modules/schema.php:52
+msgid "Rich result active: ingredients, cooking time & recipe rating can appear in search results."
+msgstr ""
+
+#: modules/schema.php:53
+msgid "Rich result active: event date, time & location can appear in search results."
+msgstr ""
+
+#: modules/schema.php:54
+msgid "Event name (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:56
+msgid "Start (YYYY-MM-DD or ISO 8601)"
+msgstr ""
+
+#: modules/schema.php:57
+msgid "End"
+msgstr ""
+
+#: modules/schema.php:58
+msgid "Location name"
+msgstr ""
+
+#: modules/schema.php:59
+msgid "Location address"
+msgstr ""
+
+#: modules/schema.php:62
+msgid "Rich result active: the video can stand out in search results and the Video tab."
+msgstr ""
+
+#: modules/schema.php:63
+msgid "Video title (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:65
+msgid "Thumbnail URL"
+msgstr ""
+
+#: modules/schema.php:66
+msgid "Upload date (YYYY-MM-DD)"
+msgstr ""
+
+#: modules/schema.php:67
+msgid "ISO 8601 duration (e.g. PT5M30S)"
+msgstr ""
+
+#: modules/schema.php:68
+msgid "Video file URL"
+msgstr ""
+
+#: modules/schema.php:69
+msgid "Embed URL"
+msgstr ""
+
+#: modules/schema.php:71
+msgid "Rich result active: the business profile can appear in local search results & Maps."
+msgstr ""
+
+#: modules/schema.php:72
+msgid "Business name"
+msgstr ""
+
+#: modules/schema.php:74
+msgid "Full address"
+msgstr ""
+
+#: modules/schema.php:76
+msgid "Opening hours (e.g. Mo-Su 09:00-21:00)"
+msgstr ""
+
+#: modules/schema.php:77
+msgid "Price range (e.g. Rp50rb-Rp200rb)"
+msgstr ""
+
+#: modules/schema.php:80
+msgid "Semantic: helps search engines understand this person's profile — no special rich result."
+msgstr ""
+
+#: modules/schema.php:81
+msgid "Name"
+msgstr ""
+
+#: modules/schema.php:82
+msgid "Job title"
+msgstr ""
+
+#: modules/schema.php:84
+msgid "Profile URL"
+msgstr ""
+
+#: modules/schema.php:85
+msgid "Photo URL"
+msgstr ""
+
+#: modules/schema.php:87
+msgid "Semantic: helps search engines understand the service & its provider — no special rich result."
+msgstr ""
+
+#: modules/schema.php:88
+msgid "Service name (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:90
+msgid "Provider name"
+msgstr ""
+
+#: modules/schema.php:91
+msgid "Area served"
+msgstr ""
+
+#: modules/schema.php:92
+msgid "Service type"
+msgstr ""
+
+#: modules/schema.php:94
+msgid "Rich result active: the restaurant profile can appear in local search results & Maps."
+msgstr ""
+
+#: modules/schema.php:95
+msgid "Restaurant name"
+msgstr ""
+
+#: modules/schema.php:96
+msgid "Cuisine type"
+msgstr ""
+
+#: modules/schema.php:97
+msgid "Price range"
+msgstr ""
+
+#: modules/schema.php:98
+msgid "Address"
+msgstr ""
+
+#: modules/schema.php:102
+msgid "Google discontinued the course rich result feature; the schema still helps search engines understand the content."
+msgstr ""
+
+#: modules/schema.php:103
+msgid "Course name (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:105
+msgid "Organizer name"
+msgstr ""
+
+#: modules/schema.php:106
+msgid "Provider URL"
+msgstr ""
+
+#: modules/schema.php:108
+msgid "Google discontinued the book actions feature; the schema still helps search engines understand the content."
+msgstr ""
+
+#: modules/schema.php:109
+msgid "Book title (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:110
+#: soradigital-seo-optimizer.php:734
+msgid "Author"
+msgstr ""
+
+#: modules/schema.php:112
+msgid "Publisher"
+msgstr ""
+
+#: modules/schema.php:113
+msgid "Publication date (YYYY-MM-DD)"
+msgstr ""
+
+#: modules/schema.php:114
+msgid "Language (e.g. id / en)"
+msgstr ""
+
+#: modules/schema.php:115
+msgid "Cover URL"
+msgstr ""
+
+#: modules/schema.php:117
+msgid "Rich result active: the vacancy appears in Google's job feature (Google for Jobs)."
+msgstr ""
+
+#: modules/schema.php:118
+msgid "Job title (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:119
+msgid "Job description"
+msgstr ""
+
+#: modules/schema.php:120
+msgid "Posting date (YYYY-MM-DD)"
+msgstr ""
+
+#: modules/schema.php:121
+msgid "Valid through (YYYY-MM-DD)"
+msgstr ""
+
+#: modules/schema.php:122
+msgid "Employment type"
+msgstr ""
+
+#: modules/schema.php:122
+msgid "Contract"
+msgstr ""
+
+#: modules/schema.php:122
+msgid "Temporary"
+msgstr ""
+
+#: modules/schema.php:122
+msgid "Internship"
+msgstr ""
+
+#: modules/schema.php:122
+msgid "Volunteer"
+msgstr ""
+
+#: modules/schema.php:122
+msgid "Per diem"
+msgstr ""
+
+#: modules/schema.php:122
+msgid "Other"
+msgstr ""
+
+#: modules/schema.php:123
+msgid "Company name"
+msgstr ""
+
+#: modules/schema.php:124
+msgid "Company URL"
+msgstr ""
+
+#: modules/schema.php:125
+msgid "Location (city/address)"
+msgstr ""
+
+#: modules/schema.php:126
+msgid "Salary (number)"
+msgstr ""
+
+#: modules/schema.php:127
+msgid "Salary currency"
+msgstr ""
+
+#: modules/schema.php:128
+msgid "Salary unit"
+msgstr ""
+
+#: modules/schema.php:128
+msgid "Per month"
+msgstr ""
+
+#: modules/schema.php:128
+msgid "Per year"
+msgstr ""
+
+#: modules/schema.php:128
+msgid "Per hour"
+msgstr ""
+
+#: modules/schema.php:128
+msgid "Per week"
+msgstr ""
+
+#: modules/schema.php:128
+msgid "Per day"
+msgstr ""
+
+#: modules/schema.php:130
+msgid "App result display is limited to certain contexts."
+msgstr ""
+
+#: modules/schema.php:131
+msgid "App name (empty = the post title)"
+msgstr ""
+
+#: modules/schema.php:132
+msgid "Category (e.g. BusinessApplication)"
+msgstr ""
+
+#: modules/schema.php:133
+msgid "Operating system (e.g. Web, Android)"
+msgstr ""
+
+#: modules/schema.php:134
+msgid "Price (0 = free)"
+msgstr ""
+
+#: modules/schema.php:136
+msgid "Rating (e.g. 4.7)"
+msgstr ""
+
+#: modules/schema.php:138
+msgid "App URL"
+msgstr ""
+
+#: modules/schema.php:140
+msgid "Stars only appear attached to supporting types; self-reviews for organizations/local businesses are not shown."
+msgstr ""
+
+#: modules/schema.php:141
+msgid "Reviewed item name"
+msgstr ""
+
+#: modules/schema.php:142
+msgid "Item type"
+msgstr ""
+
+#: modules/schema.php:143
+msgid "Rating value"
+msgstr ""
+
+#: modules/schema.php:144
+msgid "Maximum rating"
+msgstr ""
+
+#: modules/schema.php:145
+msgid "Review author (empty = the post author)"
+msgstr ""
+
+#: modules/schema.php:146
+msgid "Review body"
+msgstr ""
+
+#: modules/schema.php:154
+msgid " — Rich result active"
+msgstr ""
+
+#: modules/schema.php:156
+msgid " — Conditional"
+msgstr ""
+
+#: modules/schema.php:158
+msgid " — Semantic"
+msgstr ""
+
+#: modules/schema.php:326
+msgid "(empty — the name uses the post title)"
+msgstr ""
+
+#: modules/schema.php:913
+#, php-format
+msgid "Invalid JSON: %s"
+msgstr ""
+
+#: modules/schema.php:935
+msgid "The JSON is valid but contains no schema nodes (no @type/@graph found)."
+msgstr ""
+
+#: modules/schema.php:1329
+msgid "Primary schema type:"
+msgstr ""
+
+#: modules/schema.php:1351
+msgid "The FAQ is no longer filled in in this box (the FAQ meta box fields were removed in v1.6.1). Write the FAQ <strong>only once in the article body</strong> via the <code>[sora_faq]...[/sora_faq]</code> shortcode (line format <code>Q: question</code> then <code>A: answer</code>, separate each pair with a blank line) or the <strong>FAQ</strong> block — the FAQ section display and the FAQPage schema use exactly the same body source."
+msgstr ""
+
+#: modules/schema.php:1354
+msgid "The HowTo is no longer filled in in this box (the HowTo meta box fields were removed in v1.7.0). Write the guide <strong>only once in the article body</strong> via the <code>[sora_howto]...[/sora_howto]</code> shortcode (each step starts with an <code>S: Step title</code> line, the step content on the following lines; optional <code>judul</code>/<code>deskripsi</code> attributes on the opening tag) or the <strong>HowTo</strong> block — the guide section display and the HowTo schema use exactly the same body source."
+msgstr ""
+
+#: modules/schema.php:1357
+msgid "The Recipe is no longer filled in in this box (the Recipe meta box fields were removed in v1.7.0). Write the recipe <strong>only once in the article body</strong> via the <code>[sora_recipe]...[/sora_recipe]</code> shortcode (a <code>Bahan:</code> line then one ingredient per line, then a <code>Langkah:</code> line with <code>S:</code>-format steps like HowTo; <code>judul</code>/<code>deskripsi</code>/<code>prep</code>/<code>cook</code>/<code>hasil</code>/<code>gambar</code> attributes on the opening tag) or the <strong>Recipe</strong> block — the recipe section display and the Recipe schema use exactly the same body source."
+msgstr ""
+
+#: modules/schema.php:1362
+msgid "Additional Schema (Builder)"
+msgstr ""
+
+#: modules/schema.php:1363
+#, php-format
+msgid "Add up to %s more schema nodes beyond the primary type — for example a second Product, a Person, or an Event — through a guided form, without writing JSON. The nodes are assembled into the same @graph after the primary node &amp; the body-sourced schema. The Delete and Add Schema buttons in this section also save the post."
+msgstr ""
+
+#: modules/schema.php:1369
+msgid "Delete this additional schema?"
+msgstr ""
+
+#: modules/schema.php:1373
+msgid "No additional schema yet."
+msgstr ""
+
+#: modules/schema.php:1378
+msgid "Add schema:"
+msgstr ""
+
+#: modules/schema.php:1393
+msgid "Add Schema"
+msgstr ""
+
+#: modules/schema.php:1393
+msgid "The item is added when the post is saved (this button also saves the post). FAQ, HowTo & Recipe are not offered here because all three are written once in the article body."
+msgstr ""
+
+#: modules/schema.php:1395
+#, php-format
+msgid "The limit of %s additional schemas has been reached — delete one of the items above to add more."
+msgstr ""
+
+#: modules/schema.php:1398
+msgid "Raw Custom JSON-LD"
+msgstr ""
+
+#: modules/schema.php:1398
+msgid "(advanced)"
+msgstr ""
+
+#: modules/schema.php:1399
+msgid "Additional JSON-LD will be merged into the same @graph. Invalid JSON is not saved; a warning shown here explains why."
+msgstr ""
+
+#: modules/schema.php:1543
+#, php-format
+msgid "The custom JSON-LD was invalid and was not saved: %s"
+msgstr ""
+
+#: modules/score.php:156
+msgid "No focus keyword set yet — this check is not scored."
+msgstr ""
+
+#: modules/score.php:159
+#: modules/score.php:162
+msgid "Focus keyword in the SEO title"
+msgstr ""
+
+#: modules/score.php:162
+msgid "The keyword appears in the SEO title."
+msgstr ""
+
+#: modules/score.php:162
+msgid "The keyword does not appear in the SEO title yet."
+msgstr ""
+
+#: modules/score.php:166
+#: modules/score.php:169
+msgid "Focus keyword in the meta description"
+msgstr ""
+
+#: modules/score.php:169
+msgid "The keyword appears in the meta description."
+msgstr ""
+
+#: modules/score.php:169
+msgid "The keyword does not appear in the meta description yet."
+msgstr ""
+
+#: modules/score.php:173
+#: modules/score.php:177
+msgid "Focus keyword in the URL slug"
+msgstr ""
+
+#: modules/score.php:177
+msgid "The keyword appears in the URL slug."
+msgstr ""
+
+#: modules/score.php:177
+msgid "The keyword does not appear in the URL slug yet."
+msgstr ""
+
+#: modules/score.php:181
+#: modules/score.php:187
+msgid "Focus keyword at the start of the content"
+msgstr ""
+
+#: modules/score.php:187
+msgid "The keyword appears in the first 10% of the content."
+msgstr ""
+
+#: modules/score.php:187
+msgid "The keyword does not appear in the first 10% of the content yet."
+msgstr ""
+
+#: modules/score.php:191
+#: modules/score.php:200
+msgid "Focus keyword in a subheading (H2/H3)"
+msgstr ""
+
+#: modules/score.php:200
+msgid "The keyword appears in at least one H2/H3 subheading."
+msgstr ""
+
+#: modules/score.php:200
+msgid "The keyword does not appear in any H2/H3 subheading yet."
+msgstr ""
+
+#: modules/score.php:205
+msgid "Ideal SEO title length (30–60 characters)"
+msgstr ""
+
+#: modules/score.php:205
+#, php-format
+msgid "The SEO title is currently %d characters."
+msgstr ""
+
+#: modules/score.php:205
+#: modules/score.php:209
+msgid " Already ideal."
+msgstr ""
+
+#: modules/score.php:205
+msgid " Ideally 30–60 characters."
+msgstr ""
+
+#: modules/score.php:209
+msgid "Ideal meta description length (120–160 characters)"
+msgstr ""
+
+#: modules/score.php:209
+#, php-format
+msgid "The meta description is currently %d characters."
+msgstr ""
+
+#: modules/score.php:209
+msgid " Ideally 120–160 characters."
+msgstr ""
+
+#: modules/score.php:213
+msgid "Content length (full points at ≥600 words)"
+msgstr ""
+
+#: modules/score.php:213
+#, php-format
+msgid "The content is currently about %d words."
+msgstr ""
+
+#: modules/score.php:213
+msgid " Target met."
+msgstr ""
+
+#: modules/score.php:213
+msgid " Full target is 600 words; 300 words earns partial points."
+msgstr ""
+
+#: modules/score.php:217
+msgid "There are no images in the content yet."
+msgstr ""
+
+#: modules/score.php:217
+#, php-format
+msgid "%1$d of %2$d images have alt text."
+msgstr ""
+
+#: modules/score.php:217
+#, php-format
+msgid "There are %d images but none of them has alt text yet."
+msgstr ""
+
+#: modules/score.php:218
+msgid "Images in the content with alt text"
+msgstr ""
+
+#: modules/score.php:221
+msgid "Internal links ≥ 1"
+msgstr ""
+
+#: modules/score.php:221
+#, php-format
+msgid "Found %d internal links."
+msgstr ""
+
+#: modules/score.php:221
+msgid "No links to other content on this site yet."
+msgstr ""
+
+#: modules/score.php:222
+msgid "External links ≥ 1"
+msgstr ""
+
+#: modules/score.php:222
+#, php-format
+msgid "Found %d external links."
+msgstr ""
+
+#: modules/score.php:222
+msgid "No links to other sites yet."
+msgstr ""
+
+#: modules/score.php:348
+#: modules/score.php:352
+msgid "SEO Score"
+msgstr ""
+
+#: modules/score.php:381
+msgid "SEO Score — a writing-aid heuristic from the last saved data, not a ranking guarantee. Change a field and save the post to refresh the number."
+msgstr ""
+
+#: modules/score.php:385
+msgid "<strong>The focus keyword is still empty.</strong> Fill in the Focus Keyword field below to unlock the 55 keyword-check points — without a keyword, the maximum score is only 45."
+msgstr ""
+
+#: modules/score.php:425
+msgid "characters"
+msgstr ""
+
+#: modules/settings-transfer.php:259
+msgid "No settings JSON was provided — choose an export file or paste its contents first."
+msgstr ""
+
+#: modules/settings-transfer.php:263
+msgid "That is not a valid SoraDigital SEO Optimizer settings file (the plugin marker or the settings object is missing). Nothing was imported."
+msgstr ""
+
+#: modules/settings-transfer.php:279
+#, php-format
+msgid "Settings imported. Applied keys: %s."
+msgstr ""
+
+#: modules/settings-transfer.php:281
+#, php-format
+msgid "Ignored keys: %s."
+msgstr ""
+
+#: modules/settings-transfer.php:287
+msgid "Export / Import Settings"
+msgstr ""
+
+#: modules/settings-transfer.php:288
+msgid "Move this site's SoraDigital SEO Optimizer configuration (global settings only) to another site as one JSON file. Service account keys, Search Console caches & history, the migration log, redirects, the 404 log, scores, and post meta are never included."
+msgstr ""
+
+#: modules/settings-transfer.php:289
+msgid "Download Settings JSON"
+msgstr ""
+
+#: modules/settings-transfer.php:294
+msgid "Settings JSON File"
+msgstr ""
+
+#: modules/settings-transfer.php:295
+msgid "Or Paste the JSON"
+msgstr ""
+
+#: modules/settings-transfer.php:295
+msgid "Only known setting keys are applied — unknown keys are ignored and reported, and values are sanitized exactly like the settings form. An uploaded file takes precedence over pasted text."
+msgstr ""
+
+#: modules/settings-transfer.php:297
+msgid "Import Settings"
+msgstr ""
+
+#: modules/status-tools.php:33
+msgid "Plugin Version"
+msgstr ""
+
+#: modules/status-tools.php:34
+msgid "Database Version"
+msgstr ""
+
+#: modules/status-tools.php:42
+msgid "WordPress Version"
+msgstr ""
+
+#: modules/status-tools.php:43
+msgid "Multisite"
+msgstr ""
+
+#: modules/status-tools.php:44
+msgid "Locale"
+msgstr ""
+
+#: modules/status-tools.php:45
+msgid "Permalink Structure"
+msgstr ""
+
+#: modules/status-tools.php:45
+msgid "Plain (default)"
+msgstr ""
+
+#: modules/status-tools.php:46
+msgid "Memory Limit"
+msgstr ""
+
+#: modules/status-tools.php:51
+msgid "Active Theme"
+msgstr ""
+
+#: modules/status-tools.php:53
+msgid "Theme"
+msgstr ""
+
+#: modules/status-tools.php:54
+msgid "Version"
+msgstr ""
+
+#: modules/status-tools.php:68
+#: modules/status-tools.php:71
+msgid "Active Plugins"
+msgstr ""
+
+#: modules/status-tools.php:76
+msgid "Server Software"
+msgstr ""
+
+#: modules/status-tools.php:77
+msgid "PHP Version"
+msgstr ""
+
+#: modules/status-tools.php:81
+#, php-format
+msgid "PHP Extension: %s"
+msgstr ""
+
+#: modules/status-tools.php:86
+msgid "Server"
+msgstr ""
+
+#: modules/status-tools.php:91
+msgid "Database"
+msgstr ""
+
+#: modules/status-tools.php:93
+msgid "MySQL Version"
+msgstr ""
+
+#: modules/status-tools.php:94
+msgid "Table Prefix"
+msgstr ""
+
+#: modules/status-tools.php:95
+msgid "Charset"
+msgstr ""
+
+#: modules/status-tools.php:104
+msgid "WordPress Constants"
+msgstr ""
+
+#: modules/status-tools.php:113
+msgid "Filesystem Permissions"
+msgstr ""
+
+#: modules/status-tools.php:210
+msgid "not defined"
+msgstr ""
+
+#: modules/status-tools.php:220
+msgid "wp-content directory"
+msgstr ""
+
+#: modules/status-tools.php:221
+msgid "Uploads directory"
+msgstr ""
+
+#: modules/status-tools.php:222
+msgid "Plugin directory"
+msgstr ""
+
+#: modules/status-tools.php:225
+msgid ".htaccess file"
+msgstr ""
+
+#: modules/status-tools.php:337
+msgid "Indexing API log"
+msgstr ""
+
+#: modules/status-tools.php:338
+msgid "Indexing API queue"
+msgstr ""
+
+#: modules/status-tools.php:339
+msgid "Redirects"
+msgstr ""
+
+#: modules/status-tools.php:340
+msgid "404 log"
+msgstr ""
+
+#: modules/status-tools.php:467
+msgid "robots.txt Editor"
+msgstr ""
+
+#: modules/status-tools.php:468
+msgid "Custom content replaces the virtual robots.txt WordPress generates. Leave it empty to keep the default output (including the sitemap line this plugin adds)."
+msgstr ""
+
+#: modules/status-tools.php:470
+msgid "A physical robots.txt file exists in the site root, so the server serves that file and this virtual editor has no effect. Remove the physical file to use the editor."
+msgstr ""
+
+#: modules/status-tools.php:475
+msgid "Custom robots.txt content"
+msgstr ""
+
+#: modules/status-tools.php:477
+msgid "Save robots.txt"
+msgstr ""
+
+#: modules/status-tools.php:479
+msgid "Current effective robots.txt (read-only)"
+msgstr ""
+
+#: modules/status-tools.php:489
+msgid "Status & Tools — SoraDigital SEO Optimizer"
+msgstr ""
+
+#: modules/status-tools.php:490
+#: modules/status-tools.php:595
+#: modules/status-tools.php:608
+msgid "Status & Tools"
+msgstr ""
+
+#: modules/status-tools.php:558
+#, php-format
+msgid "Plugin cache cleared: %d transients removed."
+msgstr ""
+
+#: modules/status-tools.php:561
+#, php-format
+msgid "404 log cleared: %d rows removed."
+msgstr ""
+
+#: modules/status-tools.php:564
+msgid "Database tables checked — see the per-table status below."
+msgstr ""
+
+#: modules/status-tools.php:568
+#, php-format
+msgid "SEO scores recalculated for %1$d of %2$d posts."
+msgstr ""
+
+#: modules/status-tools.php:573
+msgid "robots.txt saved."
+msgstr ""
+
+#: modules/status-tools.php:595
+msgid "System status, database maintenance and settings transfer."
+msgstr ""
+
+#: modules/status-tools.php:602
+#: modules/status-tools.php:619
+msgid "System Status"
+msgstr ""
+
+#: modules/status-tools.php:603
+#: modules/status-tools.php:654
+msgid "Database Tools"
+msgstr ""
+
+#: modules/status-tools.php:604
+msgid "Import & Export"
+msgstr ""
+
+#: modules/status-tools.php:605
+msgid "robots.txt"
+msgstr ""
+
+#: modules/status-tools.php:621
+msgid "Copied!"
+msgstr ""
+
+#: modules/status-tools.php:621
+msgid "Copy System Info to Clipboard"
+msgstr ""
+
+#: modules/status-tools.php:635
+msgid "Error Log"
+msgstr ""
+
+#: modules/status-tools.php:638
+msgid "Error logging is not enabled (WP_DEBUG_LOG is off), so there is no log to show."
+msgstr ""
+
+#: modules/status-tools.php:640
+msgid "The debug log file was not found or is not readable."
+msgstr ""
+
+#: modules/status-tools.php:644
+msgid "The debug log is empty."
+msgstr ""
+
+#: modules/status-tools.php:646
+#, php-format
+msgid "Last %d lines, newest first. Read-only — the log cannot be edited or deleted from this page."
+msgstr ""
+
+#: modules/status-tools.php:657
+msgid "Clear Plugin Cache & Transients"
+msgstr ""
+
+#: modules/status-tools.php:658
+msgid "Deletes the Content Health scan cache and every temporary value stored by this plugin (access tokens, dedupe markers, wizard state). Settings and content are never touched."
+msgstr ""
+
+#: modules/status-tools.php:662
+msgid "Clear Cache & Transients"
+msgstr ""
+
+#: modules/status-tools.php:667
+#: modules/status-tools.php:672
+msgid "Clear 404 Log"
+msgstr ""
+
+#: modules/status-tools.php:668
+#, php-format
+msgid "Empties the 404 monitor log. Current rows: %d. Redirect rules are not affected."
+msgstr ""
+
+#: modules/status-tools.php:669
+msgid "Delete every row in the 404 log? This cannot be undone."
+msgstr ""
+
+#: modules/status-tools.php:676
+msgid "Re-create Missing Database Tables"
+msgstr ""
+
+#: modules/status-tools.php:677
+msgid "Checks the four tables this plugin uses (indexing log, indexing queue, redirects, 404 log) and creates any that are missing. Existing tables and their data are left untouched, so this is always safe to run."
+msgstr ""
+
+#: modules/status-tools.php:679
+msgid "Table"
+msgstr ""
+
+#: modules/status-tools.php:679
+msgid "Status"
+msgstr ""
+
+#: modules/status-tools.php:681
+msgid "Still missing"
+msgstr ""
+
+#: modules/status-tools.php:683
+msgid "Already existed"
+msgstr ""
+
+#: modules/status-tools.php:685
+msgid "Created"
+msgstr ""
+
+#: modules/status-tools.php:694
+msgid "Check & Re-create Tables"
+msgstr ""
+
+#: modules/status-tools.php:699
+#: modules/status-tools.php:717
+msgid "Recalculate SEO Scores"
+msgstr ""
+
+#: modules/status-tools.php:700
+#, php-format
+msgid "Recomputes the on-page SEO score of every published and draft post of a public content type (%d posts). Runs in batches of %d — keep clicking Continue until it finishes."
+msgstr ""
+
+#: modules/status-tools.php:703
+#, php-format
+msgid "Processed %1$d of %2$d posts (%3$d%%)."
+msgstr ""
+
+#: modules/status-tools.php:710
+#: modules/wizard.php:499
+msgid "Continue"
+msgstr ""
+
+#: modules/toc.php:29
+msgid "section"
+msgstr ""
+
+#: modules/toc.php:139
+#: modules/toc.php:492
+#: modules/toc.php:494
+#: modules/toc.php:542
+#: modules/toc.php:678
+#: modules/toc.php:692
+#: soradigital-seo-optimizer.php:111
+#: soradigital-seo-optimizer.php:426
+#: soradigital-seo-optimizer.php:701
+msgid "Table of Contents"
+msgstr ""
+
+#: modules/wizard.php:17
+msgid "Blog"
+msgstr ""
+
+#: modules/wizard.php:18
+msgid "Business / Company"
+msgstr ""
+
+#: modules/wizard.php:19
+msgid "Online Store"
+msgstr ""
+
+#: modules/wizard.php:20
+msgid "Publisher / News"
+msgstr ""
+
+#: modules/wizard.php:27
+msgid "A personal or niche blog with regular articles."
+msgstr ""
+
+#: modules/wizard.php:28
+msgid "A company, service or portfolio website."
+msgstr ""
+
+#: modules/wizard.php:29
+msgid "A store selling products online."
+msgstr ""
+
+#: modules/wizard.php:30
+msgid "A news or magazine site that publishes frequently."
+msgstr ""
+
+#: modules/wizard.php:49
+msgid "Core sitemap"
+msgstr ""
+
+#: modules/wizard.php:49
+msgid "Replace the WordPress core sitemap with the SoraDigital SEO Optimizer sitemap at /sitemap.xml."
+msgstr ""
+
+#: modules/wizard.php:50
+msgid "Image sitemap"
+msgstr ""
+
+#: modules/wizard.php:50
+msgid "Include featured and in-content images in the post sitemap."
+msgstr ""
+
+#: modules/wizard.php:51
+msgid "Video sitemap"
+msgstr ""
+
+#: modules/wizard.php:51
+msgid "List a video sitemap in the sitemap index when posts contain videos."
+msgstr ""
+
+#: modules/wizard.php:52
+msgid "News sitemap"
+msgstr ""
+
+#: modules/wizard.php:52
+msgid "List a Google News sitemap (posts from the last 48 hours) in the sitemap index."
+msgstr ""
+
+#: modules/wizard.php:53
+msgid "Table of contents"
+msgstr ""
+
+#: modules/wizard.php:53
+msgid "Show an automatic table of contents built from post subheadings."
+msgstr ""
+
+#: modules/wizard.php:54
+msgid "Smart redirects"
+msgstr ""
+
+#: modules/wizard.php:54
+msgid "Create an automatic 301 redirect when a published slug changes. The redirect manager and 404 log are always available."
+msgstr ""
+
+#: modules/wizard.php:55
+#: soradigital-seo-optimizer.php:707
+msgid "IndexNow"
+msgstr ""
+
+#: modules/wizard.php:55
+msgid "Notify participating search engines (Bing, Yandex, and others) when a post is published or its slug changes. A key is generated for you."
+msgstr ""
+
+#: modules/wizard.php:56
+#: soradigital-seo-optimizer.php:703
+msgid "Hreflang"
+msgstr ""
+
+#: modules/wizard.php:56
+msgid "Output hreflang tags for posts that have language pairs set in the meta box."
+msgstr ""
+
+#: modules/wizard.php:194
+msgid "Setup Wizard — SoraDigital SEO Optimizer"
+msgstr ""
+
+#: modules/wizard.php:195
+msgid "Setup Wizard"
+msgstr ""
+
+#: modules/wizard.php:324
+msgid "Site"
+msgstr ""
+
+#: modules/wizard.php:325
+#: modules/wizard.php:461
+msgid "Features"
+msgstr ""
+
+#: modules/wizard.php:326
+msgid "Import"
+msgstr ""
+
+#: modules/wizard.php:327
+msgid "Finish"
+msgstr ""
+
+#: modules/wizard.php:331
+msgid "SoraDigital SEO Optimizer Setup Wizard"
+msgstr ""
+
+#: modules/wizard.php:331
+msgid "Four quick steps to get your site ready."
+msgstr ""
+
+#: modules/wizard.php:355
+msgid "Skip the wizard"
+msgstr ""
+
+#: modules/wizard.php:370
+msgid "Your Site"
+msgstr ""
+
+#: modules/wizard.php:371
+msgid "Tell SoraDigital SEO Optimizer who publishes this site. The organization name and logo are used in the Organization schema; the site type only chooses sensible defaults for the next step."
+msgstr ""
+
+#: modules/wizard.php:373
+msgid "Imported from your previous SEO plugin — review and save."
+msgstr ""
+
+#: modules/wizard.php:379
+#: modules/wizard.php:516
+#: soradigital-seo-optimizer.php:726
+msgid "Organization Name"
+msgstr ""
+
+#: modules/wizard.php:379
+msgid "Empty = site name."
+msgstr ""
+
+#: modules/wizard.php:380
+#: soradigital-seo-optimizer.php:727
+msgid "Organization Logo URL"
+msgstr ""
+
+#: modules/wizard.php:380
+msgid "Select from Media Library"
+msgstr ""
+
+#: modules/wizard.php:381
+#: soradigital-seo-optimizer.php:728
+msgid "Social Media (sameAs)"
+msgstr ""
+
+#: modules/wizard.php:381
+#: soradigital-seo-optimizer.php:728
+msgid "One URL per line."
+msgstr ""
+
+#: modules/wizard.php:382
+#: modules/wizard.php:517
+msgid "Site Type"
+msgstr ""
+
+#: modules/wizard.php:388
+#: modules/wizard.php:471
+msgid "Save & Continue"
+msgstr ""
+
+#: modules/wizard.php:452
+msgid "Select a logo"
+msgstr ""
+
+#: modules/wizard.php:462
+msgid "These defaults follow your site type. Turn anything on or off — every feature can be changed later in Settings."
+msgstr ""
+
+#: modules/wizard.php:471
+#: modules/wizard.php:499
+#: modules/wizard.php:525
+msgid "Back"
+msgstr ""
+
+#: modules/wizard.php:476
+msgid "Import from a Previous SEO Plugin"
+msgstr ""
+
+#: modules/wizard.php:482
+#, php-format
+msgid "Import finished: %1$d posts migrated (of %2$d scanned), %3$d redirects inserted, schema — FAQ appended to %4$d posts, HowTo appended to %5$d posts, primary type set on %6$d posts; robots.txt — %7$d stale sitemap line(s) removed."
+msgstr ""
+
+#: modules/wizard.php:487
+msgid "No data from a previous SEO plugin was found — there is nothing to import."
+msgstr ""
+
+#: modules/wizard.php:490
+#, php-format
+msgid "Another SEO plugin is currently active (%s). Its data can be imported now; deactivate it afterwards so SoraDigital SEO Optimizer head output can take over."
+msgstr ""
+
+#: modules/wizard.php:492
+msgid "One click imports post <strong>meta</strong> (SEO title, description, focus keyword, canonical, robots, Open Graph), <strong>redirects</strong> and a subset of <strong>schema</strong> into SoraDigital SEO Optimizer, and cleans stale <code>Sitemap:</code> lines out of robots.txt. Existing SoraDigital SEO Optimizer data is <strong>never overwritten</strong> and the source data is left untouched. Large sites are processed in batches — run it again from the Migration page if counts remain."
+msgstr ""
+
+#: modules/wizard.php:496
+msgid "Import Now"
+msgstr ""
+
+#: modules/wizard.php:497
+#, php-format
+msgid "Prefer counts and separate controls per section? Open the full <a href=\"%s\">Migration page</a>."
+msgstr ""
+
+#: modules/wizard.php:514
+msgid "All Set"
+msgstr ""
+
+#: modules/wizard.php:518
+msgid "Enabled Features"
+msgstr ""
+
+#: modules/wizard.php:520
+msgid "Everything above can be changed later under SoraDigital SEO Optimizer → Settings. Optional next steps: connect Search Console statistics and the Indexing API — both use your own Google service account keys and can be set up at any time."
+msgstr ""
+
+#: modules/wizard.php:521
+msgid "Open Search Console"
+msgstr ""
+
+#: modules/wizard.php:521
+msgid "Open Indexing API"
+msgstr ""
+
+#: modules/wizard.php:525
+msgid "Go to Settings"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:180
+msgid "Another SEO plugin"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:285
+msgid "SoraDigital SEO Optimizer Settings"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:310
+#, php-format
+msgid "another SEO plugin is active (%s). SoraDigital SEO Optimizer head output (meta, Open Graph, schema) and the sitemap are <strong>automatically disabled</strong> to prevent duplicate meta. The Redirect, Health, and Indexing API modules keep working. Deactivate that other SEO plugin if you want to use SoraDigital SEO Optimizer in full."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:490
+msgid "SoraDigital SEO Optimizer settings saved."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:658
+msgid "Meta, schema, sitemap, indexing and redirects — every feature free."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:678
+msgid "ACTIVE"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:678
+msgid "INACTIVE (another SEO plugin conflict)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:683
+msgid "Head Output (meta/OG/schema)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:684
+msgid "Active Redirects"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:685
+msgid "Logged 404 Paths"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:686
+msgid "Indexing API Queue"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:693
+msgid "Run the Setup Wizard"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:696
+msgid "General"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:697
+#: soradigital-seo-optimizer.php:743
+msgid "Local SEO"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:698
+msgid "Titles & Templates"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:699
+#: soradigital-seo-optimizer.php:783
+msgid "Archives & Robots"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:700
+msgid "Schema"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:702
+msgid "Sitemap"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:704
+msgid "Search Console"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:705
+msgid "Webmaster Tools"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:706
+msgid "Redirect"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:708
+msgid "Tools"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:725
+msgid "Title Separator"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:725
+#, php-format
+msgid "Used by the %sep% variable."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:726
+msgid "For the Organization schema. Empty = site name."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:729
+msgid "Twitter/X Username"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:730
+msgid "Default OG Image"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:730
+msgid "The final fallback of the Open Graph image chain."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:731
+msgid "Auto-generate alt text on upload"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:731
+msgid "When a new image is uploaded without alt text, it is generated from the attachment title or file name. Existing images can be filled in bulk from Content Health → Images Without Alt Text."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:733
+msgid "Minimum Role"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:734
+msgid "Administrator"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:734
+msgid "Editor"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:737
+msgid "The lowest role that can open and save these plugin settings. Only administrators can change this option."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:744
+msgid "Your business profile for local search. When a name and address are filled in, a LocalBusiness schema node is added to the site-wide @graph next to the Organization node."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:751
+msgid "Homepage & Archives"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:752
+#, php-format
+msgid "Titles & descriptions for non-singular pages. Variables: %site% %sitename% %tagline% %sitedesc% %sep% %term% %taxonomy% %term_description% %author% %name% %posttype% %page% %search_query% %currentyear%. Per term, these can be overridden on the category/tag/taxonomy edit screen. Search pages are noindex by default (switch on the Archives & Robots tab); 404 pages are always noindex."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:754
+msgid "Homepage Title"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:754
+msgid "(site name + tagline)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:754
+msgid "Empty = site name + separator + tagline."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:755
+msgid "Homepage Description"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:755
+msgid "Empty = site tagline. Never uses a post excerpt."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:756
+msgid "Archive Title Template"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:756
+msgid "For category/tag/taxonomy, author, and post type archives. %term% = the archive subject name."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:757
+msgid "Archive Description Template"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:757
+msgid "Empty = term description (term archives only)."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:758
+msgid "404 Title Template"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:758
+#, php-format
+msgid "404 %sep% %sitename%"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:758
+msgid "Empty = the built-in 404 title."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:759
+msgid "Search Title Template"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:759
+#, php-format
+msgid "Search results: %search_query%"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:759
+msgid "Empty = the built-in search title."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:762
+msgid "Templates per Post Type"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:763
+#, php-format
+msgid "Variables: %%title%% %%sitename%% %%sep%% %%excerpt%% %%category%% %%tag%% %%author%% %%name%% %%date%% %%page%% %%currentyear%% %%sitedesc%%. Leave empty to use the defaults (<code>%1$s</code> / <code>%2$s</code>)."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:764
+msgid "Post Type"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:764
+#: soradigital-seo-optimizer.php:814
+#: soradigital-seo-optimizer.php:827
+msgid "Title Template"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:764
+#: soradigital-seo-optimizer.php:815
+#: soradigital-seo-optimizer.php:828
+msgid "Description Template"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:774
+msgid "Breadcrumbs"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:775
+msgid "Show a breadcrumb trail with the <code>[sseo_breadcrumb]</code> shortcode or the Breadcrumb block. It uses the same trail as the BreadcrumbList schema and stays hidden on the homepage."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:777
+msgid "Breadcrumb Separator"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:778
+msgid "Breadcrumb Home Label"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:778
+msgid "(site name)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:778
+msgid "Empty = the site name, as in the schema trail."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:784
+msgid "Indexing switches, advanced robots directives, and per-archive controls."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:786
+msgid "Noindex Search Results"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:786
+msgid "Keep search result pages out of the index"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:787
+msgid "Noindex Subpages"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:787
+msgid "Noindex paginated archive pages (/page/2 and beyond)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:788
+msgid "Noindex Password-Protected"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:788
+msgid "Noindex posts and pages protected by a password"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:789
+msgid "Noindex Paginated Single Pages"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:789
+msgid "Noindex continuation pages of paginated posts"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:790
+msgid "Disable Date Archives"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:790
+msgid "Redirect date archives to the homepage (301)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:791
+msgid "Disable Author Archives"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:791
+msgid "Redirect author archives to the homepage (301)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:792
+msgid "Advanced robots directive max-snippet for all pages. -1 = no directive. Can be overridden per post in the meta box."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:793
+msgid "Advanced robots directive max-video-preview (seconds). -1 = no directive."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:795
+msgid "No directive"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:802
+msgid "Per-Taxonomy Archives"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:803
+msgid "Title and description templates, robots flags, and the archive schema switch for each taxonomy. Empty templates fall back to the global archive templates (Titles & Templates tab); a per-term override on the term edit screen still wins."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:816
+#: soradigital-seo-optimizer.php:829
+msgid "Robots"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:821
+msgid "Archive Schema"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:821
+msgid "Disable archive schema for this taxonomy"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:825
+msgid "Author Archives"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:839
+msgid "Schema Templates"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:840
+msgid "The default schema type for each post type, used when a post has no schema type of its own — its fields are then filled automatically from the post, exactly like a manual choice with empty fields. A per-post choice in the Schema meta box always wins over these templates."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:847
+msgid "No template"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:859
+msgid "The TOC is built automatically from the content subheadings (only appears when there are at least 2 subheadings). It can be overridden per post in the SoraDigital SEO Optimizer meta box. Manual insertion: the <code>[sora_toc]</code> shortcode, the TOC button in the editor, or the \"Table of Contents (TOC)\" block — its presence disables auto-insertion for that post to avoid duplicates."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:863
+#, php-format
+msgid "Warning: %1$d of the %2$d most recent published posts already contain a hardcoded table of contents in their content. The automatic TOC is skipped for those posts so it never appears twice — if the whole site uses hardcoded TOCs, consider turning the automatic TOC off."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:867
+msgid "Enable TOC"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:867
+msgid "Show the automatic table of contents"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:868
+msgid "TOC Title"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:869
+msgid "Depth"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:869
+msgid "H2 only"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:870
+msgid "Auto-Insert Position"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:871
+msgid "Top of content"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:871
+msgid "Before the first subheading"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:871
+msgid "After the first paragraph"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:871
+msgid "Manual only (shortcode / block)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:875
+msgid "Numbering"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:875
+msgid "Add numbers (1., 1.1., 2., etc.)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:876
+msgid "Collapsible"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:876
+msgid "Wrap in a fold (click the title to open/close)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:883
+msgid "WordPress Core Sitemap"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:883
+msgid "Disable the WordPress core sitemap"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:883
+msgid "When active, the built-in WordPress <code>/wp-sitemap.xml</code> generator is disabled and requests to it (including its sub-sitemaps) are 301-redirected to SoraDigital SEO Optimizer's <code>/sitemap.xml</code>, so two sitemaps never compete. Applies only while there is no other SEO plugin conflict."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:884
+msgid "Image Sitemap"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:884
+msgid "Include images in the post sitemap"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:884
+msgid "When active, each post URL in the sitemap includes <code>&lt;image:image&gt;</code> for the featured image and the images in the article body (max 20 per post, duplicates removed), complete with the image title from the alt text when available — helping images get indexed too."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:890
+msgid "The <code>&lt;link rel=\"alternate\" hreflang&gt;</code> tags connect the language versions of one content item. Pairs are filled in per post in the SoraDigital SEO Optimizer meta box (Hreflang section): the post's own language + up to 3 pairs (a post ID on this site or a raw URL, plus its language code). Tags appear only for published posts that have pairs, and only while SoraDigital SEO Optimizer head output is active."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:892
+msgid "Enable Hreflang"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:892
+msgid "Output hreflang tags for paired posts"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:893
+msgid "Site Default Language"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:893
+msgid "Language code (e.g. <code>id</code>). Used as the default post language in the meta box and as the x-default reference. Invalid values are stored as <code>id</code>."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:895
+msgid "Default-language version (self/pair)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:895
+msgid "Homepage URL"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:895
+msgid "Off (no x-default)"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:898
+msgid "A pointer for visitors whose language matches none of the versions. The default-language mode only appears when that version is included in the post's pairs."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:904
+msgid "Search performance statistics (clicks, impressions, CTR, position) from the official Search Console API, shown in the <strong>Search Console</strong> submenu and in each article's editor panel. This module <strong>uses the same service account key</strong> as the Indexing API module — no new key. The selected project's service account must be a user/owner of this property in Search Console. Google data is delayed by about 3 days and cached for 12 hours."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:907
+msgid "GSC Property"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:907
+#, php-format
+msgid "The URL-prefix format exactly as registered in Search Console (e.g. <code>https://www.example.com/</code>) or the domain format <code>sc-domain:example.com</code>. Empty = guessed from the site URL (<code>%s</code>)."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:910
+msgid "Automatic — first active key"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:916
+msgid "No project registered yet — add a service account JSON in the <strong>Indexing API</strong> submenu first."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:919
+msgid "Data Range"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:920
+msgid "7 days"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:920
+msgid "28 days"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:920
+msgid "90 days"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:923
+msgid "The range always ends 3 days before today (Google's data delay)."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:930
+msgid "Slug Changes"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:930
+msgid "Create an automatic 301 redirect when a slug changes"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:930
+msgid "When a published post/page changes slug, SoraDigital SEO Optimizer creates a 301 rule from the old path to the new one (marked with the <em>automatic</em> origin in the Redirect list) and flattens old exact rules pointing to the old path so no chains form. Manual rules are never overwritten. Wildcard patterns &amp; suggestions from the 404 log are managed in the <strong>Redirect &amp; 404</strong> submenu."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:931
+msgid "404 Log Limit"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:931
+msgid "Maximum number of rows kept in the 404 log. Set to 0 for no limit. When the limit is exceeded, the rows with the fewest hits and the oldest last-seen time are removed automatically (checked at most once per hour)."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:932
+msgid "Exclude Paths from 404 Log"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:932
+msgid "One pattern per line. A pattern starting with <code>/</code> matches that exact path; a pattern ending with <code>*</code> matches every path with that prefix; any other pattern matches paths containing it (case-insensitive). Matching 404s are not recorded."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:938
+msgid "Webmaster Verification"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:939
+msgid "Site ownership verification codes for webmaster tools. Paste the code itself or the full meta tag — the code is extracted automatically and only the code is stored. Tags are printed in the head of every page while SoraDigital SEO Optimizer head output is active."
+msgstr ""
+
+#: soradigital-seo-optimizer.php:942
+msgid "Google"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:943
+msgid "Bing"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:944
+msgid "Baidu"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:945
+msgid "Yandex"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:946
+msgid "Pinterest"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:947
+msgid "Norton Safe Web"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:950
+#, php-format
+msgid "Example tag: <code>%s</code>"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:952
+msgid "Custom Meta Tags"
+msgstr ""
+
+#: soradigital-seo-optimizer.php:952
+msgid "One meta tag per line, for services not listed above. Only the name/property and content values are read and reprinted — raw HTML is never output."
+msgstr ""
+
+msgid "The .htaccess path could not be determined."
+msgstr ""
+
+msgid "The .htaccess file is not writable by the web server."
+msgstr ""
+
+msgid "Writing the .htaccess file failed."
+msgstr ""
+
+msgid "There is no .htaccess backup to restore yet."
+msgstr ""
+
+msgid "Removing the .htaccess file failed."
+msgstr ""
+
+msgid ".htaccess Editor"
+msgstr ""
+
+msgid "Only administrators can view or edit the .htaccess file."
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+#, php-format
+msgid "This server does not use .htaccess files (detected web server: %s), so the editor is unavailable. .htaccess rules only take effect on Apache and LiteSpeed servers."
+msgstr ""
+
+msgid "Warning:"
+msgstr ""
+
+msgid "invalid rules in .htaccess can take the whole site down with a 500 error. The previous content is stored as a backup on every save and can be restored below, but if the site breaks you may need FTP or your hosting file manager to fix the file."
+msgstr ""
+
+msgid "No .htaccess file exists yet — saving will create one in the site root."
+msgstr ""
+
+msgid "The .htaccess file is not writable by the web server, so changes cannot be saved from here."
+msgstr ""
+
+msgid "Save these .htaccess rules? Invalid rules can break the site. A backup of the current content is kept."
+msgstr ""
+
+msgid ".htaccess content"
+msgstr ""
+
+msgid "Save .htaccess"
+msgstr ""
+
+msgid "Backup"
+msgstr ""
+
+#, php-format
+msgid "Stored on %s, before the last save. Restoring swaps the backup with the current content, so a restore can itself be undone."
+msgstr ""
+
+msgid "The backup records that no .htaccess file existed — restoring will delete the current file."
+msgstr ""
+
+msgid "Backup content (read-only)"
+msgstr ""
+
+msgid "Restore the backup .htaccess content? The current content becomes the new backup."
+msgstr ""
+
+msgid "Restore Backup"
+msgstr ""
+
+msgid "Validate with Google Rich Results Test"
+msgstr ""
+
+msgid "Publish the post first — Google can only test live URLs."
+msgstr ""
+
+msgid "Opens Google's Rich Results Test for this post's live URL in a new tab."
+msgstr ""
+
+msgid "Only administrators can edit the .htaccess file."
+msgstr ""
+
+msgid ".htaccess saved. The previous content is kept as a backup below."
+msgstr ""
+
+msgid "Only administrators can restore the .htaccess file."
+msgstr ""
+
+msgid ".htaccess backup restored. The content you replaced is now the backup."
+msgstr ""
+
+msgid ".htaccess"
+msgstr ""
+
+msgid "llms.txt & RSS"
+msgstr ""
+
+msgid "Test Homepage in Google Rich Results Test"
+msgstr ""
+
+msgid "Opens Google's Rich Results Test for your homepage in a new tab. Each post's Schema meta box has the same check for that post's own URL."
+msgstr ""
+
+msgid "A Markdown site map at <code>/llms.txt</code> that helps AI crawlers and answer engines discover your most important content (the llmstxt.org format). It is generated dynamically — no physical file is created — and cached for one hour."
+msgstr ""
+
+msgid "Enable llms.txt"
+msgstr ""
+
+msgid "Serve /llms.txt"
+msgstr ""
+
+msgid "View llms.txt"
+msgstr ""
+
+msgid "One section per post type, newest first. Password-protected and noindex posts are skipped."
+msgstr ""
+
+msgid "Taxonomies"
+msgstr ""
+
+msgid "One section per taxonomy with its non-empty terms."
+msgstr ""
+
+msgid "Max Items per Section"
+msgstr ""
+
+msgid "Excerpts"
+msgstr ""
+
+msgid "Include a short excerpt after each link"
+msgstr ""
+
+msgid "RSS Feed Content"
+msgstr ""
+
+#, php-format
+msgid "Optional content added before and/or after every item in your RSS feeds — for example a link back to the original article, so scraped copies still point home. Variables: <code>%title%</code> (post title), <code>%url%</code> (post URL), <code>%site%</code> (site name). Basic HTML such as links is allowed; plain text is wrapped in a paragraph automatically. Leave both empty to keep feeds unchanged."
+msgstr ""
+
+msgid "Content Before Each Item"
+msgstr ""
+
+msgid "Content After Each Item"
+msgstr ""

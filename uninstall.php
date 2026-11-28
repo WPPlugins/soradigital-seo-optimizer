@@ -15,12 +15,13 @@ $options = array(
 	'sseo_gsc_cache',
 	'sseo_gsc_history',
 	'sseo_indexnow_log',
+	'sseo_htaccess_backup',
 );
 foreach ( $options as $opt ) {
 	delete_option( $opt );
 }
 
-$transients = array( 'sseo_health_scan' );
+$transients = array( 'sseo_health_scan', 'sseo_llms_cache' );
 foreach ( $transients as $t ) {
 	delete_transient( $t );
 }
