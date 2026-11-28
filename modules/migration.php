@@ -1401,6 +1401,114 @@ function sseo_migration_global_run() {
 	return $out;
 }
 
+/* robots.txt sitemap line cleanup. */
+
+/**
+ * Normalizes the Sitemap: lines in robots.txt content: keeps exactly one
+ * canonical line, drops every other Sitemap: line (leftovers from a previous
+ * SEO plugin), and appends the canonical line when none is present. All other
+ * lines are preserved untouched.
+ */
+function sseo_robots_clean_sitemap_lines( $content, $canonical_url ) {
+	$canonical_url = trim( (string) $canonical_url );
+	$text          = str_replace( array( "\r\n", "\r" ), "\n", (string) $content );
+	$out           = array();
+	$removed       = array();
+	$kept          = false;
+	foreach ( explode( "\n", $text ) as $line ) {
+		if ( 1 === preg_match( '/^\s*Sitemap\s*:\s*(\S+)\s*$/i', $line, $m ) ) {
+			if ( $m[1] === $canonical_url && ! $kept ) {
+				$out[] = 'Sitemap: ' . $canonical_url;
+				$kept  = true;
+			} else {
+				$removed[] = $m[1];
+			}
+			continue;
+		}
+		$out[] = $line;
+	}
+	while ( $out && '' === trim( (string) end( $out ) ) ) {
+		array_pop( $out );
+	}
+	if ( ! $kept && '' !== $canonical_url ) {
+		$out[] = 'Sitemap: ' . $canonical_url;
+	}
+	$cleaned    = implode( "\n", $out ) . "\n";
+	$normalized = rtrim( $text, "\n" ) . "\n";
+	return array(
+		'content'           => $cleaned,
+		'removed'           => $removed,
+		'canonical_present' => $kept,
+		'changed'           => $cleaned !== $normalized,
+	);
+}
+
+function sseo_migration_robots_preview() {
+	$canonical = home_url( '/sitemap.xml' );
+	$physical  = function_exists( 'sseo_robots_txt_physical_exists' ) ? sseo_robots_txt_physical_exists() : false;
+	if ( $physical ) {
+		return array(
+			'physical'          => true,
+			'canonical'         => $canonical,
+			'stale'             => array(),
+			'canonical_present' => false,
+			'changed'           => false,
+		);
+	}
+	$effective = function_exists( 'sseo_robots_txt_effective_output' ) ? sseo_robots_txt_effective_output() : '';
+	$clean     = sseo_robots_clean_sitemap_lines( $effective, $canonical );
+	return array(
+		'physical'          => false,
+		'canonical'         => $canonical,
+		'stale'             => $clean['removed'],
+		'canonical_present' => $clean['canonical_present'],
+		'changed'           => $clean['changed'],
+	);
+}
+
+function sseo_migration_robots_run() {
+	$canonical = home_url( '/sitemap.xml' );
+	$out       = array(
+		'physical' => false,
+		'removed'  => array(),
+		'canonical' => $canonical,
+		'changed'  => false,
+	);
+	if ( function_exists( 'sseo_robots_txt_physical_exists' ) && sseo_robots_txt_physical_exists() ) {
+		$out['physical'] = true;
+		sseo_migration_log_update(
+			'robots',
+			array(
+				'time'     => current_time( 'mysql' ),
+				'physical' => 1,
+				'removed'  => array(),
+				'changed'  => 0,
+			)
+		);
+		return $out;
+	}
+	$settings = sseo_settings();
+	$custom   = isset( $settings['robots_txt_custom'] ) ? (string) $settings['robots_txt_custom'] : '';
+	$source   = '' !== trim( $custom ) ? $custom : ( function_exists( 'sseo_robots_txt_effective_output' ) ? sseo_robots_txt_effective_output() : '' );
+	$clean    = sseo_robots_clean_sitemap_lines( $source, $canonical );
+	$out['removed'] = $clean['removed'];
+	$out['changed'] = $clean['changed'];
+	if ( $clean['changed'] ) {
+		$settings['robots_txt_custom'] = function_exists( 'sseo_robots_txt_sanitize' ) ? sseo_robots_txt_sanitize( $clean['content'] ) : trim( $clean['content'] );
+		update_option( SSEO_OPTION_SETTINGS, $settings );
+	}
+	sseo_migration_log_update(
+		'robots',
+		array(
+			'time'     => current_time( 'mysql' ),
+			'physical' => 0,
+			'removed'  => $out['removed'],
+			'changed'  => $out['changed'] ? 1 : 0,
+		)
+	);
+	return $out;
+}
+
 /* Admin. */
 
 add_action( 'admin_menu', 'sseo_migration_menu', 20 );
@@ -1440,6 +1548,14 @@ function sseo_render_migration_page() {
 			$notice = $run['found']
 				? sprintf( __( 'Global settings migration finished: %1$d settings filled, %2$d skipped (already customized in SoraDigital SEO Optimizer).', 'soradigital-seo-optimizer' ), $run['applied'], $run['skipped'] )
 				: __( 'No settings from the old SEO plugin were found — nothing was migrated.', 'soradigital-seo-optimizer' );
+		} elseif ( 'run_robots' === $action ) {
+			$run    = sseo_migration_robots_run();
+			$notice = $run['physical']
+				? __( 'A physical robots.txt file exists in the site root, so the virtual robots.txt cannot be cleaned up here — remove the physical file first, then run the cleanup again.', 'soradigital-seo-optimizer' )
+				: ( $run['changed']
+					/* translators: %1$d is the number of removed lines, %2$s is the canonical sitemap URL. */
+					? sprintf( __( 'robots.txt cleanup finished: %1$d stale sitemap line(s) removed; the canonical line now points to %2$s.', 'soradigital-seo-optimizer' ), count( $run['removed'] ), $run['canonical'] )
+					: __( 'robots.txt cleanup finished: no stale sitemap lines found — nothing to change.', 'soradigital-seo-optimizer' ) );
 		}
 	}
 	$preview  = sseo_migration_preview();
@@ -1448,13 +1564,14 @@ function sseo_render_migration_page() {
 	$redir    = sseo_migration_redirect_preview( $include_inactive );
 	$schema_p = sseo_migration_schema_preview();
 	$global_p = sseo_migration_global_preview();
+	$robots_p = sseo_migration_robots_preview();
 
 	echo '<div class="wrap">';
 	sseo_page_header( __( 'Migration from the Old SEO Plugin', 'soradigital-seo-optimizer' ), __( 'Bring meta, redirects and schema over from your previous SEO plugin.', 'soradigital-seo-optimizer' ) );
 	if ( $notice ) {
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $notice ) . '</p></div>';
 	}
-	echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'This page moves data from the old SEO plugin into SoraDigital SEO Optimizer in four independent sections: per-post <strong>meta</strong> (SEO title, meta description, focus keyword, canonical, robots, Open Graph), <strong>redirects</strong>, <strong>schema</strong> (a subset), and <strong>global settings</strong> (organization identity, title templates, robots switches, per-taxonomy and author archive controls, and the Local SEO profile). Meta sources are read in priority order: the primary source, then Yoast, then AIOSEO (the <code>aioseo_posts</code> table or legacy <code>_aioseo_*</code> postmeta). Compatible template variables (e.g. <code>%title% %sep% %sitename%</code>) are left as-is.', 'soradigital-seo-optimizer' ) ) . '</p>';
+	echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'This page moves data from the old SEO plugin into SoraDigital SEO Optimizer in five independent sections: per-post <strong>meta</strong> (SEO title, meta description, focus keyword, canonical, robots, Open Graph), <strong>redirects</strong>, <strong>schema</strong> (a subset), <strong>global settings</strong> (organization identity, title templates, robots switches, per-taxonomy and author archive controls, and the Local SEO profile), and a <strong>robots.txt cleanup</strong> that removes stale <code>Sitemap:</code> lines left behind by the old plugin. Meta sources are read in priority order: the primary source, then Yoast, then AIOSEO (the <code>aioseo_posts</code> table or legacy <code>_aioseo_*</code> postmeta). Compatible template variables (e.g. <code>%title% %sep% %sitename%</code>) are left as-is.', 'soradigital-seo-optimizer' ) ) . '</p>';
 	echo '<div class="notice notice-info" style="max-width:760px;"><p>' . wp_kses_post( __( '<strong>Safe:</strong> SoraDigital SEO Optimizer data that is already filled in is <strong>never overwritten</strong>, and source data is <strong>not deleted</strong> — the old data stays intact, so rolling back is just a matter of ignoring the migration results or deactivating SoraDigital SEO Optimizer.', 'soradigital-seo-optimizer' ) ) . '</p></div>';
 
 	$sseo_migration_tabs = array(
@@ -1462,6 +1579,7 @@ function sseo_render_migration_page() {
 		'redirects' => array( 'dashicons-randomize', __( 'Redirect Migration', 'soradigital-seo-optimizer' ) ),
 		'schema'    => array( 'dashicons-editor-code', __( 'Schema Migration', 'soradigital-seo-optimizer' ) ),
 		'global'    => array( 'dashicons-admin-settings', __( 'Global Settings', 'soradigital-seo-optimizer' ) ),
+		'robots'    => array( 'dashicons-editor-code', __( 'robots.txt Cleanup', 'soradigital-seo-optimizer' ) ),
 	);
 	echo '<div class="sseo-settings-tabs" id="sseo-migration-tabs">';
 	echo '<div class="sseo-tabs-nav" role="tablist" aria-label="' . esc_attr__( 'Migration', 'soradigital-seo-optimizer' ) . '">';
@@ -1569,6 +1687,32 @@ function sseo_render_migration_page() {
 	if ( isset( $log['global'] ) && is_array( $log['global'] ) ) {
 		$gl = $log['global'];
 		echo '<p style="color:#666;">' . esc_html( sprintf( __( 'Last global settings log: %1$s — filled: %2$s; skipped: %3$s.', 'soradigital-seo-optimizer' ), (string) $gl['time'], (string) $gl['applied'], (string) $gl['skipped'] ) ) . '</p>';
+	}
+
+	/* robots.txt cleanup section. */
+	echo '</section>';
+	echo '<section role="tabpanel" id="sseo-panel-robots" aria-labelledby="sseo-tab-robots" class="sseo-tab-panel">';
+	echo '<h2>' . esc_html__( '5. robots.txt Sitemap Cleanup', 'soradigital-seo-optimizer' ) . '</h2>';
+	echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'A previous SEO plugin often leaves its own <code>Sitemap:</code> line in robots.txt (for example <code>sitemap_index.xml</code> or <code>wp-sitemap.xml</code>), which keeps pointing search engines at a sitemap that no longer exists after switching. This cleanup keeps exactly one canonical line for this plugin\'s sitemap, removes every other <code>Sitemap:</code> line, and leaves the rest of robots.txt untouched. The cleaned content is saved as the custom robots.txt (see Status &amp; Tools → robots.txt Editor). The setup wizard runs this cleanup automatically as part of its import step.', 'soradigital-seo-optimizer' ) ) . '</p>';
+	if ( $robots_p['physical'] ) {
+		echo '<div class="notice notice-warning inline" style="max-width:760px;"><p>' . wp_kses_post( __( 'A physical robots.txt file exists in the site root, so the server serves that file and the virtual cleanup has no effect. Remove the physical file to use this cleanup.', 'soradigital-seo-optimizer' ) ) . '</p></div>';
+	} else {
+		echo '<table class="widefat striped" style="max-width:560px;"><tbody>';
+		echo '<tr><td>' . esc_html__( 'Canonical sitemap line', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( $robots_p['canonical_present'] ? __( 'Present', 'soradigital-seo-optimizer' ) : __( 'Missing (will be added)', 'soradigital-seo-optimizer' ) ) . '</strong></td></tr>';
+		echo '<tr><td>' . esc_html__( 'Stale sitemap lines that will be removed', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) count( $robots_p['stale'] ) ) . '</strong></td></tr>';
+		foreach ( $robots_p['stale'] as $stale_url ) {
+			echo '<tr><td style="padding-left:24px;">— <code>' . esc_html( $stale_url ) . '</code></td><td></td></tr>';
+		}
+		echo '</tbody></table>';
+		echo '<form method="post" style="margin:12px 0;">';
+		wp_nonce_field( 'sseo_migration' );
+		echo '<input type="hidden" name="sseo_migration_action" value="run_robots">';
+		echo '<button class="button button-primary" type="submit">' . esc_html__( 'Run robots.txt Cleanup', 'soradigital-seo-optimizer' ) . '</button></form>';
+	}
+	if ( isset( $log['robots'] ) && is_array( $log['robots'] ) ) {
+		$rl2 = $log['robots'];
+		/* translators: %1$s is the date/time of the last run, %2$s is the number of removed lines, %3$s is yes/no. */
+		echo '<p style="color:#666;">' . esc_html( sprintf( __( 'Last robots.txt cleanup log: %1$s — removed: %2$s line(s); changed: %3$s.', 'soradigital-seo-optimizer' ), (string) $rl2['time'], (string) ( isset( $rl2['removed'] ) && is_array( $rl2['removed'] ) ? count( $rl2['removed'] ) : 0 ), ! empty( $rl2['changed'] ) ? __( 'yes', 'soradigital-seo-optimizer' ) : __( 'no', 'soradigital-seo-optimizer' ) ) ) . '</p>';
 	}
 	echo '</section></div></div></div>';
 }

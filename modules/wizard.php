@@ -235,6 +235,8 @@ function sseo_wizard_run_import() {
 		'schema_howto'       => 0,
 		'schema_types'       => 0,
 		'schema_posts'       => 0,
+		'robots_removed'     => 0,
+		'robots_physical'    => false,
 	);
 	if ( function_exists( 'sseo_migration_run' ) ) {
 		$run                      = sseo_migration_run();
@@ -252,6 +254,11 @@ function sseo_wizard_run_import() {
 		$summary['schema_howto'] = (int) $run['howto_appended'];
 		$summary['schema_types'] = (int) $run['type_set'];
 		$summary['schema_posts'] = (int) $run['posts'];
+	}
+	if ( function_exists( 'sseo_migration_robots_run' ) ) {
+		$run                       = sseo_migration_robots_run();
+		$summary['robots_removed']  = isset( $run['removed'] ) && is_array( $run['removed'] ) ? count( $run['removed'] ) : 0;
+		$summary['robots_physical'] = ! empty( $run['physical'] );
 	}
 	return $summary;
 }
@@ -472,7 +479,7 @@ function sseo_wizard_render_step_import() {
 		$summary = get_transient( SSEO_WIZARD_TRANSIENT_IMPORT );
 		if ( is_array( $summary ) ) {
 			delete_transient( SSEO_WIZARD_TRANSIENT_IMPORT );
-			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( 'Import finished: %1$d posts migrated (of %2$d scanned), %3$d redirects inserted, schema — FAQ appended to %4$d posts, HowTo appended to %5$d posts, primary type set on %6$d posts.', 'soradigital-seo-optimizer' ), (int) $summary['meta_migrated'], (int) $summary['meta_scanned'], (int) $summary['redirects_inserted'], (int) $summary['schema_faq'], (int) $summary['schema_howto'], (int) $summary['schema_types'] ) ) . '</p></div>';
+			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( 'Import finished: %1$d posts migrated (of %2$d scanned), %3$d redirects inserted, schema — FAQ appended to %4$d posts, HowTo appended to %5$d posts, primary type set on %6$d posts; robots.txt — %7$d stale sitemap line(s) removed.', 'soradigital-seo-optimizer' ), (int) $summary['meta_migrated'], (int) $summary['meta_scanned'], (int) $summary['redirects_inserted'], (int) $summary['schema_faq'], (int) $summary['schema_howto'], (int) $summary['schema_types'], isset( $summary['robots_removed'] ) ? (int) $summary['robots_removed'] : 0 ) ) . '</p></div>';
 		}
 	}
 	$detection = sseo_wizard_import_detection();
@@ -482,7 +489,7 @@ function sseo_wizard_render_step_import() {
 		if ( $detection['conflicts'] ) {
 			echo '<p style="max-width:760px;">' . esc_html( sprintf( __( 'Another SEO plugin is currently active (%s). Its data can be imported now; deactivate it afterwards so SoraDigital SEO Optimizer head output can take over.', 'soradigital-seo-optimizer' ), implode( ', ', $detection['conflicts'] ) ) ) . '</p>';
 		}
-		echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'One click imports post <strong>meta</strong> (SEO title, description, focus keyword, canonical, robots, Open Graph), <strong>redirects</strong> and a subset of <strong>schema</strong> into SoraDigital SEO Optimizer. Existing SoraDigital SEO Optimizer data is <strong>never overwritten</strong> and the source data is left untouched. Large sites are processed in batches — run it again from the Migration page if counts remain.', 'soradigital-seo-optimizer' ) ) . '</p>';
+		echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'One click imports post <strong>meta</strong> (SEO title, description, focus keyword, canonical, robots, Open Graph), <strong>redirects</strong> and a subset of <strong>schema</strong> into SoraDigital SEO Optimizer, and cleans stale <code>Sitemap:</code> lines out of robots.txt. Existing SoraDigital SEO Optimizer data is <strong>never overwritten</strong> and the source data is left untouched. Large sites are processed in batches — run it again from the Migration page if counts remain.', 'soradigital-seo-optimizer' ) ) . '</p>';
 		echo '<form method="post">';
 		wp_nonce_field( 'sseo_wizard' );
 		echo '<input type="hidden" name="sseo_wizard_action" value="run_import">';

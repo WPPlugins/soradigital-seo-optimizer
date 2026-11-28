@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.5
+Stable tag: 2.15.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,10 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.15.6 =
+* New: migration now cleans stale `Sitemap:` lines out of robots.txt — a previous SEO plugin often leaves its own sitemap URL behind (for example `sitemap_index.xml` or `wp-sitemap.xml`), which keeps pointing search engines at a sitemap that no longer exists after switching. The new "robots.txt Cleanup" section on the Migration page shows exactly which lines will be removed before anything changes, keeps exactly one canonical `Sitemap:` line for this plugin's sitemap, and leaves the rest of robots.txt untouched; the setup wizard runs the same cleanup automatically as part of its import step.
+* New: every sitemap file (the index and all child sitemaps) now carries a generator credit comment, so anyone viewing the sitemap source can see which plugin produced it.
 
 = 2.15.5 =
 * Fix: the automatic table of contents no longer renders on the front page, the blog posts index, or static pages — it is an article feature, so non-article views are skipped (the per-post "Always show" override still wins, and manually inserted TOC shortcodes/blocks are unaffected).
