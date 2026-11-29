@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.16.0
+Stable tag: 2.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.16.1 =
+* Fix: Search Console page tables (Top Pages, Top Keywords, position history, index status) are now wrapped in a horizontally scrollable container with a minimum table width, so on narrow screens the URL/keyword column no longer squeezes into one character per line — the table keeps its shape and scrolls sideways instead. Desktop layout unchanged.
 
 = 2.16.0 =
 * New: **llms.txt generator** — an optional Markdown site map at `/llms.txt` (llmstxt.org format) for AI crawlers and answer engines. Settings → llms.txt & RSS: enable toggle, post type and taxonomy sections, max items per section, and optional excerpts after each link. Served dynamically with a one-hour cache that refreshes when content changes; password-protected and noindex content is skipped. Off by default.

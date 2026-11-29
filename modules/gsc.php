@@ -711,14 +711,14 @@ function sseo_gsc_render_rows_table( $rows, $first_label, $prev_positions = null
 		return;
 	}
 	$with_history = is_array( $prev_positions );
-	echo '<table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html( $first_label ) . '</th><th style="width:90px;">' . esc_html__( 'Clicks', 'soradigital-seo-optimizer' ) . '</th><th style="width:90px;">' . esc_html__( 'Impressions', 'soradigital-seo-optimizer' ) . '</th><th style="width:80px;">CTR</th><th style="width:80px;">' . esc_html__( 'Position', 'soradigital-seo-optimizer' ) . '</th>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html( $first_label ) . '</th><th style="width:90px;">' . esc_html__( 'Clicks', 'soradigital-seo-optimizer' ) . '</th><th style="width:90px;">' . esc_html__( 'Impressions', 'soradigital-seo-optimizer' ) . '</th><th style="width:80px;">CTR</th><th style="width:80px;">' . esc_html__( 'Position', 'soradigital-seo-optimizer' ) . '</th>';
 	if ( $with_history ) {
 		echo '<th style="width:80px;">' . esc_html__( 'Prev.', 'soradigital-seo-optimizer' ) . '</th><th style="width:130px;">' . esc_html__( 'Change', 'soradigital-seo-optimizer' ) . '</th>';
 	}
 	echo '</tr></thead><tbody>';
 	foreach ( $rows as $row ) {
 		$label = isset( $row['keys'][0] ) ? (string) $row['keys'][0] : '';
-		echo '<tr><td style="word-break:break-all;">' . esc_html( $label ) . '</td>';
+		echo '<tr><td style="word-break:break-word;">' . esc_html( $label ) . '</td>';
 		echo '<td>' . esc_html( sseo_gsc_fmt_int( isset( $row['clicks'] ) ? $row['clicks'] : 0 ) ) . '</td>';
 		echo '<td>' . esc_html( sseo_gsc_fmt_int( isset( $row['impressions'] ) ? $row['impressions'] : 0 ) ) . '</td>';
 		echo '<td>' . esc_html( sseo_gsc_fmt_ctr( isset( $row['ctr'] ) ? $row['ctr'] : 0 ) ) . '</td>';
@@ -730,7 +730,7 @@ function sseo_gsc_render_rows_table( $rows, $first_label, $prev_positions = null
 		}
 		echo '</tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 }
 
 /* Admin: Search Console page. */
@@ -852,12 +852,12 @@ function sseo_gsc_render_history_section() {
 		echo '<p style="color:#666;">' . esc_html__( 'No snapshots yet. Take the first snapshot to start tracking keyword position changes.', 'soradigital-seo-optimizer' ) . '</p>';
 		return;
 	}
-	echo '<table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Snapshot', 'soradigital-seo-optimizer' ) . '</th><th style="width:140px;">' . esc_html__( 'Keywords', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Snapshot', 'soradigital-seo-optimizer' ) . '</th><th style="width:140px;">' . esc_html__( 'Keywords', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 	foreach ( array_reverse( $history ) as $snapshot ) {
 		$count = isset( $snapshot['queries'] ) && is_array( $snapshot['queries'] ) ? count( $snapshot['queries'] ) : 0;
 		echo '<tr><td>' . esc_html( date_i18n( 'd M Y H:i', (int) $snapshot['taken'] ) ) . '</td><td>' . esc_html( (string) $count ) . '</td></tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 
 	if ( count( $history ) < 2 ) {
 		return;
@@ -874,16 +874,16 @@ function sseo_gsc_render_history_section() {
 		echo '<p style="color:#666;">' . esc_html__( 'No position changes between the last two snapshots.', 'soradigital-seo-optimizer' ) . '</p>';
 		return;
 	}
-	echo '<table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Keyword', 'soradigital-seo-optimizer' ) . '</th><th style="width:90px;">' . esc_html__( 'Prev.', 'soradigital-seo-optimizer' ) . '</th><th style="width:90px;">' . esc_html__( 'Position', 'soradigital-seo-optimizer' ) . '</th><th style="width:130px;">' . esc_html__( 'Change', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Keyword', 'soradigital-seo-optimizer' ) . '</th><th style="width:90px;">' . esc_html__( 'Prev.', 'soradigital-seo-optimizer' ) . '</th><th style="width:90px;">' . esc_html__( 'Position', 'soradigital-seo-optimizer' ) . '</th><th style="width:130px;">' . esc_html__( 'Change', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 	foreach ( array( 'improved', 'dropped' ) as $group ) {
 		foreach ( $movers[ $group ] as $query => $d ) {
-			echo '<tr><td style="word-break:break-all;">' . esc_html( $query ) . '</td>';
+			echo '<tr><td style="word-break:break-word;">' . esc_html( $query ) . '</td>';
 			echo '<td>' . esc_html( sseo_gsc_fmt_position( $d['previous'] ) ) . '</td>';
 			echo '<td>' . esc_html( sseo_gsc_fmt_position( $d['current'] ) ) . '</td>';
 			echo '<td>' . esc_html( sseo_gsc_change_text( $d['current'], $d['previous'] ) ) . '</td></tr>';
 		}
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 }
 
 function sseo_gsc_render_index_status_section() {
@@ -898,10 +898,10 @@ function sseo_gsc_render_index_status_section() {
 		echo '<p style="color:#666;">' . esc_html__( 'No published posts or pages yet.', 'soradigital-seo-optimizer' ) . '</p>';
 		return;
 	}
-	echo '<table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th style="width:170px;">' . esc_html__( 'Index Status', 'soradigital-seo-optimizer' ) . '</th><th style="width:150px;">' . esc_html__( 'Last crawled', 'soradigital-seo-optimizer' ) . '</th><th style="width:110px;"></th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th style="width:170px;">' . esc_html__( 'Index Status', 'soradigital-seo-optimizer' ) . '</th><th style="width:150px;">' . esc_html__( 'Last crawled', 'soradigital-seo-optimizer' ) . '</th><th style="width:110px;"></th></tr></thead><tbody>';
 	foreach ( $posts as $recent ) {
 		$entry = sseo_gsc_get_inspect_cache( $recent->ID );
-		echo '<tr><td><a href="' . esc_url( get_edit_post_link( $recent->ID, 'raw' ) ) . '">' . esc_html( get_the_title( $recent ) ) . '</a><br><span style="color:#666;word-break:break-all;">' . esc_html( (string) get_permalink( $recent ) ) . '</span></td>';
+		echo '<tr><td><a href="' . esc_url( get_edit_post_link( $recent->ID, 'raw' ) ) . '">' . esc_html( get_the_title( $recent ) ) . '</a><br><span style="color:#666;word-break:break-word;">' . esc_html( (string) get_permalink( $recent ) ) . '</span></td>';
 		if ( null === $entry ) {
 			echo '<td>' . esc_html__( 'Not checked yet', 'soradigital-seo-optimizer' ) . '</td><td>–</td>';
 		} else {
@@ -914,7 +914,7 @@ function sseo_gsc_render_index_status_section() {
 		wp_nonce_field( 'sseo_gsc_admin' );
 		echo '<input type="hidden" name="sseo_gsc_action" value="inspect_one"><input type="hidden" name="sseo_gsc_post_id" value="' . esc_attr( (string) $recent->ID ) . '"><button class="button" type="submit">' . esc_html__( 'Check', 'soradigital-seo-optimizer' ) . '</button></form></td></tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 }
 
 function sseo_render_gsc_page() {
@@ -1001,6 +1001,22 @@ function sseo_gsc_add_meta_box() {
 }
 
 /* Per-post panel: index status actions. */
+
+/** Enqueues the responsive table style on the Search Console page and post editor. */
+add_action( 'admin_enqueue_scripts', 'sseo_gsc_table_assets' );
+function sseo_gsc_table_assets( $hook_suffix ) {
+	$sseo_gsc_pages = array(
+		'soradigital-seo-optimizer_page_soradigital-seo-optimizer-gsc',
+		'post.php',
+		'post-new.php',
+	);
+	if ( ! in_array( $hook_suffix, $sseo_gsc_pages, true ) ) {
+		return;
+	}
+	wp_register_style( 'sseo-gsc-tables', false, array(), SSEO_VERSION );
+	wp_enqueue_style( 'sseo-gsc-tables' );
+	wp_add_inline_style( 'sseo-gsc-tables', '.sseo-table-wrap{overflow-x:auto;max-width:980px}.sseo-table-wrap table{min-width:640px}.sseo-table-wrap td:first-child,.sseo-table-wrap th:first-child{min-width:220px}' );
+}
 
 add_action( 'admin_enqueue_scripts', 'sseo_gsc_post_panel_js' );
 function sseo_gsc_post_panel_js( $hook_suffix ) {
