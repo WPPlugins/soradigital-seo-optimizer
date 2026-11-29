@@ -1010,7 +1010,7 @@ function sseo_gsc_table_assets( $hook_suffix ) {
 	}
 	wp_register_style( 'sseo-gsc-tables', false, array(), SSEO_VERSION );
 	wp_enqueue_style( 'sseo-gsc-tables' );
-	wp_add_inline_style( 'sseo-gsc-tables', '.sseo-table-wrap{overflow-x:auto;max-width:980px}.sseo-table-wrap table{min-width:640px}.sseo-table-wrap td:first-child,.sseo-table-wrap th:first-child{min-width:220px}' );
+	wp_add_inline_style( 'sseo-gsc-tables', '.sseo-table-wrap{overflow-x:auto;max-width:980px}.sseo-table-wrap table{min-width:640px}.sseo-table-wrap td:first-child,.sseo-table-wrap th:first-child{min-width:220px}.sseo-bulk-meta-table{min-width:980px}.sseo-bulk-meta-table th:nth-child(1),.sseo-bulk-meta-table td:nth-child(1){min-width:220px}.sseo-bulk-meta-table th:nth-child(2),.sseo-bulk-meta-table td:nth-child(2){min-width:220px}.sseo-bulk-meta-table th:nth-child(3),.sseo-bulk-meta-table td:nth-child(3){min-width:280px}.sseo-bulk-meta-table th:nth-child(4),.sseo-bulk-meta-table td:nth-child(4){min-width:180px}.sseo-bulk-meta-table input[type="text"],.sseo-bulk-meta-table textarea{width:100%;box-sizing:border-box}' );
 }
 
 add_action( 'admin_enqueue_scripts', 'sseo_gsc_post_panel_js' );

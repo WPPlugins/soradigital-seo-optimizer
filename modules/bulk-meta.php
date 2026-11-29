@@ -157,7 +157,7 @@ function sseo_render_bulk_meta_page() {
 	echo '<form method="post">';
 	wp_nonce_field( 'sseo_bulk_meta' );
 	echo '<input type="hidden" name="sseo_bulk_action" value="save">';
-	echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped sseo-bulk-meta-table"><thead><tr>';
 	echo '<th style="width:16%;">' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th>';
 	echo '<th style="width:24%;">' . esc_html__( 'SEO Title', 'soradigital-seo-optimizer' ) . '</th>';
 	echo '<th>' . esc_html__( 'Meta Description', 'soradigital-seo-optimizer' ) . '</th>';

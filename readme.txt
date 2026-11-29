@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.16.3
+Stable tag: 2.16.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.16.4 =
+* Fix: Bulk Meta Editor form columns now keep usable widths inside the scrollable table on narrow screens (Title and SEO Title at least 220px, Meta Description 280px, Focus Keyword 180px), with inputs and textareas filling their column.
 
 = 2.16.3 =
 * Fix: all remaining admin data tables (Redirects & 404 Monitor, Content Health reports, Indexing API keys/queue/log, Bulk Meta Editor, IndexNow log, migration previews, and more) now use the same horizontally scrollable wrapper as the Search Console tables, so on narrow screens they keep their shape and scroll sideways instead of squeezing the first column into one word per line.
