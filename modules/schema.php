@@ -1384,13 +1384,13 @@ function sseo_render_schema_box( $post ) {
 	echo '<hr><p><strong>' . esc_html__( 'Additional Schema (Builder)', 'soradigital-seo-optimizer' ) . '</strong></p>';
 	echo '<p class="description">' . wp_kses_post( sprintf( __( 'Add up to %s more schema nodes beyond the primary type — for example a second Product, a Person, or an Event — through a guided form, without writing JSON. The nodes are assembled into the same @graph after the primary node &amp; the body-sourced schema. The Delete and Add Schema buttons in this section also save the post.', 'soradigital-seo-optimizer' ), esc_html( (string) SSEO_SCHEMA_EXTRA_MAX ) ) ) . '</p>';
 	if ( $extra_items ) {
-		echo '<table class="widefat striped" style="margin:8px 0 12px;"><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped" style="margin:8px 0 12px;"><tbody>';
 		foreach ( $extra_items as $extra_i => $extra_item ) {
 			$extra_label = isset( $builder_types[ $extra_item['type'] ]['label'] ) ? $builder_types[ $extra_item['type'] ]['label'] : $extra_item['type'];
 			echo '<tr><td><strong>' . esc_html( $extra_label ) . '</strong> — ' . esc_html( sseo_schema_extra_summary( $extra_item ) ) . '</td>';
 			echo '<td style="width:80px;text-align:right;"><button type="submit" class="button button-small" name="sseo_schema_extra_delete[]" value="' . esc_attr( (string) $extra_i ) . '" onclick="return confirm(\'' . esc_js( __( 'Delete this additional schema?', 'soradigital-seo-optimizer' ) ) . '\');">' . esc_html__( 'Delete', 'soradigital-seo-optimizer' ) . '</button></td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 	} else {
 		echo '<p class="description">' . esc_html__( 'No additional schema yet.', 'soradigital-seo-optimizer' ) . '</p>';
 	}

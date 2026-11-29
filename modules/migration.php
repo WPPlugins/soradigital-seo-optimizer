@@ -1594,11 +1594,11 @@ function sseo_render_migration_page() {
 	/* Meta section. */
 	echo '<section role="tabpanel" id="sseo-panel-meta" aria-labelledby="sseo-tab-meta" class="sseo-tab-panel is-active">';
 	echo '<h2>' . esc_html__( '1. Meta Migration', 'soradigital-seo-optimizer' ) . '</h2>';
-	echo '<table class="widefat striped" style="max-width:560px;"><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:560px;"><tbody>';
 	echo '<tr><td>' . esc_html__( 'Posts with mappable source data', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $preview['total'] ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'Will be filled (at least one field still empty)', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $preview['will_fill'] ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'Skipped (all fields already filled by SoraDigital SEO Optimizer)', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $preview['will_skip'] ) . '</strong></td></tr>';
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 	echo '<p style="color:#666;">' . esc_html( sprintf( __( 'One run fills at most %d posts that still need data (published & draft posts, all public content types); posts that are already filled are skipped without using up the batch, so repeated runs always move forward. Run it again if the preview still shows a remainder.', 'soradigital-seo-optimizer' ), SSEO_MIGRATION_BATCH_MAX ) ) . '</p>';
 	echo '<form method="post" style="margin:12px 0;">';
 	wp_nonce_field( 'sseo_migration' );
@@ -1617,7 +1617,7 @@ function sseo_render_migration_page() {
 	} else {
 		$counts = $redir['counts'];
 		echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'Source patterns are read from the old plugin\'s redirect table: <code>exact</code> matches become exact rules, <code>start</code> becomes a prefix wildcard (pattern + <code>/*</code>); <code>contains</code>/<code>end</code>/<code>regex</code> are skipped. Resulting rules have the <code>import</code> origin; hit counts are carried over. Duplicates (same source + destination, normalized form) are skipped.', 'soradigital-seo-optimizer' ) ) . '</p>';
-		echo '<table class="widefat striped" style="max-width:560px;"><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:560px;"><tbody>';
 		echo '<tr><td>' . esc_html__( 'Redirect patterns evaluated', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $counts['total'] ) . '</strong></td></tr>';
 		echo '<tr><td>' . esc_html__( 'Will be inserted', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $counts['insert'] ) . '</strong></td></tr>';
 		echo '<tr><td>' . esc_html__( 'Skipped', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $counts['skip'] ) . '</strong></td></tr>';
@@ -1626,7 +1626,7 @@ function sseo_render_migration_page() {
 			$label = isset( $labels[ $reason ] ) ? $labels[ $reason ] : $reason;
 			echo '<tr><td style="padding-left:24px;">— ' . esc_html( $label ) . '</td><td>' . esc_html( (string) $n ) . '</td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		echo '<form method="post" style="margin:12px 0;">';
 		wp_nonce_field( 'sseo_migration' );
 		echo '<input type="hidden" name="sseo_migration_action" value="run_redirects">';
@@ -1644,7 +1644,7 @@ function sseo_render_migration_page() {
 	echo '<section role="tabpanel" id="sseo-panel-schema" aria-labelledby="sseo-tab-schema" class="sseo-tab-panel">';
 	echo '<h2>' . esc_html__( '3. Schema Migration (Subset)', 'soradigital-seo-optimizer' ) . '</h2>';
 	echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'The subset migrated from the old plugin\'s schema: <strong>FAQPage</strong> becomes a <code>[sora_faq]</code> shortcode and <strong>HowTo</strong> becomes <code>[sora_howto]</code>, appended at the end of the article body (only when the body does not already contain its own FAQ/HowTo); <strong>Article / BlogPosting / NewsArticle / Product</strong> become the SoraDigital SEO Optimizer primary schema type with simple equivalent fields (headline/name, description, image; Product: price &amp; currency from a single offers object). Other types are not migrated. The primary type is only set when the post\'s SoraDigital SEO Optimizer schema is still empty.', 'soradigital-seo-optimizer' ) ) . '</p>';
-	echo '<table class="widefat striped" style="max-width:560px;"><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:560px;"><tbody>';
 	echo '<tr><td>' . esc_html__( 'Posts with source schema', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $schema_p['posts'] ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'FAQ will be appended to the body', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $schema_p['faq_appended'] ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'FAQ skipped (body already has a FAQ / empty data)', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) ( $schema_p['faq_skipped_body'] + $schema_p['faq_skipped_empty'] ) ) . '</strong></td></tr>';
@@ -1653,7 +1653,7 @@ function sseo_render_migration_page() {
 	echo '<tr><td>' . esc_html__( 'Primary type will be set', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $schema_p['type_set'] ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'Primary type skipped (SoraDigital SEO Optimizer schema already filled)', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $schema_p['type_skipped_filled'] ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'Posts with other schema types (not migrated)', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $schema_p['other_type_posts'] ) . '</strong></td></tr>';
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 	echo '<form method="post" style="margin:12px 0;">';
 	wp_nonce_field( 'sseo_migration' );
 	echo '<input type="hidden" name="sseo_migration_action" value="run_schema">';
@@ -1672,10 +1672,10 @@ function sseo_render_migration_page() {
 		echo '<div class="notice notice-warning inline" style="max-width:760px;"><p>' . wp_kses_post( __( 'No settings from the old SEO plugin were <strong>found</strong> in this database — the global settings migration is unavailable (the old plugin may not be installed).', 'soradigital-seo-optimizer' ) ) . '</p></div>';
 	} else {
 		echo '<p style="color:#666;max-width:760px;">' . wp_kses_post( __( 'Site-wide settings are mapped from the old plugin: organization identity (name, logo, social profiles), the title separator, homepage/search/404 templates, per-post-type templates, noindex switches, disabled date/author archives, advanced robots directives, per-taxonomy and author archive titles, descriptions, robots flags and schema switches, and the Local SEO profile (business type, opening hours, email). Only settings that are still at their SoraDigital SEO Optimizer default are filled — anything you already customized is left untouched.', 'soradigital-seo-optimizer' ) ) . '</p>';
-		echo '<table class="widefat striped" style="max-width:560px;"><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:560px;"><tbody>';
 		echo '<tr><td>' . esc_html__( 'Settings that will be filled', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $global_p['will_fill'] ) . '</strong></td></tr>';
 		echo '<tr><td>' . esc_html__( 'Skipped (already customized in SoraDigital SEO Optimizer)', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) $global_p['skipped'] ) . '</strong></td></tr>';
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( $global_p['keys'] ) {
 			echo '<p style="color:#666;max-width:760px;">' . esc_html__( 'Will be filled:', 'soradigital-seo-optimizer' ) . ' <code>' . esc_html( implode( ', ', $global_p['keys'] ) ) . '</code></p>';
 		}
@@ -1697,13 +1697,13 @@ function sseo_render_migration_page() {
 	if ( $robots_p['physical'] ) {
 		echo '<div class="notice notice-warning inline" style="max-width:760px;"><p>' . wp_kses_post( __( 'A physical robots.txt file exists in the site root, so the server serves that file and the virtual cleanup has no effect. Remove the physical file to use this cleanup.', 'soradigital-seo-optimizer' ) ) . '</p></div>';
 	} else {
-		echo '<table class="widefat striped" style="max-width:560px;"><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:560px;"><tbody>';
 		echo '<tr><td>' . esc_html__( 'Canonical sitemap line', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( $robots_p['canonical_present'] ? __( 'Present', 'soradigital-seo-optimizer' ) : __( 'Missing (will be added)', 'soradigital-seo-optimizer' ) ) . '</strong></td></tr>';
 		echo '<tr><td>' . esc_html__( 'Stale sitemap lines that will be removed', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( (string) count( $robots_p['stale'] ) ) . '</strong></td></tr>';
 		foreach ( $robots_p['stale'] as $stale_url ) {
 			echo '<tr><td style="padding-left:24px;">— <code>' . esc_html( $stale_url ) . '</code></td><td></td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		echo '<form method="post" style="margin:12px 0;">';
 		wp_nonce_field( 'sseo_migration' );
 		echo '<input type="hidden" name="sseo_migration_action" value="run_robots">';

@@ -1002,15 +1002,10 @@ function sseo_gsc_add_meta_box() {
 
 /* Per-post panel: index status actions. */
 
-/** Enqueues the responsive table style on the Search Console page and post editor. */
+/** Enqueues the responsive table style on all plugin admin pages and the post editor. */
 add_action( 'admin_enqueue_scripts', 'sseo_gsc_table_assets' );
 function sseo_gsc_table_assets( $hook_suffix ) {
-	$sseo_gsc_pages = array(
-		'soradigital-seo-optimizer_page_soradigital-seo-optimizer-gsc',
-		'post.php',
-		'post-new.php',
-	);
-	if ( ! in_array( $hook_suffix, $sseo_gsc_pages, true ) ) {
+	if ( false === strpos( $hook_suffix, 'soradigital-seo-optimizer' ) && ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) ) {
 		return;
 	}
 	wp_register_style( 'sseo-gsc-tables', false, array(), SSEO_VERSION );

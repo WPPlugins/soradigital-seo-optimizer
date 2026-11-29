@@ -469,11 +469,11 @@ function sseo_render_health_page() {
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Path', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Inbound Links', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Path', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Inbound Links', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $sseo_page_rows as $o ) {
 			echo '<tr><td>' . esc_html( $o['title'] ) . '</td><td>' . esc_html( $o['path'] ) . '</td><td>' . esc_html( (string) $o['inbound'] ) . '</td><td><a class="button button-small" href="' . esc_url( $o['edit'] ) . '">' . esc_html__( 'Edit', 'soradigital-seo-optimizer' ) . '</a></td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
@@ -489,7 +489,7 @@ function sseo_render_health_page() {
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Image', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Used by', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Image', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Used by', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 		foreach ( $sseo_page_rows as $d ) {
 			echo '<tr><td>';
 			if ( $d['thumb_url'] ) {
@@ -501,7 +501,7 @@ function sseo_render_health_page() {
 			}
 			echo '</td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
@@ -517,7 +517,7 @@ function sseo_render_health_page() {
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Duplicated Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Used by', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Duplicated Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Used by', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 		foreach ( $sseo_page_rows as $g ) {
 			echo '<tr><td>' . esc_html( $g['text'] ) . '</td><td>';
 			foreach ( $g['posts'] as $p ) {
@@ -526,7 +526,7 @@ function sseo_render_health_page() {
 			}
 			echo '</td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
@@ -542,7 +542,7 @@ function sseo_render_health_page() {
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Duplicated Description', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Used by', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Duplicated Description', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Used by', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 		foreach ( $sseo_page_rows as $g ) {
 			echo '<tr><td>' . esc_html( $g['text'] ) . '</td><td>';
 			foreach ( $g['posts'] as $p ) {
@@ -550,7 +550,7 @@ function sseo_render_health_page() {
 			}
 			echo '</td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
@@ -565,7 +565,7 @@ function sseo_render_health_page() {
 		echo '<p>' . sprintf( esc_html__( 'Images without alt text in the media library: %d', 'soradigital-seo-optimizer' ), (int) $auto_alt['total'] ) . '</p>';
 		if ( $auto_alt['samples'] ) {
 			echo '<p style="color:#666;">' . esc_html__( 'Preview:', 'soradigital-seo-optimizer' ) . '</p>';
-			echo '<table class="widefat striped" style="max-width:860px;"><thead><tr><th>' . esc_html__( 'Image', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'File Name', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Generated Alt Text', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+			echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:860px;"><thead><tr><th>' . esc_html__( 'Image', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'File Name', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Generated Alt Text', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 			foreach ( $auto_alt['samples'] as $sample ) {
 				echo '<tr><td>';
 				if ( $sample['thumb'] ) {
@@ -573,7 +573,7 @@ function sseo_render_health_page() {
 				}
 				echo '</td><td>' . esc_html( $sample['filename'] ) . '</td><td>' . ( '' !== $sample['alt'] ? esc_html( $sample['alt'] ) : '<span style="color:#666;">' . esc_html__( '(skipped — meaningless file name)', 'soradigital-seo-optimizer' ) . '</span>' ) . '</td></tr>';
 			}
-			echo '</tbody></table>';
+			echo '</tbody></table></div>';
 		}
 		echo '<form method="post" style="margin:12px 0;">';
 		wp_nonce_field( 'sseo_health' );
@@ -589,11 +589,11 @@ function sseo_render_health_page() {
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Images missing alt', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Images missing alt', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $sseo_page_rows as $row ) {
 			echo '<tr><td>' . esc_html( $row['title'] ) . '</td><td>' . esc_html( (string) $row['count'] ) . '</td><td><a class="button button-small" href="' . esc_url( $row['edit'] ) . '">' . esc_html__( 'Edit', 'soradigital-seo-optimizer' ) . '</a></td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
@@ -609,11 +609,11 @@ function sseo_render_health_page() {
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Path', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Fields', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Title', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Path', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Fields', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( $sseo_page_rows as $row ) {
 			echo '<tr><td>' . esc_html( $row['title'] ) . '</td><td>' . esc_html( $row['path'] ) . '</td><td>' . esc_html( implode( ', ', $row['fields'] ) ) . '</td><td><a class="button button-small" href="' . esc_url( $row['edit'] ) . '">' . esc_html__( 'Edit', 'soradigital-seo-optimizer' ) . '</a></td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 		if ( $sseo_page_links ) {
 			echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $sseo_page_links ) . '</div></div>';
 		}

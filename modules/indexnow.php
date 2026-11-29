@@ -305,12 +305,12 @@ function sseo_indexnow_render_section() {
 		echo '<p style="color:#666;">' . esc_html__( 'No submissions yet.', 'soradigital-seo-optimizer' ) . '</p>';
 		return;
 	}
-	echo '<table class="widefat striped" style="max-width:640px;"><thead><tr><th>' . esc_html__( 'Time', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'URLs', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'HTTP status', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:640px;"><thead><tr><th>' . esc_html__( 'Time', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'URLs', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'HTTP status', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 	foreach ( array_slice( $log, 0, 5 ) as $entry ) {
 		if ( ! is_array( $entry ) ) {
 			continue;
 		}
 		echo '<tr><td>' . esc_html( isset( $entry['time'] ) ? (string) $entry['time'] : '' ) . '</td><td>' . esc_html( isset( $entry['count'] ) ? (string) (int) $entry['count'] : '0' ) . '</td><td>' . esc_html( isset( $entry['status'] ) && (int) $entry['status'] > 0 ? (string) (int) $entry['status'] : '—' ) . '</td></tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 }

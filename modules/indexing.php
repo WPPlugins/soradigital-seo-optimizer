@@ -857,7 +857,7 @@ function sseo_idx_render_tab_keys( $keys, $settings ) {
 		echo '<p>' . esc_html__( 'No JSON yet. Add the first one above.', 'soradigital-seo-optimizer' ) . '</p>';
 		return;
 	}
-	echo '<table class="widefat striped"><thead><tr><th>Service Account</th><th>Project</th><th>' . esc_html__( 'Used Today', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Remaining', 'soradigital-seo-optimizer' ) . '</th><th>Status</th><th>' . esc_html__( 'Actions', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>Service Account</th><th>Project</th><th>' . esc_html__( 'Used Today', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Remaining', 'soradigital-seo-optimizer' ) . '</th><th>Status</th><th>' . esc_html__( 'Actions', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 	foreach ( $keys as $k ) {
 		$left   = max( 0, (int) $settings['limit_per_key'] - (int) $k['used'] );
 		$status = empty( $k['active'] ) ? __( 'Inactive', 'soradigital-seo-optimizer' ) : ( ! empty( $k['exhausted'] ) ? __( 'Exhausted (429/limit)', 'soradigital-seo-optimizer' ) : __( 'Active', 'soradigital-seo-optimizer' ) );
@@ -869,7 +869,7 @@ function sseo_idx_render_tab_keys( $keys, $settings ) {
 		}
 		echo '</td></tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 	echo '<p style="color:#666;">' . esc_html__( 'The private key is stored encrypted in the database (key derived from this site\'s WordPress salts) and is never shown again.', 'soradigital-seo-optimizer' ) . '</p>';
 }
 
@@ -902,7 +902,7 @@ function sseo_idx_render_tab_queue( $tables ) {
 		echo '<p>' . esc_html__( 'The queue is empty.', 'soradigital-seo-optimizer' ) . '</p>';
 		return;
 	}
-	echo '<table class="widefat striped"><thead><tr><th>URL</th><th>' . esc_html__( 'Kind', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Attempts', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Last Error', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Since', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>URL</th><th>' . esc_html__( 'Kind', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Attempts', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Last Error', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Since', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
 	foreach ( $rows as $r ) {
 		echo '<tr><td>' . esc_html( $r->url ) . '</td><td>' . esc_html( $r->notif_type ) . '</td><td>' . esc_html( (string) (int) $r->attempts ) . '</td><td>' . esc_html( (string) $r->last_error ) . '</td><td>' . esc_html( $r->created_at ) . '</td><td>';
 		echo '<form method="post">';
@@ -910,7 +910,7 @@ function sseo_idx_render_tab_queue( $tables ) {
 		echo '<input type="hidden" name="sseo_idx_action" value="queue_delete"><input type="hidden" name="queue_id" value="' . esc_attr( (string) (int) $r->id ) . '"><button class="button button-small" type="submit">' . esc_html__( 'Delete', 'soradigital-seo-optimizer' ) . '</button></form>';
 		echo '</td></tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 }
 
 function sseo_idx_render_tab_log( $tables ) {
@@ -925,11 +925,11 @@ function sseo_idx_render_tab_log( $tables ) {
 		echo '<p>' . esc_html__( 'The log is empty.', 'soradigital-seo-optimizer' ) . '</p>';
 		return;
 	}
-	echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Time', 'soradigital-seo-optimizer' ) . '</th><th>URL</th><th>' . esc_html__( 'Kind', 'soradigital-seo-optimizer' ) . '</th><th>Project</th><th>Status</th><th>HTTP</th><th>' . esc_html__( 'Message', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Source', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Time', 'soradigital-seo-optimizer' ) . '</th><th>URL</th><th>' . esc_html__( 'Kind', 'soradigital-seo-optimizer' ) . '</th><th>Project</th><th>Status</th><th>HTTP</th><th>' . esc_html__( 'Message', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Source', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 	foreach ( $rows as $r ) {
 		echo '<tr><td style="white-space:nowrap;">' . esc_html( $r->created_at ) . '</td><td>' . esc_html( $r->url ) . '</td><td>' . esc_html( $r->notif_type ) . '</td><td>' . esc_html( $r->project_id ) . '</td><td>' . esc_html( $r->status ) . '</td><td>' . esc_html( (string) (int) $r->http_code ) . '</td><td>' . esc_html( (string) $r->message ) . '</td><td>' . esc_html( $r->source ) . '</td></tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 }
 
 function sseo_idx_render_tab_settings( $settings ) {

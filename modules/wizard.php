@@ -512,11 +512,11 @@ function sseo_wizard_render_step_finish( $settings ) {
 		}
 	}
 	echo '<h2>' . esc_html__( 'All Set', 'soradigital-seo-optimizer' ) . '</h2>';
-	echo '<table class="widefat striped" style="max-width:560px;"><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:560px;"><tbody>';
 	echo '<tr><td>' . esc_html__( 'Organization Name', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( '' !== (string) $settings['org_name'] ? (string) $settings['org_name'] : get_bloginfo( 'name' ) ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'Site Type', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( $types[ $type ] ) . '</strong></td></tr>';
 	echo '<tr><td>' . esc_html__( 'Enabled Features', 'soradigital-seo-optimizer' ) . '</td><td><strong>' . esc_html( $enabled ? implode( ', ', $enabled ) : __( 'None', 'soradigital-seo-optimizer' ) ) . '</strong></td></tr>';
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 	echo '<p style="color:#666;max-width:760px;">' . esc_html__( 'Everything above can be changed later under SoraDigital SEO Optimizer → Settings. Optional next steps: connect Search Console statistics and the Indexing API — both use your own Google service account keys and can be set up at any time.', 'soradigital-seo-optimizer' ) . '</p>';
 	echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=soradigital-seo-optimizer-gsc' ) ) . '">' . esc_html__( 'Open Search Console', 'soradigital-seo-optimizer' ) . '</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=soradigital-seo-optimizer-indexing' ) ) . '">' . esc_html__( 'Open Indexing API', 'soradigital-seo-optimizer' ) . '</a></p>';
 	echo '<form method="post" style="margin-top:14px;">';

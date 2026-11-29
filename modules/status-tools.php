@@ -639,11 +639,11 @@ function sseo_render_tools_page() {
 	foreach ( $sections as $section ) {
 		echo '<details' . ( $sseo_first_section ? ' open' : '' ) . ' style="margin:10px 0;">';
 		echo '<summary style="font-weight:600;cursor:pointer;">' . esc_html( $section['title'] ) . '</summary>';
-		echo '<table class="widefat striped" style="margin-top:8px;"><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped" style="margin-top:8px;"><tbody>';
 		foreach ( $section['rows'] as $row ) {
 			echo '<tr><td style="width:38%;">' . esc_html( $row['label'] ) . '</td><td>' . esc_html( $row['value'] ) . '</td></tr>';
 		}
-		echo '</tbody></table></details>';
+		echo '</tbody></table></div></details>';
 		$sseo_first_section = false;
 	}
 
@@ -691,7 +691,7 @@ function sseo_render_tools_page() {
 	echo '<h3 style="margin-top:0;">' . esc_html__( 'Re-create Missing Database Tables', 'soradigital-seo-optimizer' ) . '</h3>';
 	echo '<p style="color:#666;">' . esc_html__( 'Checks the four tables this plugin uses (indexing log, indexing queue, redirects, 404 log) and creates any that are missing. Existing tables and their data are left untouched, so this is always safe to run.', 'soradigital-seo-optimizer' ) . '</p>';
 	if ( $tools_result && ! empty( $tools_result['tables'] ) ) {
-		echo '<table class="widefat striped" style="max-width:640px;"><thead><tr><th>' . esc_html__( 'Table', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Status', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+		echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:640px;"><thead><tr><th>' . esc_html__( 'Table', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Status', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 		foreach ( $tools_result['tables'] as $table_status ) {
 			$status_label = __( 'Still missing', 'soradigital-seo-optimizer' );
 			if ( 'existed' === $table_status['status'] ) {
@@ -701,7 +701,7 @@ function sseo_render_tools_page() {
 			}
 			echo '<tr><td>' . esc_html( $table_status['label'] ) . ' (<code>' . esc_html( $table_status['table'] ) . '</code>)</td><td>' . esc_html( $status_label ) . '</td></tr>';
 		}
-		echo '</tbody></table>';
+		echo '</tbody></table></div>';
 	}
 	echo '<form method="post" style="margin-top:10px;">';
 	wp_nonce_field( 'sseo_tools' );

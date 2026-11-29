@@ -756,7 +756,7 @@ function sseo_render_redirects_page() {
 		if ( ! $rows ) {
 			echo '<p>' . esc_html__( 'No redirects yet.', 'soradigital-seo-optimizer' ) . '</p>';
 		} else {
-			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'From', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'To', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Type', 'soradigital-seo-optimizer' ) . '</th><th>Hits</th><th>' . esc_html__( 'Active', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Actions', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+			echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'From', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'To', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Type', 'soradigital-seo-optimizer' ) . '</th><th>Hits</th><th>' . esc_html__( 'Active', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Actions', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 			foreach ( $rows as $r ) {
 				echo '<tr><td>' . esc_html( $r['source'] ) . ( isset( $r['origin'] ) && 'auto' === $r['origin'] ? ' <span style="color:#666;">' . esc_html__( '(automatic)', 'soradigital-seo-optimizer' ) . '</span>' : '' ) . '</td><td>' . esc_html( $r['target'] ) . '</td><td>' . esc_html( (string) (int) $r['type'] ) . '</td><td>' . esc_html( (string) (int) $r['hits'] ) . '</td><td>' . ( $r['active'] ? esc_html__( 'Yes', 'soradigital-seo-optimizer' ) : esc_html__( 'No', 'soradigital-seo-optimizer' ) ) . '</td><td style="white-space:nowrap;">';
 				echo '<a class="button button-small" href="' . esc_url( admin_url( 'admin.php?page=soradigital-seo-optimizer-redirects&tab=redirects&edit=' . (int) $r['id'] ) ) . '">' . esc_html__( 'Edit', 'soradigital-seo-optimizer' ) . '</a> ';
@@ -767,7 +767,7 @@ function sseo_render_redirects_page() {
 				}
 				echo '</td></tr>';
 			}
-			echo '</tbody></table>';
+			echo '</tbody></table></div>';
 		}
 	} else {
 		echo '<h2>Log 404</h2>';
@@ -820,7 +820,7 @@ function sseo_render_redirects_page() {
 			if ( $pagination ) {
 				echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $pagination ) . '</div></div>';
 			}
-			echo '<table class="widefat striped"><thead><tr><th>Path</th><th>Hits</th><th>' . esc_html__( 'Last seen', 'soradigital-seo-optimizer' ) . '</th><th>Referrer</th><th>' . esc_html__( 'Suggestion', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Create Redirect', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
+			echo '<div class="sseo-table-wrap"><table class="widefat striped"><thead><tr><th>Path</th><th>Hits</th><th>' . esc_html__( 'Last seen', 'soradigital-seo-optimizer' ) . '</th><th>Referrer</th><th>' . esc_html__( 'Suggestion', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Create Redirect', 'soradigital-seo-optimizer' ) . '</th><th></th></tr></thead><tbody>';
 			foreach ( $rows as $r ) {
 				$suggestion = sseo_404_suggest( $r['path'], $candidates );
 				echo '<tr><td>' . esc_html( $r['path'] ) . '</td><td>' . esc_html( (string) (int) $r['hits'] ) . '</td><td style="white-space:nowrap;">' . esc_html( $r['last_seen'] ) . '</td><td>' . esc_html( (string) $r['referrer'] ) . '</td>';
@@ -835,7 +835,7 @@ function sseo_render_redirects_page() {
 				wp_nonce_field( 'sseo_redirects' );
 				echo '<input type="hidden" name="sseo_redir_action" value="delete_404"><input type="hidden" name="log_id" value="' . esc_attr( (string) (int) $r['id'] ) . '"><button class="button button-small" type="submit">' . esc_html__( 'Delete', 'soradigital-seo-optimizer' ) . '</button></form></td></tr>';
 			}
-			echo '</tbody></table>';
+			echo '</tbody></table></div>';
 			if ( $pagination ) {
 				echo '<div class="tablenav"><div class="tablenav-pages sseo-pagination">' . wp_kses_post( $pagination ) . '</div></div>';
 			}

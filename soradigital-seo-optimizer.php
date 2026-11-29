@@ -3,7 +3,7 @@
  * Plugin Name:       SoraDigital SEO Optimizer
  * Plugin URI:        https://sora.ai.in/soraseo/
  * Description:       Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free.
- * Version:           2.16.2
+ * Version:           2.16.3
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sora Digital
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSEO_VERSION', '2.16.2' );
+define( 'SSEO_VERSION', '2.16.3' );
 define( 'SSEO_OPTION_SETTINGS', 'sseo_settings' );
 define( 'SSEO_OPTION_DB_VERSION', 'sseo_db_version' );
 define( 'SSEO_DIR', plugin_dir_path( __FILE__ ) );
@@ -806,7 +806,7 @@ function sseo_render_dashboard() {
 
 	echo '<h2>' . esc_html__( 'Templates per Post Type', 'soradigital-seo-optimizer' ) . '</h2>';
 	echo '<p style="color:#666;">' . wp_kses_post( sprintf( __( 'Variables: %%title%% %%sitename%% %%sep%% %%excerpt%% %%category%% %%tag%% %%author%% %%name%% %%date%% %%page%% %%currentyear%% %%sitedesc%%. Leave empty to use the defaults (<code>%1$s</code> / <code>%2$s</code>).', 'soradigital-seo-optimizer' ), esc_html( sseo_default_template_title() ), esc_html( sseo_default_template_desc() ) ) ) . '</p>';
-	echo '<table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Post Type', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Title Template', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Description Template', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
+	echo '<div class="sseo-table-wrap"><table class="widefat striped" style="max-width:980px;"><thead><tr><th>' . esc_html__( 'Post Type', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Title Template', 'soradigital-seo-optimizer' ) . '</th><th>' . esc_html__( 'Description Template', 'soradigital-seo-optimizer' ) . '</th></tr></thead><tbody>';
 	$types = get_post_types( array( 'public' => true ), 'objects' );
 	foreach ( $types as $pt ) {
 		$tpl = isset( $settings['templates'][ $pt->name ] ) ? $settings['templates'][ $pt->name ] : array( 'title' => '', 'desc' => '' );
@@ -814,7 +814,7 @@ function sseo_render_dashboard() {
 		echo '<td><input type="text" class="large-text" name="tpl[' . esc_attr( $pt->name ) . '][title]" value="' . esc_attr( $tpl['title'] ) . '" placeholder="' . esc_attr( sseo_default_template_title() ) . '"></td>';
 		echo '<td><input type="text" class="large-text" name="tpl[' . esc_attr( $pt->name ) . '][desc]" value="' . esc_attr( $tpl['desc'] ) . '" placeholder="' . esc_attr( sseo_default_template_desc() ) . '"></td></tr>';
 	}
-	echo '</tbody></table>';
+	echo '</tbody></table></div>';
 
 	echo '<h2>' . esc_html__( 'Breadcrumbs', 'soradigital-seo-optimizer' ) . '</h2>';
 	echo '<p style="color:#666;">' . wp_kses_post( __( 'Show a breadcrumb trail with the <code>[sseo_breadcrumb]</code> shortcode or the Breadcrumb block. It uses the same trail as the BreadcrumbList schema and stays hidden on the homepage.', 'soradigital-seo-optimizer' ) ) . '</p>';
