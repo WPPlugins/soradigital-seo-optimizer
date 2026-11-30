@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.16.4
+Stable tag: 2.16.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 
 == Changelog ==
 
+= 2.16.5 =
+* Fix: the scrollable table wrapper now has an explicit full width, so on sites where the admin layout makes the wrapper's automatic width collapse (observed on the Content Health tables), the table area spans the whole card and scrolls the full table width instead of clipping mid-card.
+
 = 2.16.4 =
 * Fix: Bulk Meta Editor form columns now keep usable widths inside the scrollable table on narrow screens (Title and SEO Title at least 220px, Meta Description 280px, Focus Keyword 180px), with inputs and textareas filling their column.
 
@@ -203,150 +206,7 @@ No. The only external requests are to Google's APIs — only after you add your 
 * New: a Status & Tools page with three tabs. System Status shows a copyable report (plugin and database versions, WordPress, active theme, active plugins, server and PHP extensions, database, WordPress constants, filesystem permissions) and the last 100 lines of the debug error log (read-only). Database Tools can clear the plugin cache and transients, clear the 404 log, re-create any missing plugin tables, and recalculate all SEO scores in batches of 100 with a progress display. Import & Export renders the same settings transfer section as the Settings page.
 * New: webmaster verification in a new Settings tab (Webmaster Tools) — Google, Bing, Baidu, Yandex, Pinterest and Norton Safe Web codes, plus custom meta tags (one per line). Paste the code or the full meta tag; the code is extracted and stored, and the tags are printed in the head while head output is active. The seven new settings are included in settings export/import.
 
-= 2.9.5 =
-* Tweak: the tabbed admin pages (Settings, Content Health, Migration) now share the SoraDigital Internal Linker look — filled pill tabs, card panels, a gradient header banner with a version pill, and card-style status stats.
-* Tweak: pagination on the 404 log and Content Health now uses pill buttons with the current page filled.
-
-= 2.9.4 =
-* New: every list on the Content Health page is now paginated (20 rows per page), with each tab keeping its own page.
-* Tweak: the active tab accent on the Settings, Content Health and Migration pages now uses the Sora logo blue instead of green.
-
-= 2.9.3 =
-* Fix: the active tab's label now uses the same bright green as its accent bar and icon, instead of a dark green that read as near-black.
-
-= 2.9.2 =
-* Tweak: the active tab on the Settings page now uses a green accent, and the four status cards above the tabs always stay in one aligned row.
-* New: the 404 log on the Redirects & 404 Monitor page is now paginated (25 rows per page) instead of listing every row at once.
-* New: the Content Health and Migration pages now use the same vertical tab layout as Settings, so each section has its own tab instead of one long stacked page.
-
-= 2.9.1 =
-* Fix: on the tabbed Settings page, the main form's "Save Settings" button no longer appears on the IndexNow and Tools tabs (those tabs have their own forms and buttons), so each tab shows only the save button that belongs to it.
-
-= 2.9.0 =
-* Improvement: the Settings page is now organized into vertical tabs (General, Titles & Templates, Schema, Table of Contents, Sitemap, Hreflang, Search Console, Redirect, IndexNow, Tools) instead of one long scrolling page. It is the same single settings form underneath — every field, the save behavior, and all stored data are unchanged. The active tab is kept in the URL hash, so saving returns to the same tab; without JavaScript all sections remain visible exactly as before.
-
-= 2.8.1 =
-* Shortened the plugin header description shown on the Plugins screen. No behavior, settings, or data changes.
-
-= 2.8.0 =
-* Renamed: the plugin is now called SoraDigital SEO Optimizer (previously Sora SEO), with the new slug and text domain `soradigital-seo-optimizer`. All settings, stored data, post meta, schema, shortcodes and blocks keep working unchanged; settings exports made with older versions can still be imported.
-* Hardening from the wordpress.org review: admin inline scripts are now enqueued with wp_register_script/wp_add_inline_script; raw custom JSON-LD is validated before it is stored (invalid JSON is no longer saved); JSON-LD output is encoded so a `</script>` sequence inside a value can never break out of the script tag; translated admin strings are escaped on output; deprecated openssl_pkey_free() calls removed; the redundant load_plugin_textdomain() call was removed (WordPress loads translations automatically); external services (IndexNow, Google Indexing API, Google Search Console API) are documented with terms and privacy links in the readme.
-
-= 2.7.10 =
-* Fix: template variables from the previous SEO plugin (such as %seo_title% and %seo_description%) no longer leak into migrated schema as literal text. During migration they are expanded to the post's real SEO title, description, title, or excerpt, and a value that still contains an unknown variable is dropped so the normal fallback applies. Schema rendering now also treats a stored value containing a template variable as empty, so posts migrated earlier render the post title and excerpt instead of the raw variable, and Content Health lists any saved schema fields that still contain template variables.
-
-= 2.7.9 =
-* Improvement: the table of contents now ships with a slimmer default style: links at 15px, the title at 16px, sub-level links at 14px, and tighter item spacing (3px padding, 1.3 line height). Sites that previously needed custom CSS overrides for a compact table of contents get the same look out of the box. Markup and settings are unchanged.
-
-= 2.7.8 =
-* Fix: Recipe blocks and shortcodes with an explicitly empty title now render without a heading, matching HowTo since 2.7.4. Previously an empty title fell back to the post title, duplicating the article heading above the recipe; a missing title still falls back to the post title as before. Schema and extraction are unchanged.
-
-= 2.7.7 =
-* Fix: the setup wizard could not advance past any step on hosts without PHP output buffering (including WordPress Playground): each step's form was processed inside the page render, after the admin header had already been printed, so the redirect to the next step failed with "headers already sent" and the wizard content area came back blank. Wizard form submissions are now handled on admin_init, before any output, so every step transition redirects correctly on any host. No settings or data are changed.
-
-= 2.7.6 =
-* Fix: text written as escaped markup inside HowTo, FAQ and Recipe block attributes (for example a configuration token written as `&lt;NOSRV&gt;`) disappeared from the schema: the block extractor decoded HTML entities across the whole attribute JSON first, so the decoded text was later mistaken for a real tag and stripped. Block attributes are now read the same way WordPress core reads them, and attribute text is unescaped exactly once when the schema plain text is built — escaped tokens survive as literal text, real markup is still stripped, and ordinary entities still decode exactly as before.
-
-= 2.7.5 =
-* Fix: steps detected from the post body lost words that were written as escaped markup in the text (for example a configuration token written as `&lt;NOSRV&gt;`): the detection turned step text into plain text twice, and the second pass mistook the decoded text for a real tag and removed it, leaving a broken sentence in the HowTo schema. Detected steps are now converted to plain text exactly once, so escaped tokens survive as literal text. Real markup is still stripped and ordinary entities still decoded, exactly as before.
-
-= 2.7.4 =
-* Fix: an explicitly empty title on a HowTo block or shortcode was replaced by the post title and printed as a heading inside the content, duplicating the article title. An empty title is now honored (no heading is printed); blocks and shortcodes saved without a title attribute keep the previous post-title fallback.
-
-= 2.7.3 =
-* Documentation: added the wordpress.org contributor, screenshot captions and directory screenshots. No code changes.
-
-= 2.7.2 =
-* Fix: the setup wizard page could not be opened. It was registered under the Sora SEO menu and then removed from the menu again, which makes WordPress deny access to the page itself — every user, administrators included, got the core "Sorry, you are not allowed to access this page." error, so neither the Settings button nor the one-time post-activation redirect could ever reach it. The wizard is now registered as a hidden page (no menu entry) instead, which stays openable by administrators. No settings or data are changed.
-
-= 2.7.1 =
-* The Plugin URI now points to the plugin's home page at https://sora.ai.in/soraseo/, and the wordpress.org submission assets (icon and banners) were prepared. No behaviour changes.
-
-= 2.7.0 =
-* New: setup wizard. On a fresh install, activation leads into a four-step wizard — (1) site: organization name and logo plus a site type (blog, business, online store, publisher/news); (2) features: sitemap (core, image, video, news), table of contents, smart redirects, IndexNow and hreflang, pre-selected with sensible defaults for the chosen site type; (3) import: when data from a previous SEO plugin is detected, one click runs the existing meta, redirect and schema migration; (4) finish: a summary of the saved choices with optional links to the Search Console and Indexing API setup. The wizard can be skipped at any step (skipping changes nothing beyond the steps already saved) and re-run at any time via the "Run the Setup Wizard" button in Settings. Upgrades are never redirected and no existing setting is changed unless it is edited in the wizard itself.
-* New: sitemap toggles. The video and news sitemaps can now be switched off (Settings keys `sitemap_video` / `sitemap_news`, on by default and settable from the wizard); a switched-off sitemap is dropped from the sitemap index and serves an empty sitemap at its own URL. Sites without the keys keep the previous behaviour exactly.
-
-= 2.6.0 =
-* Fix: the `[sora_faq]` text shortcode could still render nothing on real sites. The Q:/A: parser split its input into blocks on blank lines, so content in which WordPress auto-formatting (wpautop) wraps every Q and A line in its own `<p>` produced no pairs at all. The parser now works line by line — every `Q:` line starts a new pair — and produces identical pairs for the raw text form, the `<br />` form, one `<p>` per pair, one `<p>` per line, and mixed forms with inline markup. The rendered section and the FAQPage schema now agree on every form.
-* New: HowTo detection from the post body. When a post has no HowTo shortcode or block, the plugin looks for one steps section anchored by a heading that announces steps (Indonesian "langkah"/"cara"/"tutorial", English "step"/"steps"/"how to") and reads its steps from the first ordered list in that section, or from its sub-headings and their paragraphs when there is no list. At least 3 steps are required. The detected HowTo is added to the schema graph (named after the post title) unless the post's main schema type is Product or Recipe; an explicit shortcode/block always wins. Schema only — the body and the table of contents are never changed.
-
-= 2.5.3 =
-* Code hygiene only: internal development comments were removed throughout the plugin and the remaining documentation comments were shortened to brief, neutral one-liners. No behaviour changes, no new features, no settings or data changes.
-
-= 2.5.2 =
-* Fix: the automatic rewrite flush on version change (added in 2.5.1) only ran on `admin_init`, so a site updated by overwriting files or via WP-CLI — without anyone visiting wp-admin — kept its old rewrite rules and new routes (e.g. the news/video sitemaps) stayed 404 for front-end traffic. The upgrade check now also runs on `init` (after the plugin's own rule registrars), so the first front-end request after an update re-registers the rules, flushes once, and records the new version; `admin_init` is kept as a backstop. No settings or data are changed.
-
-= 2.5.1 =
-* Fix: FAQ sections written with the text shortcode pattern could disappear from the rendered page on real article content. WordPress auto-formatting (wpautop) turns the shortcode's lines into `<br />` followed by a newline; the parser normaliser converted the `<br>` to a newline without consuming the existing one, so every Q and A landed in a separate block and no pairs were recognised (the FAQPage schema, which reads the raw content, kept working, so nothing looked wrong). The normaliser now consumes at most one following newline, and `<br>` variants with attributes are handled too.
-* Fix: sites updated by overwriting the plugin files (without reactivation) never received rewrite rules added by newer versions — e.g. the video/news sitemaps and the IndexNow key file from 2.5.0 could 404 until permalinks were flushed manually. The version upgrade routine now re-registers all of the plugin's rewrite rules and performs a soft flush whenever the stored version differs from the running one.
-
-= 2.5.0 =
-* IndexNow: new module that notifies participating search engines (Bing, Yandex and others) when a post is published or its slug changes. The API key is generated automatically when IndexNow is first enabled (and can be regenerated), the key file is served by the plugin at /{key}.txt without a physical file, submissions are logged (time, URL count, HTTP status), and a manual "submit homepage & latest posts" button is included. Off by default.
-* Global schema templates: a default schema type per post type in Settings, applied with the same automatic fields as a manual choice whenever a post has no schema type of its own; a per-post choice always wins.
-* Content health: three new scans — duplicate SEO titles (effective title: SEO title meta with a WordPress title fallback, source shown per post), duplicate meta descriptions, and images without alt text (body images with missing/empty alt plus featured images without alt, worst 20 posts).
-* Video sitemap (sitemap-video.xml): YouTube (watch, youtu.be, embed, shorts), Vimeo and video files are extracted from post content; each entry carries a thumbnail (from the YouTube video ID, or the post thumbnail for other sources), the post title and the meta description. Listed in the sitemap index only when it has entries.
-* News sitemap (sitemap-news.xml): posts published in the last 48 hours (max 1,000) with publication name and language from the site; always listed in the sitemap index.
-
-= 2.4.0 =
-* TOC guard: the automatic table of contents now detects a hardcoded TOC from another source in a post's content and skips that post entirely, so a TOC can never appear twice; Sora SEO's own shortcode/block markers are not treated as foreign TOCs. The Settings page warns when recent posts already contain hardcoded TOCs.
-* TOC: headings inside an FAQ section no longer become TOC sub-entries — the FAQ section itself stays as exactly one entry — and on Polylang sites the TOC title follows the post's language (Indonesian "Daftar Isi" / English "Table of Contents") instead of the stored setting.
-* Settings export/import: download the global configuration as JSON and import it on another site; only known setting keys are applied (sanitized, unknown keys reported). Service account keys and all stored data are never exported.
-* New Bulk Meta Editor submenu: edit SEO titles, meta descriptions and focus keywords for published posts and pages, 20 per page with title search and a post-type filter; only changed rows are saved and their SEO scores are recalculated immediately.
-
-= 2.3.0 =
-* Search Console: per-URL index status via the URL Inspection API — status (indexed / not indexed / error) with coverage state and last crawl time in each post's editor panel and in a site-wide Index Status list (single checks plus a "check first 20 unchecked" batch), cached per post for 24 hours; posts that are not indexed get a one-click "Submit via Indexing API" button.
-* Search Console: keyword position history — weekly snapshots (WP-Cron) plus a manual "Take snapshot now" button, storing up to 26 snapshots of the top 100 keywords; the Top Keywords table gains Previous and Change columns, and a history section lists the snapshots and the biggest risers and fallers between the last two.
-
-= 2.2.0 =
-* Full internationalisation: every user-facing string now uses the `sora-seo` text domain with English as the source language; an official Indonesian (id_ID) translation ships in `languages/`, so Indonesian sites keep the exact same interface wording as before.
-
-= 2.1.1 =
-* Public-release preparation: migration source keys and table names are now written as plain literals (identical values, previously assembled from string parts) so the code is easy to audit; added this wordpress.org readme. No functional changes.
-
-= 2.1.0 =
-* Guided schema builder: up to 5 additional schema nodes per post from 15 form-based types, stored alongside the main schema type.
-
-= 2.0.0 =
-* Search Console module: site-wide and per-post clicks, impressions, CTR and average position, plus top queries per URL, using your Indexing API service accounts (read-only, cached 12 hours).
-
-= 1.9.2 =
-* Blog-home (posts page) uses its own meta and canonical; archive pages output a CollectionPage JSON-LD graph; sitemap queries are no longer filtered by Polylang's default language.
-
-= 1.9.1 =
-* Database fix: key columns are varchar(191) so table creation also succeeds on databases with a 1000-byte index limit; idempotent table installer and automatic DB version upgrade.
-
-= 1.9.0 =
-* Migration expanded: redirect import, All in One SEO as a meta source, schema subset migration; rich-result status labels for every schema type.
-
-= 1.8.0 =
-* Per-post hreflang pairs with x-default control; image sitemap.
-
-= 1.7.0 =
-* HowTo and Recipe are now single-source from post content (shortcode/block), like FAQ.
-
-= 1.6.1 =
-* FAQ meta box removed entirely; FAQ schema comes only from the post content.
-
-= 1.6.0 =
-* FAQ is single-source from post content (shortcode/block renders the section and the FAQPage schema).
-
-= 1.5.0 =
-* Smart redirects: prefix wildcards, automatic redirects on slug changes, redirect suggestions from the 404 log.
-
-= 1.4.0 =
-* Head output for the homepage, archives, author pages, search and 404; option to disable the core WordPress sitemap in favour of the plugin sitemap.
-
-= 1.3.0 =
-* Automatic table of contents with shortcode, editor buttons and a Gutenberg block.
-
-= 1.2.0 =
-* Migration of post meta and Open Graph data from a previous SEO plugin.
-
-= 1.1.0 =
-* SEO score panel in the editor (11 on-page checks) and a score column in post lists.
-
-= 1.0.0 =
-* Initial release: meta and templates, Open Graph/Twitter Cards, XML sitemap, 18 schema types, redirect manager with 404 monitor, content health checks, multi-project Google Indexing API.
+For the full version history, see the [changelog on the plugin website](https://www.sora.ai.in/plugins/seo-optimizer/changelog/).
 
 == Upgrade Notice ==
 
