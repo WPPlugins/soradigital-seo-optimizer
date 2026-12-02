@@ -3,7 +3,7 @@
  * Plugin Name:       SoraDigital SEO Optimizer
  * Plugin URI:        https://sora.ai.in/soraseo/
  * Description:       Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free.
- * Version:           2.16.5
+ * Version:           2.17.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sora Digital
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSEO_VERSION', '2.16.5' );
+define( 'SSEO_VERSION', '2.17.0' );
 define( 'SSEO_OPTION_SETTINGS', 'sseo_settings' );
 define( 'SSEO_OPTION_DB_VERSION', 'sseo_db_version' );
 define( 'SSEO_DIR', plugin_dir_path( __FILE__ ) );
@@ -84,6 +84,7 @@ function sseo_default_settings() {
 		'auto_alt_on_upload' => 0,
 		'sitemap_video'     => 1,
 		'sitemap_news'      => 1,
+		'sitemap_tax_off'   => array( 'post_tag' ),
 		'hreflang_enabled'  => 1,
 		'hreflang_default_lang' => 'id',
 		'hreflang_xdefault' => 'default',
@@ -428,6 +429,21 @@ function sseo_handle_save_settings() {
 	$settings['tax_schema_off'] = array_values( array_unique( $tax_schema_off ) );
 	$settings['sitemap_disable_core'] = isset( $_POST['sitemap_disable_core'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['sitemap_images']    = isset( $_POST['sitemap_images'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	$sitemap_tax_on = array();
+	if ( isset( $_POST['sitemap_tax_on'] ) && is_array( $_POST['sitemap_tax_on'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+		foreach ( wp_unslash( $_POST['sitemap_tax_on'] ) as $tax_slug ) { // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+			if ( is_scalar( $tax_slug ) && '' !== sanitize_key( (string) $tax_slug ) ) {
+				$sitemap_tax_on[] = sanitize_key( (string) $tax_slug );
+			}
+		}
+	}
+	$sitemap_tax_all = array();
+	foreach ( get_taxonomies( array( 'public' => true ), 'names' ) as $tax_slug ) {
+		if ( 'post_format' !== $tax_slug ) {
+			$sitemap_tax_all[] = $tax_slug;
+		}
+	}
+	$settings['sitemap_tax_off'] = sseo_sitemap_tax_off_from_on( $sitemap_tax_all, $sitemap_tax_on );
 	$settings['auto_alt_on_upload'] = isset( $_POST['auto_alt_on_upload'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
 	$settings['hreflang_enabled']  = isset( $_POST['hreflang_enabled'] ) ? 1 : 0; // phpcs:ignore WordPress.Security.NonceVerification
 	$hf_lang                       = isset( $_POST['hreflang_default_lang'] ) ? sanitize_text_field( wp_unslash( $_POST['hreflang_default_lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
@@ -930,6 +946,17 @@ function sseo_render_dashboard() {
 	echo '<table class="form-table">';
 	echo '<tr><th>' . esc_html__( 'WordPress Core Sitemap', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="sitemap_disable_core" value="1"' . checked( true, ! empty( $settings['sitemap_disable_core'] ), false ) . '> ' . esc_html__( 'Disable the WordPress core sitemap', 'soradigital-seo-optimizer' ) . '</label><p style="color:#666;">' . wp_kses_post( __( 'When active, the built-in WordPress <code>/wp-sitemap.xml</code> generator is disabled and requests to it (including its sub-sitemaps) are 301-redirected to SoraDigital SEO Optimizer\'s <code>/sitemap.xml</code>, so two sitemaps never compete. Applies only while there is no other SEO plugin conflict.', 'soradigital-seo-optimizer' ) ) . '</p></td></tr>';
 	echo '<tr><th>' . esc_html__( 'Image Sitemap', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="sitemap_images" value="1"' . checked( true, ! empty( $settings['sitemap_images'] ), false ) . '> ' . esc_html__( 'Include images in the post sitemap', 'soradigital-seo-optimizer' ) . '</label><p style="color:#666;">' . wp_kses_post( __( 'When active, each post URL in the sitemap includes <code>&lt;image:image&gt;</code> for the featured image and the images in the article body (max 20 per post, duplicates removed), complete with the image title from the alt text when available — helping images get indexed too.', 'soradigital-seo-optimizer' ) ) . '</p></td></tr>';
+	echo '<tr><th>' . esc_html__( 'Taxonomies in Sitemap', 'soradigital-seo-optimizer' ) . '</th><td>';
+	$sseo_sm_tax_off = isset( $settings['sitemap_tax_off'] ) && is_array( $settings['sitemap_tax_off'] ) ? $settings['sitemap_tax_off'] : array( 'post_tag' );
+	$sseo_sm_taxonomies = function_exists( 'get_taxonomies' ) ? get_taxonomies( array( 'public' => true ), 'objects' ) : array();
+	foreach ( $sseo_sm_taxonomies as $sseo_sm_tax ) {
+		if ( 'post_format' === $sseo_sm_tax->name ) {
+			continue;
+		}
+		$sseo_sm_tax_on = ! in_array( $sseo_sm_tax->name, $sseo_sm_tax_off, true );
+		echo '<label style="display:block;margin:2px 0;"><input type="checkbox" name="sitemap_tax_on[]" value="' . esc_attr( $sseo_sm_tax->name ) . '"' . checked( true, $sseo_sm_tax_on, false ) . '> ' . esc_html( $sseo_sm_tax->label ) . ' <code>' . esc_html( $sseo_sm_tax->name ) . '</code></label>';
+	}
+	echo '<p style="color:#666;">' . esc_html__( 'Choose which taxonomy archives get their own sub-sitemap. Tag archives are thin auto-generated listings, so they are excluded by default.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
 	echo '</table>';
 	echo '</section>';
 

@@ -4090,3 +4090,9 @@ msgstr ""
 
 msgid "Content After Each Item"
 msgstr ""
+
+msgid "Taxonomies in Sitemap"
+msgstr ""
+
+msgid "Choose which taxonomy archives get their own sub-sitemap. Tag archives are thin auto-generated listings, so they are excluded by default."
+msgstr ""

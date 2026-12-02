@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.16.5
+Stable tag: 2.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Complete SEO toolkit — meta, 18 schema types, smart redirects, multi-project I
 == Description ==
 
 SoraDigital SEO Optimizer is a full-featured SEO plugin built around one simple idea: **every feature is free**. There is no pro tier, no feature lock, no account to create and no registration nag. The things comparable plugins reserve for paid plans — advanced schema types, a redirect manager, indexing tools, Search Console data inside wp-admin — are all included and fully working.
+
+Full details and a feature tour live on the [plugin homepage](https://www.sora.ai.in/plugins/seo-optimizer/), and step-by-step guides are published on the [SoraDigital plugin blog](https://www.sora.ai.in/plugins/blog/).
 
 **Schema without the paywall**
 
@@ -76,6 +78,10 @@ Service account private keys are stored encrypted in your own WordPress database
 
 Yes. There is no pro version and nothing is locked, greyed out or limited to push an upgrade. There is also no account, registration or tracking — the plugin works fully offline from the author's side because the author has no servers involved.
 
+= Where can I find guides and documentation? =
+
+The [plugin homepage](https://www.sora.ai.in/plugins/seo-optimizer/) has the full feature tour, and the [SoraDigital plugin blog](https://www.sora.ai.in/plugins/blog/) publishes step-by-step guides for every module.
+
 = Can I migrate from my current SEO plugin? =
 
 Yes. The migration tool imports post meta (SEO title, description, focus keyword, canonical, robots) and Open Graph fields from Rank Math, Yoast SEO and All in One SEO (including the `aioseo_posts` table), imports redirects from the previous plugin's redirect table, and converts a subset of stored schema (FAQ and HowTo become content shortcodes; simple Article, BlogPosting, NewsArticle and Product data becomes the main schema type). Every section previews its counts first, never overwrites existing SoraDigital SEO Optimizer data, and leaves the source data untouched.
@@ -110,6 +116,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.17.0 =
+* New: Settings → Sitemap now lets you choose which taxonomy archives get their own sub-sitemap ("Taxonomies in Sitemap" checkboxes). Tag archives are thin auto-generated listings, so post_tag is excluded by default; categories and other taxonomies stay included unless you uncheck them.
 
 = 2.16.5 =
 * Fix: the scrollable table wrapper now has an explicit full width, so on sites where the admin layout makes the wrapper's automatic width collapse (observed on the Content Health tables), the table area spans the whole card and scrolls the full table width instead of clipping mid-card.

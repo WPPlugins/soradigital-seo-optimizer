@@ -82,7 +82,7 @@ function sseo_settings_sanitize_value( $key, $value ) {
 		}
 		return array( 'valid' => true, 'value' => $map );
 	}
-	if ( 'tax_schema_off' === $key ) {
+	if ( 'tax_schema_off' === $key || 'sitemap_tax_off' === $key ) {
 		if ( ! is_array( $value ) ) {
 			return $invalid;
 		}

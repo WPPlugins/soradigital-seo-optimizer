@@ -585,8 +585,26 @@ function sseo_sitemap_news_items() {
 	return sseo_sitemap_filter_news_items( $raw, time() );
 }
 
+/** Whether a taxonomy gets its own sub-sitemap. Tag archives are thin
+ * auto-generated listings, so post_tag is excluded unless the site
+ * explicitly includes it (Settings → Sitemap → Taxonomies in Sitemap). */
+function sseo_sitemap_taxonomy_allowed( $taxonomy, $settings ) {
+	if ( 'post_format' === $taxonomy ) {
+		return false;
+	}
+	$off = isset( $settings['sitemap_tax_off'] ) && is_array( $settings['sitemap_tax_off'] ) ? $settings['sitemap_tax_off'] : array( 'post_tag' );
+	return ! in_array( $taxonomy, $off, true );
+}
+
+/** Excluded-taxonomy list derived from the included list submitted in Settings. */
+function sseo_sitemap_tax_off_from_on( $all, $on ) {
+	$on = array_unique( array_map( 'strval', (array) $on ) );
+	return array_values( array_diff( (array) $all, $on ) );
+}
+
 function sseo_sitemap_groups() {
-	$groups = array();
+	$groups   = array();
+	$settings = sseo_settings();
 	foreach ( get_post_types( array( 'public' => true ), 'names' ) as $pt ) {
 		if ( 'attachment' === $pt ) {
 			continue;
@@ -597,7 +615,7 @@ function sseo_sitemap_groups() {
 		}
 	}
 	foreach ( get_taxonomies( array( 'public' => true ), 'names' ) as $tax ) {
-		if ( 'post_format' === $tax ) {
+		if ( ! sseo_sitemap_taxonomy_allowed( $tax, $settings ) ) {
 			continue;
 		}
 		$items = sseo_sitemap_term_items( $tax );
