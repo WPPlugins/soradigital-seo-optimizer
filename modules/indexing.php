@@ -946,7 +946,7 @@ function sseo_idx_render_tab_settings( $settings ) {
 	echo '<tr><th>' . esc_html__( 'Post Types', 'soradigital-seo-optimizer' ) . '</th><td>';
 	foreach ( $public_types as $pt ) {
 		$is = in_array( $pt->name, (array) $settings['post_types'], true );
-		echo '<label style="margin-right:14px;"><input type="checkbox" name="post_types[]" value="' . esc_attr( $pt->name ) . '"' . checked( true, $is, false ) . '> ' . esc_html( $pt->label ) . ' (' . esc_html( $pt->name ) . ')</label>';
+		echo '<label style="display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;"><input type="checkbox" name="post_types[]" value="' . esc_attr( $pt->name ) . '"' . checked( true, $is, false ) . '> ' . esc_html( $pt->label ) . ' (' . esc_html( $pt->name ) . ')</label>';
 	}
 	echo '</td></tr>';
 	echo '<tr><th><label for="sseo_idx_limit">' . esc_html__( 'Daily Limit per Project', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_idx_limit" type="number" name="limit_per_key" min="1" max="10000" value="' . esc_attr( (string) (int) $settings['limit_per_key'] ) . '"> <span style="color:#666;">' . esc_html__( 'Google\'s default: 200. Lower it if you want a reserve.', 'soradigital-seo-optimizer' ) . '</span></td></tr>';

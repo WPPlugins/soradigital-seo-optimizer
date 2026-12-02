@@ -3,7 +3,7 @@
  * Plugin Name:       SoraDigital SEO Optimizer
  * Plugin URI:        https://sora.ai.in/soraseo/
  * Description:       Complete SEO toolkit — meta & templates, 18 schema types, sitemaps, smart redirects + 404 monitor, multi-project Google Indexing API, IndexNow, and Search Console stats. Every feature is free.
- * Version:           2.17.0
+ * Version:           2.17.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Sora Digital
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSEO_VERSION', '2.17.0' );
+define( 'SSEO_VERSION', '2.17.1' );
 define( 'SSEO_OPTION_SETTINGS', 'sseo_settings' );
 define( 'SSEO_OPTION_DB_VERSION', 'sseo_db_version' );
 define( 'SSEO_DIR', plugin_dir_path( __FILE__ ) );
@@ -569,6 +569,7 @@ function sseo_settings_tabs_css() {
 		. '.sseo-tabs-js .sseo-tab-panel{display:none}'
 		. '.sseo-tabs-js .sseo-tab-panel.is-active{display:block}'
 		. '.sseo-tab-panel>h2:first-child{margin-top:12px}'
+		. '.sseo-tab-panel td>label:has(>input[type="checkbox"]){display:inline-flex;align-items:flex-start;gap:6px}'
 		. '.sseo-save-bar{margin-top:14px;padding-top:14px;border-top:1px solid #e2e4e7}'
 		. '.sseo-stat-cards{display:flex;flex-wrap:nowrap;gap:14px;margin:14px 0}'
 		. '.sseo-stat-card{flex:1 1 0;min-width:0;background:#fff;border:1px solid #e2e4e7;border-top:3px solid #4683dc;border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.06);padding:16px 18px}'
@@ -876,7 +877,7 @@ function sseo_render_dashboard() {
 		echo '<tr><th><label for="sseo_tax_desc_' . esc_attr( $sseo_tax_slug ) . '">' . esc_html__( 'Description Template', 'soradigital-seo-optimizer' ) . '</label></th><td><textarea id="sseo_tax_desc_' . esc_attr( $sseo_tax_slug ) . '" name="tax_description[' . esc_attr( $sseo_tax_slug ) . ']" rows="2" class="large-text">' . esc_textarea( $sseo_tax_desc ) . '</textarea></td></tr>';
 		echo '<tr><th>' . esc_html__( 'Robots', 'soradigital-seo-optimizer' ) . '</th><td>';
 		foreach ( $sseo_flag_labels as $flag => $label ) {
-			echo '<label style="margin-right:14px;"><input type="checkbox" name="tax_robots[' . esc_attr( $sseo_tax_slug ) . '][]" value="' . esc_attr( $flag ) . '"' . checked( true, in_array( $flag, $sseo_tax_flags, true ), false ) . '> ' . esc_html( $label ) . '</label>';
+			echo '<label style="display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;"><input type="checkbox" name="tax_robots[' . esc_attr( $sseo_tax_slug ) . '][]" value="' . esc_attr( $flag ) . '"' . checked( true, in_array( $flag, $sseo_tax_flags, true ), false ) . '> ' . esc_html( $label ) . '</label>';
 		}
 		echo '</td></tr>';
 		echo '<tr><th>' . esc_html__( 'Archive Schema', 'soradigital-seo-optimizer' ) . '</th><td><label><input type="checkbox" name="tax_schema_off[]" value="' . esc_attr( $sseo_tax_slug ) . '"' . checked( true, $sseo_tax_off, false ) . '> ' . esc_html__( 'Disable archive schema for this taxonomy', 'soradigital-seo-optimizer' ) . '</label></td></tr>';
@@ -890,7 +891,7 @@ function sseo_render_dashboard() {
 	echo '<tr><th>' . esc_html__( 'Robots', 'soradigital-seo-optimizer' ) . '</th><td>';
 	$sseo_author_flags = function_exists( 'sseo_parse_robots' ) ? sseo_parse_robots( (string) $settings['author_robots'] ) : array();
 	foreach ( $sseo_flag_labels as $flag => $label ) {
-		echo '<label style="margin-right:14px;"><input type="checkbox" name="author_robots[]" value="' . esc_attr( $flag ) . '"' . checked( true, in_array( $flag, $sseo_author_flags, true ), false ) . '> ' . esc_html( $label ) . '</label>';
+		echo '<label style="display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;"><input type="checkbox" name="author_robots[]" value="' . esc_attr( $flag ) . '"' . checked( true, in_array( $flag, $sseo_author_flags, true ), false ) . '> ' . esc_html( $label ) . '</label>';
 	}
 	echo '</td></tr>';
 	echo '</table>';
@@ -954,7 +955,7 @@ function sseo_render_dashboard() {
 			continue;
 		}
 		$sseo_sm_tax_on = ! in_array( $sseo_sm_tax->name, $sseo_sm_tax_off, true );
-		echo '<label style="display:block;margin:2px 0;"><input type="checkbox" name="sitemap_tax_on[]" value="' . esc_attr( $sseo_sm_tax->name ) . '"' . checked( true, $sseo_sm_tax_on, false ) . '> ' . esc_html( $sseo_sm_tax->label ) . ' <code>' . esc_html( $sseo_sm_tax->name ) . '</code></label>';
+		echo '<label style="display:flex;align-items:flex-start;gap:6px;margin:2px 0;"><input type="checkbox" name="sitemap_tax_on[]" value="' . esc_attr( $sseo_sm_tax->name ) . '"' . checked( true, $sseo_sm_tax_on, false ) . '> ' . esc_html( $sseo_sm_tax->label ) . ' <code>' . esc_html( $sseo_sm_tax->name ) . '</code></label>';
 	}
 	echo '<p style="color:#666;">' . esc_html__( 'Choose which taxonomy archives get their own sub-sitemap. Tag archives are thin auto-generated listings, so they are excluded by default.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
 	echo '</table>';
@@ -974,7 +975,7 @@ function sseo_render_dashboard() {
 		if ( 'attachment' === $llms_pt_obj->name ) {
 			continue;
 		}
-		echo '<label style="display:block;margin:2px 0;"><input type="checkbox" name="llms_post_types[]" value="' . esc_attr( $llms_pt_obj->name ) . '"' . checked( true, in_array( $llms_pt_obj->name, (array) $settings['llms_post_types'], true ), false ) . '> ' . esc_html( $llms_pt_obj->label ) . ' (<code>' . esc_html( $llms_pt_obj->name ) . '</code>)</label>';
+		echo '<label style="display:flex;align-items:flex-start;gap:6px;margin:2px 0;"><input type="checkbox" name="llms_post_types[]" value="' . esc_attr( $llms_pt_obj->name ) . '"' . checked( true, in_array( $llms_pt_obj->name, (array) $settings['llms_post_types'], true ), false ) . '> ' . esc_html( $llms_pt_obj->label ) . ' (<code>' . esc_html( $llms_pt_obj->name ) . '</code>)</label>';
 	}
 	echo '<p style="color:#666;">' . esc_html__( 'One section per post type, newest first. Password-protected and noindex posts are skipped.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
 	echo '<tr><th>' . esc_html__( 'Taxonomies', 'soradigital-seo-optimizer' ) . '</th><td>';
@@ -982,7 +983,7 @@ function sseo_render_dashboard() {
 		if ( 'post_format' === $llms_tax_obj->name ) {
 			continue;
 		}
-		echo '<label style="display:block;margin:2px 0;"><input type="checkbox" name="llms_taxonomies[]" value="' . esc_attr( $llms_tax_obj->name ) . '"' . checked( true, in_array( $llms_tax_obj->name, (array) $settings['llms_taxonomies'], true ), false ) . '> ' . esc_html( $llms_tax_obj->label ) . ' (<code>' . esc_html( $llms_tax_obj->name ) . '</code>)</label>';
+		echo '<label style="display:flex;align-items:flex-start;gap:6px;margin:2px 0;"><input type="checkbox" name="llms_taxonomies[]" value="' . esc_attr( $llms_tax_obj->name ) . '"' . checked( true, in_array( $llms_tax_obj->name, (array) $settings['llms_taxonomies'], true ), false ) . '> ' . esc_html( $llms_tax_obj->label ) . ' (<code>' . esc_html( $llms_tax_obj->name ) . '</code>)</label>';
 	}
 	echo '<p style="color:#666;">' . esc_html__( 'One section per taxonomy with its non-empty terms.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
 	echo '<tr><th><label for="sseo_llms_max">' . esc_html__( 'Max Items per Section', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_llms_max" type="number" name="llms_max_items" min="1" max="1000" step="1" class="small-text" value="' . esc_attr( (string) (int) $settings['llms_max_items'] ) . '"></td></tr>';

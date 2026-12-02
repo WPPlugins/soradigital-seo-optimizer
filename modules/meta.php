@@ -800,7 +800,7 @@ function sseo_render_meta_box( $post ) {
 	echo '<tr><th><label for="sseo_f_canon">Canonical Override</label></th><td><input id="sseo_f_canon" type="url" name="sseo_canonical" class="large-text" value="' . esc_attr( $canonical ) . '" placeholder="' . esc_attr( get_permalink( $post ) ) . '"></td></tr>';
 	echo '<tr><th>Robots</th><td>';
 	foreach ( array( 'noindex' => 'Noindex', 'nofollow' => 'Nofollow', 'noarchive' => 'Noarchive', 'nosnippet' => 'Nosnippet', 'noimageindex' => 'Noimageindex' ) as $flag => $label ) {
-		echo '<label style="margin-right:14px;"><input type="checkbox" name="sseo_robots[]" value="' . esc_attr( $flag ) . '"' . checked( true, in_array( $flag, $robots, true ), false ) . '> ' . esc_html( $label ) . '</label>';
+		echo '<label style="display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;"><input type="checkbox" name="sseo_robots[]" value="' . esc_attr( $flag ) . '"' . checked( true, in_array( $flag, $robots, true ), false ) . '> ' . esc_html( $label ) . '</label>';
 	}
 	echo '<p class="description">' . esc_html__( 'Noindex also removes this content from the SoraDigital SEO Optimizer sitemap.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
 	echo '<tr><th><label for="sseo_f_rsnippet">' . esc_html__( 'Max Snippet', 'soradigital-seo-optimizer' ) . '</label></th><td><input id="sseo_f_rsnippet" type="number" name="sseo_robots_max_snippet" min="-1" step="1" class="small-text" value="' . esc_attr( $robots_snippet ) . '" placeholder="-1"><p class="description">' . esc_html__( 'Advanced robots directive max-snippet. Empty = the global setting; -1 = no directive for this post.', 'soradigital-seo-optimizer' ) . '</p></td></tr>';
