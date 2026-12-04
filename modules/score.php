@@ -17,9 +17,14 @@ function sseo_score_char_sub( $text, $start, $length ) {
 	return function_exists( 'mb_substr' ) ? mb_substr( $text, $start, $length, 'UTF-8' ) : substr( $text, $start, $length );
 }
 
+// Strip apostrophes so possessive forms match their base keyword.
+function sseo_score_strip_apostrophes( $text ) {
+	return str_replace( array( "'", "\u{2019}", '`' ), '', (string) $text );
+}
+
 function sseo_score_contains( $haystack, $needle ) {
-	$haystack = trim( preg_replace( '/\s+/u', ' ', (string) $haystack ) );
-	$needle   = trim( preg_replace( '/\s+/u', ' ', (string) $needle ) );
+	$haystack = trim( preg_replace( '/\s+/u', ' ', sseo_score_strip_apostrophes( $haystack ) ) );
+	$needle   = trim( preg_replace( '/\s+/u', ' ', sseo_score_strip_apostrophes( $needle ) ) );
 	if ( '' === $needle || '' === $haystack ) {
 		return false;
 	}

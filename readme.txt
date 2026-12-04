@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.1
+Stable tag: 2.17.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.17.2 =
+* Fix: keyword matching now ignores apostrophes (e.g. Papa's matches papas) — the SEO score checks for the focus keyword in the title, meta description, slug, intro, and subheadings strip straight and curly apostrophes from both sides before comparing, so possessive forms no longer score as missing.
 
 = 2.17.1 =
 * Fix: robots checkbox alignment in taxonomy settings — each checkbox and its label now stay together as one unit, so the flag groups (Noindex, Nofollow, Noarchive, Nosnippet, Noimageindex) in the per-taxonomy and author archive settings, the post editor meta box, and the Indexing API post type picker wrap cleanly on narrow screens instead of scattering boxes and labels across lines. Single checkbox labels in settings (such as Archive Schema) also keep a clean hanging indent when their text wraps.
