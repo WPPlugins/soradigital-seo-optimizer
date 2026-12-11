@@ -663,7 +663,6 @@ function sseo_sitemap_serve() {
 	$news_on  = ! isset( $settings['sitemap_news'] ) || ! empty( $settings['sitemap_news'] );
 	status_header( 200 );
 	header( 'Content-Type: application/xml; charset=UTF-8' );
-	header( 'X-Robots-Tag: noindex, follow' );
 
 	if ( 'index' === $which ) {
 		$entries = array();

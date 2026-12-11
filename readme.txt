@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.2
+Stable tag: 2.17.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.17.3 =
+* Fix: sitemap responses no longer send an X-Robots-Tag: noindex header, which made Google Search Console refuse to fetch the sitemap ("couldn't fetch") even though the URL returned 200 with valid XML. The index, post/taxonomy sub-sitemaps, video sitemap, and news sitemap now carry no robots header at all.
 
 = 2.17.2 =
 * Fix: keyword matching now ignores apostrophes (e.g. Papa's matches papas) — the SEO score checks for the focus keyword in the title, meta description, slug, intro, and subheadings strip straight and curly apostrophes from both sides before comparing, so possessive forms no longer score as missing.
