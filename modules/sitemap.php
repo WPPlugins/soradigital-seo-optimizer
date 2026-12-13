@@ -630,6 +630,319 @@ function sseo_sitemap_file_url( $kind, $name, $page ) {
 	return home_url( '/sseo-sitemap-' . $kind . '-' . $name . '-' . $page . '.xml' );
 }
 
+/**
+ * MAX(lastmod) dari sekumpulan item sitemap (string W3C datetime).
+ * Mengembalikan '' bila tidak ada lastmod yang valid. Perbandingan memakai
+ * strtotime supaya zona waktu yang berbeda tetap dibandingkan kronologis.
+ * Dipakai lastmod entri indeks: nilai maksimum potongan sub-sitemap itu,
+ * bukan item terakhir daftar (daftar diurutkan modified DESC, jadi end()
+ * justru memberi item TERLAMA — akar cacat lastmod indeks 2019/2021/2024
+ * di Garuda Blog, Des 2026).
+ */
+function sseo_sitemap_max_lastmod( $items ) {
+	$best    = '';
+	$best_ts = null;
+	foreach ( (array) $items as $item ) {
+		if ( ! is_array( $item ) || empty( $item['lastmod'] ) ) {
+			continue;
+		}
+		$ts = strtotime( (string) $item['lastmod'] );
+		if ( false === $ts ) {
+			continue;
+		}
+		if ( null === $best_ts || $ts > $best_ts ) {
+			$best_ts = $ts;
+			$best    = (string) $item['lastmod'];
+		}
+	}
+	return $best;
+}
+
+/**
+ * Entri indeks untuk satu grup: satu entri per potongan sub-sitemap
+ * (SSEO_SITEMAP_PER_FILE URL), lastmod = MAX(lastmod URL di potongan itu).
+ * Daftar disaring dulu seperti isi sub-sitemap (noindex/draf/URL kosong
+ * keluar) supaya jumlah halaman dan lastmod konsisten dengan sub-sitemap.
+ */
+function sseo_sitemap_index_entries_for_group( $group ) {
+	$entries = array();
+	if ( ! is_array( $group ) || empty( $group['items'] ) ) {
+		return $entries;
+	}
+	$filtered = sseo_filter_sitemap_items( $group['items'], PHP_INT_MAX );
+	$pages    = (int) ceil( count( $filtered ) / SSEO_SITEMAP_PER_FILE );
+	for ( $p = 1; $p <= $pages; $p++ ) {
+		$chunk     = array_slice( $filtered, ( $p - 1 ) * SSEO_SITEMAP_PER_FILE, SSEO_SITEMAP_PER_FILE );
+		$entries[] = array(
+			'loc'     => sseo_sitemap_file_url( $group['kind'], $group['name'], $p ),
+			'lastmod' => sseo_sitemap_max_lastmod( $chunk ),
+		);
+	}
+	return $entries;
+}
+
+/* Invalidasi + purge cache sitemap terarah (cacat Garuda Blog Des 2026).
+ * Sitemap dibuat live tiap request (tanpa berkas statis), jadi yang basi
+ * adalah salinan cache halaman (LiteSpeed/Cloudflare). Setiap perubahan
+ * konten yang mengubah sitemap — publish, refresh/update, hapus/unpublish
+ * artikel, perubahan term, perubahan media — mem-purge URL sitemap yang
+ * terkait saja (indeks + sub-sitemap grup itu), bukan purge everything. */
+
+/** Jumlah halaman sub-sitemap untuk sebuah grup dari total item terfilter. Murni. */
+function sseo_sitemap_group_page_count( $total ) {
+	$total = (int) $total;
+	if ( $total <= 0 ) {
+		return 0;
+	}
+	return (int) ceil( $total / SSEO_SITEMAP_PER_FILE );
+}
+
+/**
+ * URL sitemap yang terkait dengan satu grup (kind/name) dari total item.
+ * Urutan: indeks dulu, lalu tiap halaman sub-sitemap grup itu. Murni.
+ */
+function sseo_sitemap_purge_urls_for_group( $kind, $name, $total ) {
+	$urls  = array( home_url( '/sitemap.xml' ) );
+	$kind  = sanitize_key( (string) $kind );
+	$name  = sanitize_key( (string) $name );
+	$pages = sseo_sitemap_group_page_count( $total );
+	for ( $p = 1; $p <= $pages; $p++ ) {
+		$urls[] = sseo_sitemap_file_url( $kind, $name, $p );
+	}
+	return $urls;
+}
+
+/**
+ * URL sitemap yang terkait dengan perubahan satu artikel (post).
+ * Indeks + seluruh halaman sub-sitemap tipe posting itu + video + news
+ * (video diturunkan dari isi artikel; news dari artikel 48 jam terakhir).
+ */
+function sseo_sitemap_purge_urls_for_post_type( $post_type, $total ) {
+	$urls   = sseo_sitemap_purge_urls_for_group( 'post', $post_type, $total );
+	$urls[] = home_url( '/sitemap-video.xml' );
+	$urls[] = home_url( '/sitemap-news.xml' );
+	return array_values( array_unique( $urls ) );
+}
+
+/** URL sitemap yang terkait dengan perubahan satu taksonomi. */
+function sseo_sitemap_purge_urls_for_taxonomy( $taxonomy, $total ) {
+	return sseo_sitemap_purge_urls_for_group( 'tax', $taxonomy, $total );
+}
+
+/**
+ * Purge cache terarah untuk sekumpulan URL sitemap.
+ * Lapisan yang dijangkau plugin: LiteSpeed Cache lewat action
+ * litespeed_purge_url (no-op bila LSCWP tidak aktif). Cloudflare tidak
+ * dikelola plugin — tidak ada kredensial di sini — dan defaultnya tidak
+ * meng-cache .xml; bila situs memakai aturan cache Cloudflare untuk
+ * sitemap, purge di sana lewat dashboard/API situs.
+ * Menembakkan action sseo_sitemap_purged agar integrasi lain bisa ikut.
+ * Mengembalikan jumlah URL yang dipurge (0 bila dimatikan filter).
+ */
+function sseo_sitemap_purge_urls( $urls ) {
+	$urls = array_values( array_unique( array_filter( array_map( 'esc_url_raw', (array) $urls ) ) ) );
+	if ( ! $urls ) {
+		return 0;
+	}
+	if ( ! apply_filters( 'sseo_sitemap_purge_enabled', true ) ) {
+		return 0;
+	}
+	foreach ( $urls as $url ) {
+		do_action( 'litespeed_purge_url', $url );
+	}
+	do_action( 'sseo_sitemap_purged', $urls );
+	return count( $urls );
+}
+
+/** Purge terarah untuk satu tipe posting (dari jumlah artikel publish). */
+function sseo_sitemap_purge_for_post_type( $post_type ) {
+	$post_type = sanitize_key( (string) $post_type );
+	if ( '' === $post_type ) {
+		return 0;
+	}
+	$total = 0;
+	if ( function_exists( 'wp_count_posts' ) ) {
+		$counts = wp_count_posts( $post_type );
+		if ( is_object( $counts ) && isset( $counts->publish ) ) {
+			$total = (int) $counts->publish;
+		}
+	}
+	// Bila jumlah tidak terbaca, tetap purge halaman 1 supaya sub-sitemap
+	// tidak luput.
+	if ( $total <= 0 ) {
+		$total = 1;
+	}
+	return sseo_sitemap_purge_urls( sseo_sitemap_purge_urls_for_post_type( $post_type, $total ) );
+}
+
+/** Purge terarah untuk satu taksonomi (dari jumlah term tak-kosong). */
+function sseo_sitemap_purge_for_taxonomy( $taxonomy ) {
+	$taxonomy = sanitize_key( (string) $taxonomy );
+	if ( '' === $taxonomy ) {
+		return 0;
+	}
+	$total = 0;
+	if ( function_exists( 'wp_count_terms' ) ) {
+		$counted = wp_count_terms( $taxonomy, array( 'hide_empty' => true ) );
+		if ( ! is_wp_error( $counted ) ) {
+			$total = (int) $counted;
+		}
+	}
+	if ( $total <= 0 ) {
+		$total = 1;
+	}
+	return sseo_sitemap_purge_urls( sseo_sitemap_purge_urls_for_taxonomy( $taxonomy, $total ) );
+}
+
+/**
+ * Purge indeks + seluruh halaman sub-sitemap semua tipe posting (+ video + news).
+ * Dipakai perubahan media tanpa induk: gambarnya bisa dipakai artikel mana pun.
+ */
+function sseo_sitemap_purge_all_post_type_groups() {
+	$urls = array( home_url( '/sitemap.xml' ) );
+	if ( function_exists( 'get_post_types' ) ) {
+		foreach ( get_post_types( array( 'public' => true ), 'names' ) as $pt ) {
+			if ( 'attachment' === $pt ) {
+				continue;
+			}
+			$total = 0;
+			if ( function_exists( 'wp_count_posts' ) ) {
+				$counts = wp_count_posts( $pt );
+				if ( is_object( $counts ) && isset( $counts->publish ) ) {
+					$total = (int) $counts->publish;
+				}
+			}
+			if ( $total <= 0 ) {
+				$total = 1;
+			}
+			$pages = sseo_sitemap_group_page_count( $total );
+			for ( $p = 1; $p <= $pages; $p++ ) {
+				$urls[] = sseo_sitemap_file_url( 'post', $pt, $p );
+			}
+		}
+	}
+	$urls[] = home_url( '/sitemap-video.xml' );
+	$urls[] = home_url( '/sitemap-news.xml' );
+	return sseo_sitemap_purge_urls( $urls );
+}
+
+/** Apakah tipe posting masuk sitemap (publik, bukan attachment). */
+function sseo_sitemap_post_type_included( $post_type ) {
+	if ( ! is_string( $post_type ) || '' === $post_type || 'attachment' === $post_type ) {
+		return false;
+	}
+	if ( ! function_exists( 'get_post_type_object' ) ) {
+		return false;
+	}
+	$pto = get_post_type_object( $post_type );
+	return is_object( $pto ) && ! empty( $pto->public );
+}
+
+/** Invalidation saat artikel disimpan (publish + refresh/update artikel publish). */
+function sseo_sitemap_invalidate_on_save_post( $post_id, $post, $update ) {
+	if ( function_exists( 'wp_is_post_autosave' ) && wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+	if ( function_exists( 'wp_is_post_revision' ) && wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	if ( ! is_object( $post ) || ! isset( $post->post_type ) ) {
+		$post = get_post( $post_id );
+	}
+	if ( ! $post || ! sseo_sitemap_post_type_included( $post->post_type ) ) {
+		return;
+	}
+	// Hanya artikel publish yang tampil di sitemap. Perubahan draf tidak
+	// mengubah sitemap; unpublish ditangani transition_post_status.
+	if ( 'publish' !== $post->post_status ) {
+		return;
+	}
+	sseo_sitemap_purge_for_post_type( $post->post_type );
+}
+add_action( 'save_post', 'sseo_sitemap_invalidate_on_save_post', 10, 3 );
+
+/** Invalidation saat status artikel berubah (publish/unpublish/trash/restore). */
+function sseo_sitemap_invalidate_on_transition( $new_status, $old_status, $post ) {
+	if ( $new_status === $old_status ) {
+		return;
+	}
+	if ( ! is_object( $post ) || ! isset( $post->post_type ) ) {
+		return;
+	}
+	if ( ! sseo_sitemap_post_type_included( $post->post_type ) ) {
+		return;
+	}
+	if ( 'publish' !== $new_status && 'publish' !== $old_status ) {
+		return;
+	}
+	sseo_sitemap_purge_for_post_type( $post->post_type );
+}
+add_action( 'transition_post_status', 'sseo_sitemap_invalidate_on_transition', 10, 3 );
+
+/** Invalidation saat artikel dihapus permanen (sebelum baris dihapus). */
+function sseo_sitemap_invalidate_on_before_delete_post( $post_id, $post ) {
+	if ( ! is_object( $post ) || ! isset( $post->post_type ) ) {
+		$post = get_post( $post_id );
+	}
+	if ( ! $post || ! sseo_sitemap_post_type_included( $post->post_type ) ) {
+		return;
+	}
+	if ( 'publish' !== $post->post_status ) {
+		return;
+	}
+	sseo_sitemap_purge_for_post_type( $post->post_type );
+}
+add_action( 'before_delete_post', 'sseo_sitemap_invalidate_on_before_delete_post', 10, 2 );
+
+/** Invalidation saat taksonomi berubah (buat/ubah/hapus term). */
+function sseo_sitemap_invalidate_on_term_change( $term_id, $tt_id = 0, $taxonomy = '' ) {
+	if ( ! is_string( $taxonomy ) || '' === $taxonomy ) {
+		return;
+	}
+	$settings = sseo_settings();
+	if ( ! sseo_sitemap_taxonomy_allowed( $taxonomy, $settings ) ) {
+		return;
+	}
+	sseo_sitemap_purge_for_taxonomy( $taxonomy );
+}
+add_action( 'created_term', 'sseo_sitemap_invalidate_on_term_change', 10, 3 );
+add_action( 'edited_term', 'sseo_sitemap_invalidate_on_term_change', 10, 3 );
+add_action( 'delete_term', 'sseo_sitemap_invalidate_on_term_change', 10, 3 );
+
+/** Invalidation saat media berubah (tambah/ubah/hapus lampiran). */
+function sseo_sitemap_invalidate_on_attachment_change( $post_id ) {
+	$post      = get_post( $post_id );
+	$parent_id = 0;
+	if ( $post && isset( $post->post_parent ) ) {
+		$parent_id = (int) $post->post_parent;
+	}
+	if ( $parent_id > 0 ) {
+		$parent = get_post( $parent_id );
+		if ( $parent && isset( $parent->post_type ) && isset( $parent->post_status )
+			&& 'publish' === $parent->post_status
+			&& sseo_sitemap_post_type_included( $parent->post_type )
+		) {
+			$total = 0;
+			if ( function_exists( 'wp_count_posts' ) ) {
+				$counts = wp_count_posts( $parent->post_type );
+				if ( is_object( $counts ) && isset( $counts->publish ) ) {
+					$total = (int) $counts->publish;
+				}
+			}
+			if ( $total <= 0 ) {
+				$total = 1;
+			}
+			sseo_sitemap_purge_urls( sseo_sitemap_purge_urls_for_group( 'post', $parent->post_type, $total ) );
+			return;
+		}
+	}
+	// Lampiran tanpa induk: gambarnya bisa dipakai artikel mana pun.
+	sseo_sitemap_purge_all_post_type_groups();
+}
+add_action( 'add_attachment', 'sseo_sitemap_invalidate_on_attachment_change', 10, 1 );
+add_action( 'edit_attachment', 'sseo_sitemap_invalidate_on_attachment_change', 10, 1 );
+add_action( 'delete_attachment', 'sseo_sitemap_invalidate_on_attachment_change', 10, 1 );
+
 /* Routing and serving. */
 
 add_action( 'init', 'sseo_sitemap_rewrite' );
@@ -650,6 +963,14 @@ function sseo_sitemap_query_vars( $vars ) {
 }
 
 add_action( 'template_redirect', 'sseo_sitemap_serve', 0 );
+/* Sitemap responses must never be cached by any proxy or browser. */
+function sseo_sitemap_no_cache_headers() {
+	return array(
+		'Cache-Control: no-store, no-cache, must-revalidate, max-age=0',
+		'Pragma: no-cache',
+		'Expires: Thu, 01 Jan 1970 00:00:00 GMT',
+	);
+}
 function sseo_sitemap_serve() {
 	$which = get_query_var( 'sseo_sitemap' );
 	if ( '' === (string) $which ) {
@@ -662,18 +983,16 @@ function sseo_sitemap_serve() {
 	$video_on = ! isset( $settings['sitemap_video'] ) || ! empty( $settings['sitemap_video'] );
 	$news_on  = ! isset( $settings['sitemap_news'] ) || ! empty( $settings['sitemap_news'] );
 	status_header( 200 );
+	foreach ( sseo_sitemap_no_cache_headers() as $sitemap_header ) {
+		header( $sitemap_header );
+	}
 	header( 'Content-Type: application/xml; charset=UTF-8' );
 
 	if ( 'index' === $which ) {
 		$entries = array();
 		foreach ( sseo_sitemap_groups() as $g ) {
-			$pages = (int) ceil( count( $g['items'] ) / SSEO_SITEMAP_PER_FILE );
-			for ( $p = 1; $p <= $pages; $p++ ) {
-				$last = end( $g['items'] );
-				$entries[] = array(
-					'loc'     => sseo_sitemap_file_url( $g['kind'], $g['name'], $p ),
-					'lastmod' => $last ? $last['lastmod'] : '',
-				);
+			foreach ( sseo_sitemap_index_entries_for_group( $g ) as $entry ) {
+				$entries[] = $entry;
 			}
 		}
 		$video_items  = $video_on ? sseo_sitemap_video_items() : array();

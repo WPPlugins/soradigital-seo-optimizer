@@ -4,7 +4,7 @@ Tags: seo, schema, sitemap, redirect, search console
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.3
+Stable tag: 2.17.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ No. The only external requests are to Google's APIs — only after you add your 
 6. The redirect manager with wildcard rule support.
 
 == Changelog ==
+
+= 2.17.4 =
+* Fix: sitemap index lastmod now uses the newest lastmod of each 1,000-URL sub-sitemap chunk instead of the oldest item — the index previously showed stale dates (2019/2021/2024) even though the sub-sitemaps were fresh, because the list is sorted newest-first and the last item was taken. Content changes now also purge the affected sitemap URLs (index + that group's sub-sitemaps + video/news for posts) from the page cache automatically on publish, update, delete/unpublish, term changes, and media changes, so the index and sub-sitemaps stay fresh without manual purging. Sitemap responses now also send no-cache headers (no-store, no-cache, must-revalidate, max-age=0) so proxies such as Cloudflare never serve a stale cached copy of the index or any sub-sitemap.
 
 = 2.17.3 =
 * Fix: sitemap responses no longer send an X-Robots-Tag: noindex header, which made Google Search Console refuse to fetch the sitemap ("couldn't fetch") even though the URL returned 200 with valid XML. The index, post/taxonomy sub-sitemaps, video sitemap, and news sitemap now carry no robots header at all.
